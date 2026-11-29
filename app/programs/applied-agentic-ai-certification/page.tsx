@@ -89,7 +89,7 @@ export default async function AppliedAgenticAIPage() {
         brochureHref={brochureHrefForMarket(APPLIED_BROCHURE, market)}
         brochureSrc={APPLIED_BROCHURE}
         brochureCover="/images/applied-agentic-ai/hero-video-poster.webp"
-        media={<div className="ds-course-video"><YouTubeFacade id={APPLIED_VIDEO_ID} title="Applied Agentic AI Certification overview" poster="/images/applied-agentic-ai/hero-video-poster.webp" sizes="(max-width: 1080px) calc(100vw - 40px), 545px" priority /></div>}
+        media={<div className="ds-course-video"><YouTubeFacade id={APPLIED_VIDEO_ID} title="Applied Agentic AI Certification overview" poster="/images/applied-agentic-ai/hero-video-poster.webp" posterAlt="Video preview for the Applied Agentic AI Certification program" sizes="(max-width: 1080px) calc(100vw - 40px), 545px" priority /></div>}
         facts={[{ dt: "Duration", dd: "8 weeks" }, { dt: "Modules, one per week", dd: "8" }, { dt: "Mentorship", dd: "1:1 + live Q&A" }, { dt: "Prior AI experience", dd: "None needed" }, { dt: "Next batch", dd: NEXT_COHORT_LONG }]}
         roles={appliedRoles.map((r) => ({ title: r }))}
         rolesTitle={<>Roles this <em>prepares you for.</em></>}

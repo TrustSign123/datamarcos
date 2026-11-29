@@ -17,7 +17,8 @@ export type GuideBlock =
   | { type: "ol"; items: string[] }
   | { type: "note"; text: string }
   | { type: "table"; caption: string; head: string[]; rows: string[][] }
-  | { type: "code"; lang: string; code: string };
+  | { type: "code"; lang: string; code: string }
+  | { type: "figure"; src: string; alt: string; width: number; height: number };
 
 export type Guide = {
   status: GuideStatus;
@@ -31,6 +32,10 @@ export type Guide = {
   datePublished: string;
   dateModified: string;
   lastReviewed: string;
+  /** Unique social and Article image, path from /public. Falls back to the homepage OG image. */
+  ogImage?: string;
+  /** HowTo JSON-LD for step-by-step guides only. No cost, offers or tools. */
+  howTo?: { steps: { name: string; text: string }[] };
   /** Byline. "Datamarcos Team" is published as the Organization in JSON-LD. */
   author: string;
   /** When set, Article JSON-LD publishes this Person (worksFor the Datamarcos Organization) as the author instead of the Organization. */
@@ -38,7 +43,7 @@ export type Guide = {
   cluster: GuideCluster;
   relatedProgram: { href: string; title: string; summary: string; cta: string };
   /** Optional author box shown after the FAQ, with a "reviewed on" date (ISO). Use only facts published elsewhere on the site. */
-  authorBox?: { name: string; role: string; bio: string; image?: string; profileUrl?: string; reviewedOn: string };
+  authorBox?: { name: string; role: string; bio: string; image?: string; imageAlt?: string; profileUrl?: string; reviewedOn: string };
   /** Shown in a box at the top (comparison guides must disclose that Datamarcos runs one of the programs). */
   disclosure?: string;
   body: GuideBlock[];

@@ -97,7 +97,7 @@ export default async function GenAIAgenticEngineerPage() {
         brochureHref={brochureHrefForMarket(GENAI_BROCHURE, market)}
         brochureSrc={GENAI_BROCHURE}
         brochureCover="/images/program-thumbnails/genai-agentic-ai-engineer.webp"
-        media={<div className="ds-course-video"><YouTubeFacade id={videoId} title="Generative AI and Agentic AI Engineer program overview" poster="/images/genai-agentic-ai-engineer/hero-video-poster.webp" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) 46vw, 570px" priority /></div>}
+        media={<div className="ds-course-video"><YouTubeFacade id={videoId} title="Generative AI and Agentic AI Engineer program overview" poster="/images/genai-agentic-ai-engineer/hero-video-poster.webp" posterAlt="Video preview for the Generative AI and Agentic AI Engineer program" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) 46vw, 570px" priority /></div>}
         facts={[{ dt: "Duration", dd: "18 weeks" }, { dt: "Live hours, labs & studio", dd: "130+" }, { dt: "Projects incl. capstone", dd: "4" }, { dt: "Mentorship", dd: "1:1" }, { dt: "Next cohort", dd: NEXT_COHORT_LONG }]}
         roles={genaiRoles.map((r) => ({ title: r.role, body: r.body }))}
         rolesTitle={<>Six roles. <em>One skill stack.</em></>}

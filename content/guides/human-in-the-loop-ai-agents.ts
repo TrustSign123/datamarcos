@@ -10,8 +10,9 @@ export const guide: Guide = {
   "h1": "Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions",
   "description": "How to make AI agents wait for human approval before sensitive actions: which platforms support it (LangGraph, n8n, CrewAI, OpenAI Agents SDK, ADK) and tested code.",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-11-27",
-  "lastReviewed": "2026-11-27",
+  "dateModified": "2026-11-29",
+  "lastReviewed": "2026-11-29",
+  "ogImage": "/images/guides/hitl-approval-flow-og.webp",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -27,12 +28,12 @@ export const guide: Guide = {
   "body": [
     {
       "type": "p",
-      "text": "**Short answer:** A human-in-the-loop (HITL) agent pauses before a risky step, shows a person exactly what it wants to do, and only continues after that person approves, edits or rejects it. Most serious agent platforms now support this: **LangGraph** (`interrupt()`), **LangChain** (`HumanInTheLoopMiddleware`), **n8n** (human review on AI Agent tools, via Slack, Teams, Gmail, WhatsApp and more), **CrewAI** (`@human_feedback` in Flows), the **OpenAI Agents SDK** (`needs_approval`), **Microsoft Agent Framework** (`ApprovalRequiredAIFunction`) and **Google ADK** (`require_confirmation`). The platform is the easy part. The design work is deciding which actions need approval, showing the reviewer the real parameters, and making sure the write cannot happen without that approval."
+      "text": "**Short answer:** A human-in-the-loop agent pauses before a risky step, shows a person exactly what it wants to do, and continues only after that person approves, edits or rejects it. LangGraph, n8n, CrewAI, the OpenAI Agents SDK and Google ADK all support this. The hard part is choosing which actions need approval and blocking the write until it is given."
     },
     {
       "type": "h2",
-      "id": "what-human-in-the-loop-means-for-an-ai-agent",
-      "text": "What \"human in the loop\" means for an AI agent"
+      "id": "what-is-human-in-the-loop-in-agentic-ai",
+      "text": "What is human-in-the-loop in agentic AI?"
     },
     {
       "type": "p",
@@ -40,16 +41,28 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Human in the loop means a person sits *inside* that loop for selected steps. The agent proposes an action, the run pauses, a reviewer decides, and the run continues with that decision. You will also see **human on the loop**, which usually means people *monitor* an agent that acts on its own and step in when something looks wrong. On-the-loop is fine for low-risk work; for actions you cannot undo, you want a person in the loop, before the action runs."
-    },
-    {
-      "type": "p",
       "text": "Why bother? Agents make mistakes, and they can be manipulated. OWASP's Top 10 for LLM Applications (2025) lists **Excessive Agency** as a vulnerability, with \"excessive autonomy\" as one root cause, and recommends human-in-the-loop control \"to require a human to approve high-impact actions before they are taken\" ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)). The Model Context Protocol specification makes the same point for tools: \"there SHOULD always be a human in the loop with the ability to deny tool invocations\" ([MCP specification, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools))."
     },
     {
       "type": "h2",
-      "id": "which-actions-should-need-approval",
-      "text": "Which actions should need approval?"
+      "id": "what-is-the-difference-between-human-in-the-loop-and-human-on-the-loop",
+      "text": "What is the difference between human in the loop and human on the loop?"
+    },
+    {
+      "type": "p",
+      "text": "Human in the loop means a person sits *inside* that loop for selected steps. The agent proposes an action, the run pauses, a reviewer decides, and the run continues with that decision. You will also see **human on the loop**, which usually means people *monitor* an agent that acts on its own and step in when something looks wrong. On-the-loop is fine for low-risk work; for actions you cannot undo, you want a person in the loop, before the action runs."
+    },
+    {
+      "type": "h2",
+      "id": "which-agent-actions-should-require-human-approval",
+      "text": "Which agent actions should require human approval?"
+    },
+    {
+      "type": "figure",
+      "src": "/images/guides/hitl-approval-flow.svg",
+      "alt": "Diagram of a human-in-the-loop agent: the run pauses before a write so a person can approve, edit or reject it.",
+      "width": 900,
+      "height": 240
     },
     {
       "type": "p",
@@ -101,8 +114,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "which-ai-agent-platforms-support-approval-steps",
-      "text": "Which AI agent platforms support approval steps?"
+      "id": "which-ai-platforms-support-human-approval-before-sensitive-actions",
+      "text": "Which AI platforms support human approval before sensitive actions?"
     },
     {
       "type": "p",
@@ -183,8 +196,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "worked-example-approval-before-an-erp-update-in-langgraph",
-      "text": "Worked example: approval before an ERP update in LangGraph"
+      "id": "how-do-i-add-an-approval-step-in-langgraph",
+      "text": "How do I add an approval step in LangGraph?"
     },
     {
       "type": "p",
@@ -227,8 +240,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "the-same-idea-in-n8n-no-code",
-      "text": "The same idea in n8n (no code)"
+      "id": "can-n8n-wait-for-human-approval-before-an-ai-agent-updates-a-business-system",
+      "text": "Can n8n wait for human approval before an AI agent updates a business system?"
     },
     {
       "type": "p",
@@ -250,8 +263,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "agents-that-query-live-erp-data-read-freely-write-with-approval",
-      "text": "Agents that query live ERP data: read freely, write with approval"
+      "id": "how-can-i-use-n8n-or-langgraph-for-an-agent-that-queries-live-erp-data",
+      "text": "How can I use n8n or LangGraph for an agent that queries live ERP data?"
     },
     {
       "type": "p",
@@ -271,7 +284,7 @@ export const guide: Guide = {
     {
       "type": "h2",
       "id": "what-makes-an-approval-step-actually-safe",
-      "text": "What makes an approval step actually safe"
+      "text": "What makes an approval step actually safe?"
     },
     {
       "type": "ul",
@@ -288,8 +301,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "common-mistakes",
-      "text": "Common mistakes"
+      "id": "what-are-common-human-in-the-loop-mistakes",
+      "text": "What are common human-in-the-loop mistakes?"
     },
     {
       "type": "ul",
@@ -314,6 +327,10 @@ export const guide: Guide = {
     {
       "type": "p",
       "text": "For practice ideas, see [agentic AI projects for beginners](/guides/agentic-ai-projects-for-beginners) (project 10 is a document-checking workflow with human approval), the [agentic AI roadmap](/guides/agentic-ai-roadmap), or browse all [guides](/guides). Teams that want hands-on agent training can ask about [corporate training](/corporate-training); Datamarcos has trained teams at 200+ organizations."
+    },
+    {
+      "type": "p",
+      "text": "A runnable copy of the approval example (standard library and LangGraph), with tests, is in the [agentic-ai-projects repository](https://github.com/datamarcos-official/agentic-ai-projects) on GitHub."
     }
   ],
   "faqs": [

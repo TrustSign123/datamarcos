@@ -5923,6 +5923,9 @@ button.dmx-icon { padding: 0; background: none; font: inherit; cursor: pointer; 
 /* Guide code blocks (batch 4) */
 .guide-code { margin: 18px 0; padding: 16px 18px; overflow-x: auto; border-radius: 12px; background: #0f1420; color: #e8ecf5; border: 1px solid rgba(255,255,255,.08); font-size: .86rem; line-height: 1.55; }
 .guide-code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.guide-figure { margin: 20px 0 12px; padding: 16px 16px 12px; max-width: 900px; border: 1px solid #e3ddcf; border-radius: 16px; background: #f7f9fc; }
+.guide-figure img { display: block; width: 100%; height: auto; }
+.guide-surface .guide-figure { border-color: #e3ddcf; }
 
 
 /* International / additional live course pages (additive, 10 Nov 2026) */

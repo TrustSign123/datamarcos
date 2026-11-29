@@ -260,6 +260,10 @@ export const guide: Guide = {
       ]
     },
     {
+      "type": "p",
+      "text": "The Model Context Protocol also says tools should keep a [human in the loop](/guides/human-in-the-loop-ai-agents) who can deny a tool call."
+    },
+    {
       "type": "h2",
       "id": "common-beginner-mistakes",
       "text": "Common beginner mistakes"
@@ -282,7 +286,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "MCP sits on top of the basics: calling a model API, tool use, and an agent loop. Once your server works, good next steps are a retrieval tool (see [RAG vs fine-tuning](/guides/rag-vs-fine-tuning)), an orchestrated multi-step agent ([LangGraph vs CrewAI vs AutoGen](/guides/langgraph-vs-crewai-vs-autogen)), and turning the server into a portfolio project ([project 8 in our agentic AI projects guide](/guides/agentic-ai-projects-for-beginners)). If you are choosing between a visual workflow tool and a code-first agent framework, see [n8n vs LangGraph](/guides/n8n-vs-langgraph)."
+      "text": "MCP sits on top of the basics: calling a model API, tool use, and an agent loop. Once your server works, good next steps are a retrieval tool (see [how to build a RAG pipeline](/guides/how-to-build-a-rag-pipeline) and [RAG vs fine-tuning](/guides/rag-vs-fine-tuning)), an orchestrated multi-step agent ([LangGraph vs CrewAI vs AutoGen](/guides/langgraph-vs-crewai-vs-autogen)), and turning the server into a portfolio project ([project 8 in our agentic AI projects guide](/guides/agentic-ai-projects-for-beginners)). If you are choosing between a visual workflow tool and a code-first agent framework, see [n8n vs LangGraph](/guides/n8n-vs-langgraph)."
     },
     {
       "type": "h2",

@@ -169,7 +169,7 @@ export default async function AdvanceDataEngineeringGenAIPage() {
           trust: ["4-month foundation", "Live online", "SQL required"],
           successBody: `A Datamarcos counsellor will call you about program fit, the batch starting ${NEXT_COHORT_LONG} and ${india ? "EMI options" : "fees"}. Meanwhile, the brochure has the full curriculum.`
         }}
-        relatedGuides={["data-engineering-courses-with-genai-india-compared-2026", "rag-vs-fine-tuning", "data-engineer-vs-ai-engineer"]}
+        relatedGuides={["data-engineering-courses-with-genai-india-compared-2026", "rag-vs-fine-tuning", "data-engineer-vs-ai-engineer", "how-to-build-a-rag-pipeline", "human-in-the-loop-ai-agents"]}
         related={[{ href: "/programs/forward-deployed-ai-engineer", title: "Forward Deployed AI Engineer", blurb: "For data engineers who want a customer-facing AI role next." }]}
       />
     </>
