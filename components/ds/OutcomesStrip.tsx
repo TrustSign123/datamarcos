@@ -15,7 +15,7 @@ const learners = stripLearnerIds.map((id) => outcomeCards.find((c) => c.id === i
 
 function Face({ c, size }: { c: OutcomeCard; size: number }) {
   return c.image
-    ? <Image className="os-face" src={c.image} alt="" width={size} height={size} sizes={`${size}px`} style={{ width: size, height: size }} />
+    ? <Image className="os-face" src={c.image} alt={c.name} width={size} height={size} sizes={`${size}px`} style={{ width: size, height: size }} />
     : <span className="os-face os-face-initials" aria-hidden="true" style={{ width: size, height: size }}>{c.initials}</span>;
 }
 

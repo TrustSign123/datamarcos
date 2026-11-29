@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-hidden="true">
+<rect width="900" height="240" rx="16" fill="#f7f9fc"/>
+<text x="32" y="38" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0a1b44">Human-in-the-loop approval</text>
+<text x="868" y="38" text-anchor="end" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="#5b6883">Datamarcos</text>
+  <g>
+    <rect x="38.0" y="100" width="188" height="86" rx="12" fill="#ffffff" stroke="#e1e8f4" stroke-width="1.5"/>
+    <text x="54.0" y="128" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1557e5">1</text>
+    <text x="54.0" y="150" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="650" fill="#0f1a2e">Agent proposes</text>
+    <text x="54.0" y="170" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="500" fill="#5b6883">a write</text>
+  </g>
+<path d="M226.0 143.0 H241.0" stroke="#1557e5" stroke-width="2" fill="none"/><polygon points="250.0,143.0 240.0,137.5 240.0,148.5" fill="#1557e5"/>
+  <g>
+    <rect x="250.0" y="100" width="188" height="86" rx="12" fill="#ffffff" stroke="#e1e8f4" stroke-width="1.5"/>
+    <text x="266.0" y="128" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1557e5">2</text>
+    <text x="266.0" y="150" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="650" fill="#0f1a2e">Run pauses</text>
+    <text x="266.0" y="170" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="500" fill="#5b6883">current vs proposed</text>
+  </g>
+<path d="M438.0 143.0 H453.0" stroke="#1557e5" stroke-width="2" fill="none"/><polygon points="462.0,143.0 452.0,137.5 452.0,148.5" fill="#1557e5"/>
+  <g>
+    <rect x="462.0" y="100" width="188" height="86" rx="12" fill="#ffffff" stroke="#e1e8f4" stroke-width="1.5"/>
+    <text x="478.0" y="128" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1557e5">3</text>
+    <text x="478.0" y="150" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="650" fill="#0f1a2e">Human decides</text>
+    <text x="478.0" y="170" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="500" fill="#5b6883">approve, edit or reject</text>
+  </g>
+<path d="M650.0 143.0 H665.0" stroke="#1557e5" stroke-width="2" fill="none"/><polygon points="674.0,143.0 664.0,137.5 664.0,148.5" fill="#1557e5"/>
+  <g>
+    <rect x="674.0" y="100" width="188" height="86" rx="12" fill="#1557e5" stroke="none" stroke-width="0"/>
+    <text x="690.0" y="128" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+    <text x="690.0" y="150" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="650" fill="#ffffff">Write runs</text>
+    <text x="690.0" y="170" font-family="Inter, Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="500" fill="#d7e3ff">only after approval</text>
+  </g>
+</svg>

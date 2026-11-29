@@ -44,7 +44,7 @@ export function LearnerVideoCard({ video }: { video: LearnerVideo }) {
         >
           <Image
             src={video.poster}
-            alt=""
+            alt={video.name}
             fill
             sizes="(max-width: 700px) 78vw, (max-width: 1100px) 30vw, 240px"
             loader={posterLoader}

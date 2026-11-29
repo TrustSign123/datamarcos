@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { GuideBlock } from "@/content/guides/types";
@@ -49,6 +50,11 @@ export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
           );
           case "code": return (
             <pre key={idx} className="guide-code"><code className={`language-${b.lang}`}>{b.code}</code></pre>
+          );
+          case "figure": return (
+            <figure key={idx} className="guide-figure">
+              <Image src={b.src} alt={b.alt} width={b.width} height={b.height} unoptimized={b.src.endsWith(".svg")} />
+            </figure>
           );
         }
       })}

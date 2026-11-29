@@ -19,7 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = getApprovedGuide(slug);
   if (!guide) return {};
-  const meta = pageMetadata({ path: `/guides/${guide.slug}`, title: guide.title, description: guide.description });
+  const meta = pageMetadata({
+    path: `/guides/${guide.slug}`,
+    title: guide.title,
+    description: guide.description,
+    image: guide.ogImage
+  });
   return {
     ...meta,
     openGraph: { ...meta.openGraph, type: "article", publishedTime: guide.datePublished, modifiedTime: guide.dateModified }
@@ -40,8 +45,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const url = `${site.url}/guides/${guide.slug}`;
   const org = { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.url };
   const author = guide.authorPerson
-    ? { "@type": "Person", name: guide.authorPerson.name, jobTitle: guide.authorPerson.jobTitle, worksFor: org }
+    ? { "@type": "Person", "@id": `${site.url}/#deepesh-mishra`, name: guide.authorPerson.name }
     : org;
+  const articleImage = `${site.url}${guide.ogImage || "/og/datamarcos-home.jpg"}`;
 
   const jsonLd: Record<string, unknown>[] = [
     {
@@ -52,7 +58,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       description: guide.description,
       url,
       mainEntityOfPage: url,
-      image: `${site.url}/og/datamarcos-home.jpg`,
+      image: articleImage,
       inLanguage: "en-IN",
       datePublished: guide.datePublished,
       dateModified: guide.dateModified,
@@ -75,6 +81,22 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: guide.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } }))
+    });
+  }
+  if (guide.howTo) {
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: guide.h1,
+      description: guide.description,
+      url,
+      image: articleImage,
+      step: guide.howTo.steps.map((s, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: s.name,
+        text: s.text
+      }))
     });
   }
 
@@ -116,7 +138,20 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         {guide.authorBox && (
           <aside className="guide-author" aria-label="About the author">
-            {guide.authorBox.image && <Image src={guide.authorBox.image} alt="" width={72} height={72} sizes="72px" />}
+            {guide.authorBox.image && (
+              <Image
+                src={guide.authorBox.image}
+                alt={
+                  guide.authorBox.imageAlt
+                  || (guide.authorBox.image.includes("deepesh-mishra-founder")
+                    ? "Deepesh Mishra, Founder & CEO of Datamarcos"
+                    : guide.authorBox.name)
+                }
+                width={72}
+                height={72}
+                sizes="72px"
+              />
+            )}
             <div>
               <p className="guide-author-name"><strong>{guide.authorBox.name}</strong> · {guide.authorBox.role}</p>
               <p>{guide.authorBox.bio}</p>

@@ -10,8 +10,20 @@ export const guide: Guide = {
   "h1": "How to Build a RAG Pipeline: A Step-by-Step Guide with Python Code",
   "description": "Build a RAG pipeline step by step: load, chunk, index, retrieve, prompt, generate and evaluate. Runnable Python code, architecture choices and common mistakes.",
   "datePublished": "2026-11-17",
-  "dateModified": "2026-11-27",
-  "lastReviewed": "2026-11-27",
+  "dateModified": "2026-11-29",
+  "lastReviewed": "2026-11-29",
+  "ogImage": "/images/guides/rag-pipeline-steps-og.webp",
+  "howTo": {
+    "steps": [
+      { "name": "Load", "text": "Read PDFs, docs, web pages, tickets, database rows" },
+      { "name": "Chunk", "text": "Split into passages and keep metadata (source, page, date)" },
+      { "name": "Index", "text": "Turn chunks into something searchable" },
+      { "name": "Retrieve", "text": "Find the top-k chunks for a question" },
+      { "name": "Augment", "text": "Put the chunks into a prompt with clear rules" },
+      { "name": "Generate", "text": "Call the model" },
+      { "name": "Evaluate", "text": "Check retrieval and answer quality" }
+    ]
+  },
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -27,7 +39,7 @@ export const guide: Guide = {
   "body": [
     {
       "type": "p",
-      "text": "**Short answer:** To build a RAG (retrieval-augmented generation) pipeline, follow seven steps: **load** your documents, **chunk** them into small passages, **index** the chunks (embeddings in a vector store, keyword search, or both), **retrieve** the most relevant chunks for each question, **augment** a prompt with those chunks, **generate** an answer that cites them, and **evaluate** retrieval and answers on a fixed test set. Start with the simplest version that works end to end (the short Python script below), measure it, and only then add embeddings, hybrid search, reranking or an agent."
+      "text": "**Short answer:** To build a RAG pipeline, follow seven steps: load documents, chunk them, index the chunks, retrieve the best matches, put those chunks in a prompt, generate a cited answer, and evaluate on a fixed test set. Start with a simple Python script that runs end to end; add embeddings or reranking only when measurement shows you need them."
     },
     {
       "type": "p",
@@ -35,8 +47,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "what-a-rag-pipeline-is-and-why-it-exists",
-      "text": "What a RAG pipeline is (and why it exists)"
+      "id": "what-is-a-rag-pipeline",
+      "text": "What is a RAG pipeline?"
     },
     {
       "type": "p",
@@ -52,8 +64,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "do-you-even-need-rag",
-      "text": "Do you even need RAG?"
+      "id": "do-i-even-need-a-rag-pipeline",
+      "text": "Do I even need a RAG pipeline?"
     },
     {
       "type": "p",
@@ -73,8 +85,15 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "the-rag-pipeline-architecture-at-a-glance",
-      "text": "The RAG pipeline architecture at a glance"
+      "id": "what-are-the-steps-in-a-rag-pipeline",
+      "text": "What are the steps in a RAG pipeline?"
+    },
+    {
+      "type": "figure",
+      "src": "/images/guides/rag-pipeline-steps.svg",
+      "alt": "Diagram of a seven-step RAG pipeline: load, chunk, index, retrieve, augment, generate and evaluate.",
+      "width": 900,
+      "height": 280
     },
     {
       "type": "table",
@@ -132,12 +151,12 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "step-by-step-build-a-working-rag-pipeline-in-python",
-      "text": "Step-by-step: build a working RAG pipeline in Python"
+      "id": "how-do-i-build-a-rag-pipeline-in-python",
+      "text": "How do I build a RAG pipeline in Python?"
     },
     {
       "type": "p",
-      "text": "The script below is deliberately small. It uses TF-IDF from scikit-learn for retrieval so you can run it on any laptop without a GPU, a vector database or an API key, and see every step. Once it works, you swap pieces out (see \"Upgrading each step\" below)."
+      "text": "The script below is deliberately small. It uses TF-IDF from scikit-learn for retrieval so you can run it on any laptop without a GPU, a vector database or an API key, and see every step. Once it works, you swap pieces out (see \"How do I upgrade a simple RAG pipeline?\" below)."
     },
     {
       "type": "p",
@@ -180,8 +199,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "upgrading-each-step-for-real-world-rag",
-      "text": "Upgrading each step for real-world RAG"
+      "id": "how-do-i-upgrade-a-simple-rag-pipeline",
+      "text": "How do I upgrade a simple RAG pipeline?"
     },
     {
       "type": "h3",
@@ -257,8 +276,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "should-you-use-a-framework-langchain-llamaindex",
-      "text": "Should you use a framework (LangChain, LlamaIndex)?"
+      "id": "should-i-use-langchain-or-llamaindex-to-build-a-rag-pipeline",
+      "text": "Should I use LangChain or LlamaIndex to build a RAG pipeline?"
     },
     {
       "type": "p",
@@ -270,8 +289,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "common-rag-pipeline-mistakes",
-      "text": "Common RAG pipeline mistakes"
+      "id": "what-are-common-rag-pipeline-mistakes",
+      "text": "What are common RAG pipeline mistakes?"
     },
     {
       "type": "ul",
@@ -286,8 +305,8 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "rag-project-ideas-to-practise",
-      "text": "RAG project ideas to practise"
+      "id": "what-rag-project-ideas-can-i-practise",
+      "text": "What RAG project ideas can I practise?"
     },
     {
       "type": "ol",
@@ -323,6 +342,10 @@ export const guide: Guide = {
     {
       "type": "p",
       "text": "More free articles are on the [Datamarcos guides hub](/guides)."
+    },
+    {
+      "type": "p",
+      "text": "A runnable copy of the script, with tests, is in the [agentic-ai-projects repository](https://github.com/datamarcos-official/agentic-ai-projects) on GitHub."
     }
   ],
   "faqs": [

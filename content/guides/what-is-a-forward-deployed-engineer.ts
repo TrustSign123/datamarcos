@@ -491,6 +491,7 @@ export const guide: Guide = {
     "role": "Founder & CEO, Datamarcos",
     "bio": "Deepesh is a BITS Pilani alumnus, corporate trainer and solution architect with 18+ years of experience in technology. He leads the Datamarcos Forward Deployed AI Engineer program as its lead mentor.",
     "image": "/images/deepesh-mishra-founder.jpeg",
+    "imageAlt": "Deepesh Mishra, Founder & CEO of Datamarcos",
     "profileUrl": "https://www.linkedin.com/in/deepesh-kumar-mishra-523632a5/",
     "reviewedOn": "2026-11-21"
   }
