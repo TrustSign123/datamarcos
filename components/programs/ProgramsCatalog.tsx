@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { programs } from "@/config/programs";
 import { intlProgramCards } from "@/config/intl-courses";
 import { NEXT_COHORT_LONG, NEXT_COHORT_STARTS } from "@/config/cohort";
+import { PlacementReadyChip } from "@/components/ds/PlacementReady";
 
 // Current course pages only. Legacy slugs in config/programs.ts are 301-redirected (next.config.ts) and dormant FDE
 // slugs redirect to the single FDE page, so they are not listed (SEO pass 2026-10-26).
@@ -70,7 +71,7 @@ export function ProgramsCatalog() {
             <div><span className="badge">5-MONTH EXECUTIVE PROGRAM</span><h2>Become a Forward Deployed AI Engineer</h2><p>Live online, hands-on learning across discovery, AI engineering, deployment and career support. {NEXT_COHORT_STARTS}.</p><p><Link href="/programs/forward-deployed-ai-engineer">Forward Deployed Engineer course for working engineers: 22 weeks live</Link></p></div>
             <Link className="button primary" href="/programs/forward-deployed-ai-engineer">Explore this program</Link>
           </aside>
-          <div className="grid three">{filtered.map((program) => <article className="card" key={program.id}><span className="badge">{program.status.replaceAll("_", " ")}</span><h2>{program.title}</h2><p>{program.description}</p><p><strong>Technology:</strong> {program.category}</p><p><strong>Duration:</strong> {program.duration}</p><p><strong>Level:</strong> {program.level}</p><p><strong>Format:</strong> {program.format}</p><p><strong>Next batch:</strong> {NEXT_COHORT_LONG}</p><Link className="button primary" href={`/programs/${program.slug}`}>View Program</Link></article>)}</div>
+          <div className="grid three">{filtered.map((program) => <article className="card" key={program.id}><span className="badge">{program.status.replaceAll("_", " ")}</span><h2>{program.title}</h2><p>{program.description}</p><p><strong>Technology:</strong> {program.category}</p><p><strong>Duration:</strong> {program.duration}</p><p><PlacementReadyChip slug={program.slug} /></p><p><strong>Level:</strong> {program.level}</p><p><strong>Format:</strong> {program.format}</p><p><strong>Next batch:</strong> {NEXT_COHORT_LONG}</p><Link className="button primary" href={`/programs/${program.slug}`}>View Program</Link></article>)}</div>
           {visibleNew.length > 0 && (
             <div className="intl-catalog">
               <h2>More live courses</h2>
@@ -82,6 +83,7 @@ export function ProgramsCatalog() {
                     <h2>{course.fullTitle}</h2>
                     <p>{course.summary}</p>
                     <p><strong>Duration:</strong> {course.facts[0]} · {course.facts[1]}</p>
+                    <p><PlacementReadyChip slug={course.slug} /></p>
                     <p><strong>Format:</strong> Part-time, live online</p>
                     <p><strong>Next batch:</strong> {NEXT_COHORT_LONG}</p>
                     <p><strong>Who it&apos;s for:</strong> {course.whoFor}</p>

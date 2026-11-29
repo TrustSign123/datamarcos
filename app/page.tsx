@@ -14,7 +14,7 @@ import { getMarket } from "@/lib/geo-server";
 import { env, site } from "@/config/site";
 import { founderPersonJsonLd } from "@/lib/seo";
 import { corporateProgrammes, programmeLabel } from "@/config/corporate";
-import { NEXT_COHORT_LONG } from "@/config/cohort";
+import { NEXT_COHORT_LONG, NEXT_COHORT_SHORT } from "@/config/cohort";
 import { PLACEMENT_LABEL, PLACEMENT_URL } from "@/config/placement";
 import { SectionHead } from "@/components/ds/Section";
 import { LogoMarquee } from "@/components/ds/LogoMarquee";
@@ -236,6 +236,7 @@ export default async function Home() {
               </li>
             ))}
           </ul>
+          <p className="ds-fine ds-center ds-pr-home">Every program has a placement-ready roadmap. Placement support, not a job guarantee. Next cohort starts {NEXT_COHORT_SHORT}.</p>
           <ProgramCatalog items={catalogItems(market)} />
           <div className="ds-callbar">
             <p><PhoneCall size={18} aria-hidden="true" /> Not sure which program is right for you?</p>

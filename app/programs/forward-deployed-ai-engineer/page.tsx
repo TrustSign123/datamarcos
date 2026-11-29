@@ -25,6 +25,7 @@ import { StoryCard } from "@/components/ds/StoryCard";
 import { Placeholder } from "@/components/ds/Placeholder";
 import { WhyDatamarcos } from "@/components/ds/WhyDatamarcos";
 import { CareerOSJourney } from "@/components/ds/CareerOSJourney";
+import { PlacementReadySection } from "@/components/ds/PlacementReady";
 import { OutcomesStrip } from "@/components/ds/OutcomesStrip";
 import { LearnersNow } from "@/components/ds/LearnersNow";
 import { LearnerVideoCard } from "@/components/home/LearnerVideoCard";
@@ -65,6 +66,7 @@ export const metadata: Metadata = {
 const nav: FdeNavItem[] = [
   { id: "role", label: "The role" },
   { id: "fit", label: "Who it's for" },
+  { id: "roadmap", label: "Roadmap" },
   { id: "readiness", label: "Readiness" },
   { id: "mentor", label: "Mentor" },
   { id: "learners", label: "Learners" },
@@ -322,6 +324,8 @@ export default async function ForwardDeployedAIEngineerPage() {
 
       {/* 1b. OUTCOMES STRIP: real learners + CareerOS method, links to /placements */}
       <OutcomesStrip course={FDE_COURSE} ctaPrefix="FDE" />
+
+      <PlacementReadySection slug="forward-deployed-ai-engineer" course={FDE_COURSE} ctaPrefix="FDE" />
 
       {/* 2. DEMAND: why now, with sources */}
       <section className="ds-section ds-section-tight" id="why" aria-labelledby="fx-why-title">
