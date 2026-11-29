@@ -23,8 +23,13 @@ export const LEAD_COURSES = [
 
 export const LEAD_NOT_SURE = "Not sure yet";
 
-/** Existing four plus the five newer programs. Stored values for the original four stay exact. */
-export const ALL_LEAD_COURSES = [...LEAD_COURSES, ...INTL_LEAD_COURSES];
+/** New US/UK course (Nov 2026): Claude-powered, no-code Applied Agentic AI. Separate from the coding "Applied Agentic AI" program. */
+export const CLAUDE_COURSE = "Applied Agentic AI with Claude (No-Code)";
+export const CLAUDE_COURSE_PATH = "/applied-agentic-ai-with-claude";
+export const CLAUDE_COURSE_BROCHURE = "/brochures/Datamarcos_Applied_Agentic_AI_with_Claude_Career_OS_Brochure.pdf";
+
+/** Existing four plus the newer programs. Stored values for the original four stay exact. */
+export const ALL_LEAD_COURSES = [...LEAD_COURSES, ...INTL_LEAD_COURSES, CLAUDE_COURSE];
 
 /**
  * Display label for a course. Stored values stay exactly as in LEAD_COURSES so existing sheet rows,
@@ -57,7 +62,8 @@ export const COURSE_BROCHURES: Record<string, string> = {
   "Advance Data Engineering with Applied GenAI & Agentic AI": "/brochures/datamarcos-advance-data-engineering-genai-brochure.pdf",
   "Applied Agentic AI": "/brochures/DataMarcos_Applied_Agentic_AI_Brochure.pdf",
   "Forward Deployed AI Engineer": "/brochures/Datamarcos_Forward_Deployed_AI_Engineer_Brochure.pdf",
-  ...INTL_COURSE_BROCHURES
+  ...INTL_COURSE_BROCHURES,
+  [CLAUDE_COURSE]: CLAUDE_COURSE_BROCHURE
 };
 
 /** Older / alternate files that still belong to a course (used to work out the course from a link). */
@@ -105,6 +111,7 @@ export function courseForPath(pathname: string) {
   if (pathname === "/fde-ai-engineer" || pathname.startsWith("/fde-ai-engineer/")) {
     return courseForSlug("forward-deployed-ai-engineer");
   }
+  if (pathname === CLAUDE_COURSE_PATH || pathname.startsWith(CLAUDE_COURSE_PATH + "/")) return CLAUDE_COURSE;
   const match = pathname.match(/^\/(?:programs|lp)\/([^/?#]+)/);
   return courseForSlug(match?.[1]);
 }
