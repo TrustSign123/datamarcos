@@ -267,6 +267,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "If you are aiming at AI-engineer roles, see [agentic AI engineer jobs: skills employers ask for](/guides/agentic-ai-engineer-jobs-skills). If you want the fresher job-hunt path, see [how to get a data engineer job as a fresher in 2026](/guides/how-to-get-a-data-engineer-job-as-a-fresher)."
+    },
+    {
+      "type": "p",
       "text": "**CTA:** [Talk to a counsellor](/contact) about which path fits your current experience."
     }
   ],

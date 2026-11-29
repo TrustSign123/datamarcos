@@ -358,6 +358,10 @@ export const guide: Guide = {
     {
       "type": "p",
       "text": "Browse more free articles on the [Datamarcos guides hub](/guides)."
+    },
+    {
+      "type": "p",
+      "text": "When you are ready to compare your skills with live job descriptions, read [agentic AI engineer jobs: skills employers ask for](/guides/agentic-ai-engineer-jobs-skills)."
     }
   ],
   "faqs": [

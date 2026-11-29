@@ -268,6 +268,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "When you want to compare your toolkit with live postings, read the [skills that agentic AI jobs ask for](/guides/agentic-ai-engineer-jobs-skills)."
+    },
+    {
+      "type": "p",
       "text": "**CTA:** [Talk to a counsellor](/contact) to work out which path fits your current experience."
     }
   ],
