@@ -328,6 +328,10 @@ export const guide: Guide = {
     {
       "type": "p",
       "text": "More free articles are on the [Datamarcos guides hub](/guides)."
+    },
+    {
+      "type": "p",
+      "text": "If you are applying as a new graduate, see [how to get a data engineer job as a fresher in 2026](/guides/how-to-get-a-data-engineer-job-as-a-fresher)."
     }
   ],
   "faqs": [

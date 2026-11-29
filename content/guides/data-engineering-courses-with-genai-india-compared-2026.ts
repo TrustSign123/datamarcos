@@ -208,6 +208,10 @@ export const guide: Guide = {
     {
       "type": "p",
       "text": "Already a data engineer and want to focus on LLM applications? See the [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer). Training a data team? See [corporate training](/corporate-training). More comparisons are in the [guides hub](/guides)."
+    },
+    {
+      "type": "p",
+      "text": "If you are applying as a new graduate, see [how to get a data engineer job as a fresher in 2026](/guides/how-to-get-a-data-engineer-job-as-a-fresher)."
     }
   ],
   "faqs": [

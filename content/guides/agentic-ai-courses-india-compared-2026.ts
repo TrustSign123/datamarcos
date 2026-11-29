@@ -385,6 +385,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "To compare those skills with live job descriptions, see [agentic AI engineer jobs: skills employers ask for](/guides/agentic-ai-engineer-jobs-skills)."
+    },
+    {
+      "type": "p",
       "text": "If you already ship code and want the client-facing side of agentic AI, see the [Forward Deployed Engineer course](/programs/forward-deployed-ai-engineer)."
     }
   ],

@@ -415,6 +415,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "For current India openings, skills from live postings and companies hiring, see [forward deployed engineer jobs in India](/guides/forward-deployed-engineer-jobs-india)."
+    },
+    {
+      "type": "p",
       "text": "[Download the FDE syllabus or talk to a counsellor](/programs/forward-deployed-ai-engineer) to see whether the program fits your experience. We'll tell you honestly if it doesn't."
     }
   ],
