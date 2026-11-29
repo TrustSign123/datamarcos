@@ -1,5 +1,11 @@
 /** Sample Certificate of Completion (redesign of the brochure p.8 certificate), pure HTML/CSS + inline SVG so it stays crisp. */
-export function ClaudeCertificate() {
+type CertProps = { program?: string; body?: string; certNo?: string };
+
+export function ClaudeCertificate({
+  program = "Applied Agentic AI Certification Program",
+  body = "for successfully completing 40 hours of live, instructor-led training and the end-to-end capstone project.",
+  certNo = "DM-AAI-XXXXX"
+}: CertProps = {}) {
   return (
     <figure className="clc" aria-label="Sample certificate of completion">
       <div className="clc-frame">
@@ -14,10 +20,10 @@ export function ClaudeCertificate() {
         </div>
         <p className="clc-title">Certificate</p>
         <p className="clc-sub">of Completion</p>
-        <p className="clc-program">Applied Agentic AI Certification Program</p>
+        <p className="clc-program">{program}</p>
         <p className="clc-awarded">This certificate is awarded to</p>
         <p className="clc-name">Your Name</p>
-        <p className="clc-body">for successfully completing 40 hours of live, instructor-led training and the end-to-end capstone project.</p>
+        <p className="clc-body">{body}</p>
         <div className="clc-foot">
           <div className="clc-sign">
             <span className="clc-sig" aria-hidden="true">Deepesh Mishra</span>
@@ -27,7 +33,7 @@ export function ClaudeCertificate() {
           <span className="clc-seal" aria-hidden="true">
             <svg viewBox="0 0 100 100"><defs><path id="clcArc" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" /></defs><circle cx="50" cy="50" r="47" fill="#0a1b44" /><circle cx="50" cy="50" r="41" fill="none" stroke="#9db8ff" strokeWidth="1" strokeDasharray="2 3" /><text fontSize="8.4" fill="#cfdcff" letterSpacing="2.2" fontWeight="700"><textPath href="#clcArc">CERTIFIED · DATAMARCOS · CERTIFIED · DATAMARCOS ·</textPath></text><path d="M36 51l9 9 19-20" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </span>
-          <div className="clc-no"><small>Certificate No.</small><b>DM-AAI-XXXXX</b></div>
+          <div className="clc-no"><small>Certificate No.</small><b>{certNo}</b></div>
         </div>
       </div>
     </figure>
