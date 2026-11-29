@@ -1,5 +1,4 @@
 import type { IntlCourse } from "./types";
-import { INTL_SHARED_TIMING } from "./types";
 import { NEXT_COHORT_LONG } from "@/config/cohort";
 
 export const cybersecurityCourse: IntlCourse = {
@@ -8,10 +7,10 @@ export const cybersecurityCourse: IntlCourse = {
   course: "Cybersecurity with AI",
   title: "Cybersecurity with AI",
   fullTitle: "Cybersecurity with AI",
-  kicker: "Cybersecurity with AI · Live online · 8 weeks · Mentor-led",
+  kicker: "Cybersecurity with AI · Live online · 8 weeks · 45+ hours · Mentor-led",
   heroLead: "Cybersecurity",
   heroEm: "with AI.",
-  deck: "An eight-week, part-time live program for security and engineering professionals who want to use AI carefully in security operations, and to secure LLM and agent applications against prompt injection, data leakage and related risks. Designed with US learners in mind, including weekend-morning live batches; join from anywhere.",
+  deck: "An eight-week, part-time live program with 45+ hours of mentor-led training, 25+ hands-on labs and 6 real-time projects. Learn core cybersecurity, from networks and Linux to vulnerability assessment and threat detection, then use AI carefully in security operations and secure LLM and agent applications. Join live from anywhere.",
   promises: [
     "Practise AI-assisted threat detection and alert analysis — and verify every claim the model makes",
     "Map an LLM or agent application against the OWASP Top 10 for LLM applications, in practical terms",
@@ -22,23 +21,24 @@ export const cybersecurityCourse: IntlCourse = {
   weekCount: 8,
   hoursPerWeek: "6–8 hours a week",
   formatLabel: "Part-time, live online",
-  timing: INTL_SHARED_TIMING,
-  regions: "Designed with US learners in mind, including weekend-morning live batches. Join live from anywhere.",
-  level: "For people with some IT, security or application background; not a first cybersecurity fundamentals course",
+  timing: `Part-time and live online, in a small mentor-led cohort, with evening and weekend batch options across time zones. Recordings are shared if you miss a live session. The next cohort starts on ${NEXT_COHORT_LONG}. Exact session days and times are confirmed on a counsellor call.`,
+  regions: "Evening and weekend live batches across time zones. Join live from anywhere.",
+  level: "For freshers, IT professionals, managers and career switchers. The program starts with cybersecurity fundamentals, then moves to AI in security.",
   prereqs: [
-    "Some exposure to IT, networks, application logs or security operations is helpful",
+    "Basic computer skills. Some exposure to IT, networks or application logs helps, and the fundamentals are covered in the program",
     "No prior machine-learning or LLM-engineering experience is required",
     "You should be willing to inspect logs, prompts or application behaviour and write down what you actually checked"
   ],
   audience: [
     "Security analysts, SOC and detection engineers who want a structured way to use AI in investigations",
     "Software and platform engineers who are shipping chat, RAG or agent features and need to secure them",
-    "IT and security professionals in the US and other regions who can join a weekend-morning or other live batch",
-    "People who already work around logs, alerts or applications, not complete beginners in cybersecurity"
+    "Freshers who want to get into IT and cybersecurity jobs",
+    "IT professionals and managers who want hands-on technical security skills",
+    "Career switchers moving into IT from a non-IT background"
   ],
   notFor: [
     "People looking for an official CompTIA, SANS, (ISC)² or government certificate. This program issues a Datamarcos certificate of completion",
-    "Complete beginners who need a first course in cybersecurity fundamentals",
+    "People who want a self-paced, video-only course. This program is live, with labs and projects",
     "People seeking placement or salary guarantees — we do not offer those"
   ],
   outcomes: [
@@ -47,7 +47,7 @@ export const cybersecurityCourse: IntlCourse = {
     "Describe, in practical terms, the OWASP Top 10 for LLM applications and how it applies to a chat, RAG or agent feature",
     "Spot common prompt-injection and data-leakage patterns and recommend a human review or control step",
     "Plan and document a short red-team pass on an LLM feature, including findings and residual risk",
-    "Leave with a capstone pack: a security-ops brief and/or an LLM threat model, plus recommended controls — not a vendor certification"
+    "Leave with 6 real-time project write-ups and a capstone pack: a security-ops brief and/or an LLM threat model, plus recommended controls — not a vendor certification"
   ],
   phases: [
     {
@@ -191,9 +191,9 @@ export const cybersecurityCourse: IntlCourse = {
   ],
   faqs: [
     { q: "Is this an official CompTIA, SANS, (ISC)² or government certificate?", a: "No. Completing the program leads to a Datamarcos certificate of completion. We use public frameworks such as the OWASP Top 10 for LLM applications as working checklists. We do not award, and do not prepare you for, a third-party certification exam." },
-    { q: "How long is the program and how much time does it take?", a: "Eight weeks, part-time and live online, at about 6–8 hours a week including the live session and practice work." },
-    { q: "Who is it for?", a: "Security, SOC and detection professionals, and engineers who ship chat, RAG or agent features and need to secure them. Some IT, logging or security exposure is helpful. It is not a first course in cybersecurity fundamentals." },
-    { q: "Are the sessions live, and when do US batches meet?", a: "Yes. Sessions are live and mentor-led, with recordings if you miss a class. Weekend-morning batches are offered for learners in the US; other regional times are available. Exact days and times are confirmed on a counsellor call." },
+    { q: "How long is the program and how much time does it take?", a: "Eight weeks, part-time and live online: 45+ hours of live training, 25+ hands-on labs and 6 real-time projects, at about 6–8 hours a week including practice work." },
+    { q: "Who is it for?", a: "Freshers, IT professionals, managers and career switchers from non-IT backgrounds, as well as security and engineering professionals who need to secure chat, RAG or agent features. The program starts with cybersecurity fundamentals." },
+    { q: "Are the sessions live, and when do batches meet?", a: "Yes. Sessions are live and mentor-led, with recordings if you miss a class. Evening and weekend batch options are available across time zones. Exact days and times are confirmed on a counsellor call." },
     { q: "Do I need to be an AI engineer already?", a: "No. You should be comfortable inspecting logs, prompts or application behaviour. Machine-learning or LLM-engineering experience is not required. Engineers who mainly want to deploy and evaluate production LLM services may also look at LLMOps & AI Evaluation." },
     { q: "What about fees?", a: "Fees and EMI options shared on a counsellor call." },
     { q: "Is there a refund policy?", a: "Yes. Datamarcos has a 7-day refund policy. If the program is not right for you, ask within 7 days of enrollment." }
@@ -202,20 +202,20 @@ export const cybersecurityCourse: IntlCourse = {
   image: "/images/program-thumbs/cybersecurity-with-ai.webp",
   imageAlt: "Typographic poster for the Datamarcos Cybersecurity with AI program",
   metaTitle: "Cybersecurity with AI, 8 Weeks Live | Datamarcos",
-  metaDescription: "An 8-week live online program on AI in security operations and on securing LLM and agent applications, including OWASP LLM risks, prompt injection and red-teaming. Fees and EMI options shared on a counsellor call.",
-  teaches: ["AI-assisted threat detection and log analysis with verification", "Triage and investigation briefs with a human review step", "Practical use of the OWASP Top 10 for LLM applications", "Prompt injection, data leakage and output-handling risks", "Scoping and documenting a short LLM red-team pass"],
+  metaDescription: "An 8-week live cybersecurity program with 45+ hours of mentor-led training, 25+ labs and 6 real-time projects: networks, Linux, VAPT, SIEM, AI in SecOps and LLM security.",
+  teaches: ["Security fundamentals, network attacks and the MITRE ATT&CK framework", "Linux, cryptography and identity and access management", "Vulnerability assessment with Nessus and OpenVAS", "Threat detection and response with SIEM tools such as Wazuh", "AI-assisted threat detection and log analysis with verification", "Triage and investigation briefs with a human review step", "Practical use of the OWASP Top 10 for LLM applications", "Prompt injection, data leakage and output-handling risks", "Scoping and documenting a short LLM red-team pass"],
   educationalLevel: "Intermediate",
   credentialName: "Datamarcos Certificate of Completion — Cybersecurity with AI",
   applyLead: "Use AI in security work",
   applyEm: "without losing the evidence trail.",
-  applyBody: `Share a few details. A counsellor will talk through your background, weekend-morning or other batch times, the cohort starting ${NEXT_COHORT_LONG}, fees and enrollment.`,
+  applyBody: `Share a few details. A counsellor will talk through your background, preferred batch times, the cohort starting ${NEXT_COHORT_LONG}, fees and enrollment.`,
   applyBullets: [
     "Eight weeks, 6–8 hours a week, live and mentor-led",
-    "US weekend-morning batches, with other regional times available",
+    "45+ hours live, 25+ hands-on labs and 6 real-time projects",
     "Security ops plus LLM and agent application security",
     "Honest scope: not an official CompTIA, SANS or (ISC)² certificate, and no placement or salary guarantees"
   ],
-  trust: ["8 weeks", "Live & mentor-led", "US weekend mornings"],
+  trust: ["8 weeks", "Live & mentor-led", "45+ hours live"],
   successBody: `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG} and fees. Meanwhile, the brochure has the full 8-week curriculum.`,
   related: [
     { href: "/programs/llmops-ai-evaluation", title: "LLMOps & AI Evaluation", blurb: "A production follow-on if you already build LLM apps and want evaluation, observability and hardening." },

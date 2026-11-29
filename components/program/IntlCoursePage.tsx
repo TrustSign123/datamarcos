@@ -12,7 +12,7 @@ import { NEXT_COHORT_FAQ_ANSWER, NEXT_COHORT_ISO, NEXT_COHORT_LONG } from "@/con
 const ORG_ID = `${site.url}/#organization`;
 const MENTOR_ID = `${site.url}/#deepesh-mishra`;
 
-function jsonLdFor(course: IntlCourse, faqs: IntlFaq[]) {
+export function jsonLdFor(course: IntlCourse, faqs: IntlFaq[]) {
   const url = `${site.url}${course.path}`;
   return [
     {
