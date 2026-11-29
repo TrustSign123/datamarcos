@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownToLine, BadgeCheck, Clock3, ArrowRight, ArrowUpRight, BarChart3, Bot, BrainCircuit, Briefcase, CalendarClock, Database, GraduationCap, LineChart, Lock, Rocket, ShieldCheck, Sparkles, Star, Workflow } from "lucide-react";
 import { NEXT_COHORT_SHORT } from "@/config/cohort";
+import { PlacementReadyChip, PlacementReadyCompact } from "@/components/ds/PlacementReady";
 
 export type CatalogCategory = "flagship" | "data" | "pro" | "security";
 
@@ -80,6 +81,7 @@ function FlagshipCard({ p, ctaPrefix, index }: { p: CatalogItem; ctaPrefix: stri
       </div>
       <div className="ds-fcard-body">
         <p>{p.summary}</p>
+        <PlacementReadyCompact slug={p.slug} ctaPrefix={ctaPrefix} />
         <div className="ds-fcard-actions">
           <Link className="ds-btn ds-btn-primary" href={href}>Explore <ArrowUpRight size={16} aria-hidden="true" /></Link>
           <a className="ds-btn ds-btn-ghost" href={p.brochureHref} download data-course={p.leadCourse} data-cta={`${ctaPrefix} - Download Syllabus - ${p.leadCourse}`} aria-label={`Download the ${p.title} syllabus`}><ArrowDownToLine size={16} aria-hidden="true" /> Syllabus</a>
@@ -133,6 +135,7 @@ function MiniCard({ p }: { p: CatalogItem }) {
         <span className="ds-mini-body">
           <b>{p.title}</b>
           <small>{p.tag}</small>
+          <PlacementReadyChip slug={p.slug} />
           <span className="ds-mini-level">{p.level}</span>
         </span>
         <ArrowRight className="ds-mini-go" size={16} aria-hidden="true" />

@@ -13,6 +13,7 @@ import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { CareerJourney } from "@/components/ds/CareerJourney";
 import { LearnerProof, RiskStrip } from "@/components/ds/CourseTrust";
 import { CareerOSJourney } from "@/components/ds/CareerOSJourney";
+import { PlacementReadySection } from "@/components/ds/PlacementReady";
 import { OutcomesStrip } from "@/components/ds/OutcomesStrip";
 import type { JourneyStep } from "@/lib/journey";
 import { DEEPESH_LINKEDIN } from "@/config/home";
@@ -101,6 +102,7 @@ export function CourseLanding(p: CourseLandingProps) {
   );
   const nav: FdeNavItem[] = [
     { id: "fit", label: "Who it's for" },
+    { id: "roadmap", label: "Roadmap" },
     { id: "mentor", label: "Mentor" },
     { id: "learner-stories", label: "Learners" },
     { id: "journey", label: "Journey" },
@@ -149,6 +151,8 @@ export function CourseLanding(p: CourseLandingProps) {
 
       {/* 1b. OUTCOMES STRIP: real learners + CareerOS method, links to /placements */}
       <OutcomesStrip course={p.course} ctaPrefix={p.name} />
+
+      {p.feeSlug && <PlacementReadySection slug={p.feeSlug} course={p.course} ctaPrefix={p.name} />}
 
       {/* 2. ROLES: what this unlocks */}
       {p.roles && p.roles.length > 0 && (
