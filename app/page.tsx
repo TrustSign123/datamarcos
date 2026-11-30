@@ -27,7 +27,6 @@ import { ProgramCatalog } from "@/components/ds/ProgramCatalog";
 import { catalogItems } from "@/config/catalog";
 import { CareerOSJourney } from "@/components/ds/CareerOSJourney";
 import { OutcomesStrip } from "@/components/ds/OutcomesStrip";
-import { JobSeekersSection } from "@/components/home/JobSeekersSection";
 
 const ogTitle = "4 Live Online AI & Data Engineering Courses with Deepesh Mishra | Datamarcos";
 const ogDescription = "Forward Deployed AI Engineer, Generative AI & Agentic AI Engineer, Applied Agentic AI Certification and Advance Data Engineering with Applied GenAI & Agentic AI. Live online courses for students and working professionals, mentor-led by Deepesh Mishra.";
@@ -198,9 +197,6 @@ export default async function Home() {
           <LogoMarquee />
         </div>
       </section>
-
-      {/* 2a. FOR JOB SEEKERS: the new no-code Claude course (featured) + job-oriented flagships */}
-      <JobSeekersSection />
 
       {/* 2b. SOCIAL PROOF IN THEIR OWN VOICE: learner video feedback, right after the hero proof and reach band,
           before visitors explore programs. All videos are real (config/home.ts); click-to-play, nothing loads until tapped. */}
