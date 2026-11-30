@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, BadgeCheck, Clock3, ArrowRight, ArrowUpRight, BarChart3, Bot, BrainCircuit, Briefcase, CalendarClock, Database, GraduationCap, LineChart, Lock, Rocket, ShieldCheck, Sparkles, Star, Workflow } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowDownToLine, BadgeCheck, Clock3, ArrowRight, ArrowUpRight, BarChart3, Bot, BrainCircuit, Briefcase, CalendarClock, ChevronDown, Database, GraduationCap, LineChart, Lock, Rocket, ShieldCheck, Sparkles, Star, Target, Workflow } from "lucide-react";
 import { NEXT_COHORT_SHORT } from "@/config/cohort";
 import { PlacementReadyChip, PlacementReadyCompact } from "@/components/ds/PlacementReady";
 
-export type CatalogCategory = "flagship" | "data" | "pro" | "security";
+export type CatalogCategory = "flagship" | "jobs" | "data" | "pro" | "security";
 
 export type CatalogItem = {
   slug: string;
@@ -20,21 +20,35 @@ export type CatalogItem = {
   facts: string[];
   categories: CatalogCategory[];
   flagship?: boolean;
+  /** Override when the program is not under /programs/<slug>. */
+  href?: string;
 };
 
-type Icon = React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
+type Icon = React.ComponentType<{ size?: number; "aria-hidden"?: boolean; className?: string }>;
+type GroupId = Exclude<CatalogCategory, "flagship">;
 
-/** The three groups the 8 non-flagship programs sit in (Deepesh, 18 Nov 2026: "dive with few categories"). */
-export const CATALOG_GROUPS: { id: Exclude<CatalogCategory, "flagship">; label: string; short: string; line: string; icon: Icon }[] = [
+/** Category groups under "More programs by category". Job-oriented is first (Deepesh, 30 Nov 2026). */
+export const CATALOG_GROUPS: { id: GroupId; label: string; short: string; line: string; icon: Icon }[] = [
+  { id: "jobs", label: "Job-oriented programs", short: "Job-oriented", line: "Skills, a portfolio and career support for your job search.", icon: Target },
   { id: "data", label: "Data & AI Engineering", short: "Data & AI Engineering", line: "Analytics, data science and LLMs in production.", icon: Database },
   { id: "pro", label: "AI for Professionals & Leaders", short: "Professionals & Leaders", line: "Use AI well in the role you have. No coding required.", icon: Briefcase },
   { id: "security", label: "Cybersecurity & AI Security", short: "Security", line: "Secure AI apps and use AI in security operations.", icon: ShieldCheck }
 ];
 
+/** Display order inside the Job-oriented category (Deepesh, 30 Nov 2026). */
+export const JOB_ORIENTED_SLUGS = [
+  "applied-agentic-ai-with-claude",
+  "cybersecurity-with-ai",
+  "forward-deployed-ai-engineer",
+  "genai-agentic-ai-engineer",
+  "advance-data-engineering-genai"
+] as const;
+
 const ICONS: Record<string, Icon> = {
   "forward-deployed-ai-engineer": Rocket,
   "genai-agentic-ai-engineer": BrainCircuit,
   "applied-agentic-ai-certification": Bot,
+  "applied-agentic-ai-with-claude": Sparkles,
   "advance-data-engineering-genai": Database,
   "llmops-ai-evaluation": Workflow,
   "data-analytics-with-ai": BarChart3,
@@ -49,8 +63,23 @@ const ICONS: Record<string, Icon> = {
 function tone(item: Pick<CatalogItem, "categories" | "flagship">) {
   if (item.flagship) return "flag";
   if (item.categories.includes("security")) return "violet";
+  if (item.categories.includes("jobs")) return "amber";
   if (item.categories.includes("data")) return "teal";
   return "blue";
+}
+
+function itemHref(item: Pick<CatalogItem, "slug" | "href">) {
+  return item.href ?? `/programs/${item.slug}`;
+}
+
+function programsForGroup(items: CatalogItem[], id: GroupId) {
+  const list = items.filter((i) => i.categories.includes(id) && (id === "jobs" || !i.flagship));
+  if (id !== "jobs") return list;
+  return [...list].sort((a, b) => {
+    const ai = JOB_ORIENTED_SLUGS.indexOf(a.slug as (typeof JOB_ORIENTED_SLUGS)[number]);
+    const bi = JOB_ORIENTED_SLUGS.indexOf(b.slug as (typeof JOB_ORIENTED_SLUGS)[number]);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+  });
 }
 
 /** Course thumbnail drawn in the blue/white system: icon, name, duration and level. No photos or logos. */
@@ -126,28 +155,75 @@ function FlagshipRow({ items, ctaPrefix }: { items: CatalogItem[]; ctaPrefix: st
   );
 }
 
-function MiniCard({ p }: { p: CatalogItem }) {
+function ThumbCard({ p }: { p: CatalogItem }) {
   const I = ICONS[p.slug] ?? Sparkles;
   return (
     <li>
-      <Link href={`/programs/${p.slug}`} className={`ds-mini ds-mini-${tone(p)}`}>
-        <span className="ds-mini-thumb" aria-hidden="true"><I size={22} aria-hidden /><small>{p.duration}</small></span>
-        <span className="ds-mini-body">
-          <b>{p.title}</b>
-          <small>{p.tag}</small>
-          <PlacementReadyChip slug={p.slug} />
-          <span className="ds-mini-level">{p.level}</span>
+      <Link href={itemHref(p)} className={`ds-tcard ds-tcard-${tone(p)}`}>
+        <span className="ds-tcard-thumb" aria-hidden="true">
+          <span className="ds-tcard-icon"><I size={28} aria-hidden /></span>
+          <small>{p.duration}</small>
         </span>
-        <ArrowRight className="ds-mini-go" size={16} aria-hidden="true" />
+        <span className="ds-tcard-body">
+          <small>{p.tag}</small>
+          <b>{p.title}</b>
+          <PlacementReadyChip slug={p.slug} />
+          <span className="ds-tcard-meta">
+            <span className="ds-tcard-level">{p.level}</span>
+            <span className="ds-tcard-go">Explore <ArrowRight size={15} aria-hidden="true" /></span>
+          </span>
+        </span>
       </Link>
     </li>
   );
 }
 
+function CategoryGroup({ group, items, open, onToggle }: { group: (typeof CATALOG_GROUPS)[number]; items: CatalogItem[]; open: boolean; onToggle: () => void }) {
+  const uid = useId();
+  const panelId = `${uid}-panel`;
+  const btnId = `${uid}-btn`;
+  const GI = group.icon;
+  const list = programsForGroup(items, group.id);
+  return (
+    <section className={`ds-group ds-group-${group.id}${open ? " is-open" : ""}`} aria-label={group.label}>
+      <h4 className="ds-group-h">
+        <button
+          type="button"
+          className="ds-group-btn"
+          id={btnId}
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={onToggle}
+        >
+          <span className="ds-group-icon" aria-hidden="true"><GI size={20} aria-hidden /></span>
+          <span className="ds-group-copy"><b>{group.label}</b><small>{group.line}</small></span>
+          <em>{list.length}</em>
+          <span className="ds-group-toggle">
+            <span className="ds-group-toggle-label">{open ? "Hide programs" : "View programs"}</span>
+            <ChevronDown className="ds-group-chevron" size={18} aria-hidden="true" />
+          </span>
+        </button>
+      </h4>
+      <div className="ds-group-panel" id={panelId} role="region" aria-labelledby={btnId} aria-hidden={!open} inert={!open || undefined}>
+        <div className="ds-group-panel-inner">
+          <ul className="ds-tcards">{list.map((p) => <ThumbCard key={p.slug} p={p} />)}</ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ProgramCatalog({ items, ctaPrefix = "Home program card" }: { items: CatalogItem[]; ctaPrefix?: string }) {
-  const [cat, setCat] = useState<"all" | Exclude<CatalogCategory, "flagship">>("all");
+  const [cat, setCat] = useState<"all" | GroupId>("all");
+  const [open, setOpen] = useState<GroupId | null>(null);
   const flagship = items.filter((i) => i.flagship);
   const groups = CATALOG_GROUPS.filter((g) => cat === "all" || g.id === cat);
+
+  const selectCat = (id: "all" | GroupId) => {
+    setCat(id);
+    setOpen(id === "all" ? null : id);
+  };
+
   return (
     <div className="ds-catalog">
       <div className="ds-catalog-bar">
@@ -159,27 +235,22 @@ export function ProgramCatalog({ items, ctaPrefix = "Home program card" }: { ite
       <div className="ds-catalog-bar ds-catalog-bar-2">
         <h3 className="ds-catalog-h">More programs by category</h3>
         <div className="ds-chips" role="toolbar" aria-label="Filter programs by category">
-          <button type="button" className="ds-chip" aria-pressed={cat === "all"} onClick={() => setCat("all")}>All</button>
+          <button type="button" className="ds-chip" aria-pressed={cat === "all"} onClick={() => selectCat("all")}>All</button>
           {CATALOG_GROUPS.map((g) => (
-            <button key={g.id} type="button" className="ds-chip" aria-pressed={cat === g.id} onClick={() => setCat(g.id)}>{g.short}</button>
+            <button key={g.id} type="button" className="ds-chip" aria-pressed={cat === g.id} onClick={() => selectCat(g.id)}>{g.short}</button>
           ))}
         </div>
       </div>
       <div className={`ds-groups${cat === "all" ? "" : " ds-groups-one"}`}>
-        {groups.map((g) => {
-          const list = items.filter((i) => !i.flagship && i.categories.includes(g.id));
-          const GI = g.icon;
-          return (
-            <section className={`ds-group ds-group-${g.id}`} key={g.id} aria-label={g.label}>
-              <header>
-                <span className="ds-group-icon" aria-hidden="true"><GI size={20} aria-hidden /></span>
-                <span><b>{g.label}</b><small>{g.line}</small></span>
-                <em>{list.length}</em>
-              </header>
-              <ul>{list.map((p) => <MiniCard key={p.slug} p={p} />)}</ul>
-            </section>
-          );
-        })}
+        {groups.map((g) => (
+          <CategoryGroup
+            key={g.id}
+            group={g}
+            items={items}
+            open={open === g.id}
+            onToggle={() => setOpen((current) => (current === g.id ? null : g.id))}
+          />
+        ))}
       </div>
     </div>
   );

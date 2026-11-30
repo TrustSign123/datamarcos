@@ -271,6 +271,24 @@ export const placementReadyPrograms: Record<string, PlacementReadyProgram> = {
         final: true
       }
     ]
+  },
+  "applied-agentic-ai-with-claude": {
+    slug: "applied-agentic-ai-with-claude",
+    course: "Applied Agentic AI with Claude (No-Code)",
+    durationLabel: "8 weeks",
+    kind: "placement",
+    headline: "Be Placement-Ready in 8 weeks",
+    readiness: "Job-ready by week 8",
+    phases: [
+      { when: "Weeks 1–4", title: "Foundations, Claude and prompting", body: "AI foundations for work, agentic AI, Claude essentials and a prompt library for your role." },
+      { when: "Weeks 5–7", title: "Workflows and assistants", body: "A content workflow, office assistant and research assistant you can show in a portfolio." },
+      {
+        when: "Week 8",
+        title: CAREER_CLOSE,
+        body: "Capstone project and portfolio, plus resume, CV, LinkedIn, mock interviews and job-search support already in this program.",
+        final: true
+      }
+    ]
   }
 };
 
