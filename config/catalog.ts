@@ -26,7 +26,7 @@ const INTL_CATS: Record<string, CatalogCategory[]> = {
   "ai-security-secops": ["security"]
 };
 
-/** Applied Agentic AI with Claude: facts already published on the course page and in the job-seekers section. */
+/** Applied Agentic AI with Claude: facts already published on the course page. */
 const CLAUDE_CATALOG: Omit<CatalogItem, "brochureHref"> = {
   slug: "applied-agentic-ai-with-claude",
   href: CLAUDE_COURSE_PATH,
