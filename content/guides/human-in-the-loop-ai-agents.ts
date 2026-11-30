@@ -330,7 +330,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "A runnable copy of the approval example (standard library and LangGraph), with tests, is in the [agentic-ai-projects repository](https://github.com/datamarcos-official/agentic-ai-projects) on GitHub."
+      "text": "A runnable copy of the approval example (standard library and LangGraph), with tests, is in the [agentic-ai-projects repository](https://github.com/datamarcos-official/agentic-ai-projects/tree/main/examples/human-approval) on GitHub."
     }
   ],
   "faqs": [

@@ -345,7 +345,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "A runnable copy of the script, with tests, is in the [agentic-ai-projects repository](https://github.com/datamarcos-official/agentic-ai-projects) on GitHub."
+      "text": "A runnable copy of the script, with tests, is in the [agentic-ai-projects repository](https://github.com/datamarcos-official/agentic-ai-projects/tree/main/examples/rag-pipeline) on GitHub."
     }
   ],
   "faqs": [
