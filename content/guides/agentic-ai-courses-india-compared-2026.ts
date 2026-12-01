@@ -11,8 +11,8 @@ export const guide: Guide = {
   "h1": "Agentic AI Courses in India Compared (2026)",
   "description": "Compare 17 agentic AI courses in India, from IIT, IIIT and BITS certificates to live bootcamps and self-paced options, by duration, live hours, projects and credential.",
   "datePublished": "2026-10-29",
-  "dateModified": "2026-11-27",
-  "lastReviewed": "2026-11-27",
+  "dateModified": "2026-12-01",
+  "lastReviewed": "2026-12-01",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -418,6 +418,14 @@ export const guide: Guide = {
       "a": "The courses in this guide range from about 1 hour (GUVI's recorded primer) to about 35 weeks (BITS Pilani Digital). Live, build-focused options such as The Gen Academy's 6-week cohort, Datamarcos's 8-week certification and Simplilearn's 10-week course sit in between."
     },
     {
+      "q": "Which online agentic AI courses have a cohort with weekly deadlines instead of being fully on demand?",
+      "a": "Look for a fixed start date, live sessions every week and a project due each week or module. The \"Live hours / weekly time\" column in the table above shows which courses are live and which are self-paced or recorded. Datamarcos's Applied Agentic AI Certification runs eight modules, one per week, each with a project, in small live batches."
+    },
+    {
+      "q": "When are the Datamarcos agentic AI classes?",
+      "a": "As listed on the Datamarcos course pages on 1 December 2026, all current batches start on 5 December 2026. The Generative AI & Agentic AI Engineer program has two live sessions a week plus a weekday lab, about 8 to 12 hours a week in total. Exact session days and times are confirmed on a counsellor call."
+    },
+    {
       "q": "Do I need to know machine learning to learn agentic AI?",
       "a": "Not deeply. Most agentic work uses existing LLMs through APIs, so Python, APIs, data handling and good software practice matter more than training models."
     },
@@ -427,7 +435,7 @@ export const guide: Guide = {
     },
     {
       "q": "Is the Datamarcos Applied Agentic AI Certification live?",
-      "a": "Yes. It's an 8-week, live, mentor-led online program with a project in every module and an integrated capstone. Admissions shares cohort dates after a consultation."
+      "a": "Yes. It's an 8-week, live, mentor-led online program led by Deepesh Mishra, with one module and one project each week and an integrated capstone. The next batch starts on 5 December 2026, and exact session days and times are confirmed on a counsellor call."
     }
   ],
   "sources": [

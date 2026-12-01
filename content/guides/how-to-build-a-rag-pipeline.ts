@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "How to Build a RAG Pipeline: A Step-by-Step Guide with Python Code",
   "description": "Build a RAG pipeline step by step: load, chunk, index, retrieve, prompt, generate and evaluate. Runnable Python code, architecture choices and common mistakes.",
   "datePublished": "2026-11-17",
-  "dateModified": "2026-11-29",
-  "lastReviewed": "2026-11-29",
+  "dateModified": "2026-12-01",
+  "lastReviewed": "2026-12-01",
   "ogImage": "/images/guides/rag-pipeline-steps-og.webp",
   "howTo": {
     "steps": [
@@ -275,6 +275,10 @@ export const guide: Guide = {
       ]
     },
     {
+      "type": "p",
+      "text": "Full checklist: [data governance and privacy for AI systems](/guides/data-governance-and-privacy-for-ai-systems)."
+    },
+    {
       "type": "h2",
       "id": "should-i-use-langchain-or-llamaindex-to-build-a-rag-pipeline",
       "text": "Should I use LangChain or LlamaIndex to build a RAG pipeline?"
@@ -354,6 +358,10 @@ export const guide: Guide = {
       "a": "Load documents, split them into chunks with metadata, index the chunks (keyword search, embeddings or both), retrieve the most relevant chunks for a question, add them to a prompt with clear rules, generate an answer that cites them, and evaluate retrieval and answers on a fixed test set."
     },
     {
+      "q": "How do I build a RAG pipeline from a crawled website?",
+      "a": "Crawl only sites you own or have permission to use: read robots.txt, start from sitemap.xml, and use each page's lastmod date to re-crawl changed pages. Strip menus, footers and cookie banners, keep the URL, title and headings as metadata, chunk by heading, then index and retrieve as usual, citing the page URL in every answer."
+    },
+    {
       "q": "Can I build a RAG pipeline in Python without LangChain?",
       "a": "Yes. A basic pipeline needs only a way to split text, a way to search it (TF-IDF, BM25 or embeddings) and a model call. Building it in plain Python first helps you understand what frameworks such as LangChain or LlamaIndex do for you."
     },
@@ -422,6 +430,14 @@ export const guide: Guide = {
     {
       "label": "OWASP Top 10 for LLM Applications 2025",
       "url": "https://genai.owasp.org/llm-top-10/"
+    },
+    {
+      "label": "RFC 9309, Robots Exclusion Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309.html"
+    },
+    {
+      "label": "sitemaps.org protocol",
+      "url": "https://www.sitemaps.org/protocol.html"
     }
   ]
 };

@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions",
   "description": "How to make AI agents wait for human approval before sensitive actions: which platforms support it (LangGraph, n8n, CrewAI, OpenAI Agents SDK, ADK) and tested code.",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-11-29",
-  "lastReviewed": "2026-11-29",
+  "dateModified": "2026-12-01",
+  "lastReviewed": "2026-12-01",
   "ogImage": "/images/guides/hitl-approval-flow-og.webp",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
@@ -115,7 +115,8 @@ export const guide: Guide = {
     {
       "type": "h2",
       "id": "which-ai-platforms-support-human-approval-before-sensitive-actions",
-      "text": "Which AI platforms support human approval before sensitive actions?"
+      "alsoId": "which-platforms-support-human-in-the-loop-approval-for-agentic-ai-actions",
+      "text": "Which platforms support human-in-the-loop approval for agentic AI actions?"
     },
     {
       "type": "p",
@@ -298,6 +299,10 @@ export const guide: Guide = {
         "**Keep approvals rare enough to be read.** Tier your tools; if reviewers approve hundreds of trivial requests a day, they stop reading.",
         "**Keep the review channel trusted.** Anyone who can answer the approval message can approve the action, so restrict who receives it."
       ]
+    },
+    {
+      "type": "p",
+      "text": "Approval is one control among several; see [data governance and privacy for AI systems](/guides/data-governance-and-privacy-for-ai-systems)."
     },
     {
       "type": "h2",

@@ -81,7 +81,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "A typical week, across those descriptions, is some mix of discovery with a customer, building or integrating a system in their environment, hardening it for production, and feeding what you learned back to the product team. That is why FDE interviews test customer skills as well as code."
+      "text": "A typical week, across those descriptions, is some mix of discovery with a customer, building or integrating a system in their environment, hardening it for production, and feeding what you learned back to the product team. That is why FDE interviews test customer skills as well as code. How this differs from an AI engineer role: [FDE vs AI engineer](/guides/forward-deployed-engineer-vs-ai-engineer)."
     },
     {
       "type": "h2",
