@@ -16,9 +16,9 @@ export default function GuidesIndex() {
   // The index only exists while at least one guide is approved.
   if (approvedGuides.length === 0) notFound();
   // FDE guides are pinned first on the hub (FDE best-in-class brief, 31 Oct 2026); the cluster order elsewhere is unchanged.
-  const PINNED = "Forward Deployed Engineering";
+  const PINNED = "Forward Deployed Engineering" as const;
   const order = [PINNED, ...GUIDE_CLUSTERS.filter((c) => c !== PINNED)];
-  const groups = order.map((c) => ({ cluster: c, guides: approvedGuides.filter((g) => g.cluster === c) })).filter((g) => g.guides.length);
+  const groups = order.map((c) => ({ cluster: c, guides: approvedGuides.filter((g) => g.cluster === c || g.alsoInClusters?.includes(c)) })).filter((g) => g.guides.length);
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -44,6 +44,9 @@ export default function GuidesIndex() {
         {groups.map(({ cluster, guides }) => (
           <section key={cluster} aria-labelledby={`cluster-${cluster}`}>
             <h2 id={`cluster-${cluster}`}>{cluster}</h2>
+            {cluster === "Agentic AI" && (
+              <p className="guide-cluster-note">Want a structured, live cohort? Compare live and self-paced options in <Link href="/guides/agentic-ai-courses-india-compared-2026">agentic AI courses in India compared</Link>.</p>
+            )}
             <div className="guide-cards">
               {guides.map((g) => (
                 <Link key={g.slug} className="guide-card" href={`/guides/${g.slug}`}>

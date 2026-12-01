@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Prompt Engineering vs Context Engineering: What's the Difference and Which Should You Learn?",
   "description": "Prompt engineering vs context engineering explained: definitions from Anthropic and LangChain, a side-by-side table, worked examples, techniques and what to learn first.",
   "datePublished": "2026-11-17",
-  "dateModified": "2026-11-27",
-  "lastReviewed": "2026-11-27",
+  "dateModified": "2026-12-01",
+  "lastReviewed": "2026-12-01",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -331,6 +331,10 @@ export const guide: Guide = {
     {
       "q": "Is prompt engineering a component within context engineering?",
       "a": "Yes, that is the most accurate way to describe the relationship. Context engineering covers everything a model sees at each step, including instructions, examples, retrieved documents, tool definitions and memory, and the prompt is one of those parts. Context engineering does not replace prompt engineering, and it is not just a longer system prompt."
+    },
+    {
+      "q": "What is context engineering, as distinct from prompt engineering?",
+      "a": "Context engineering is designing and managing everything a model sees at each step: instructions, examples, retrieved documents, tool definitions, conversation history and memory, kept small and relevant. Prompt engineering is narrower: wording and structuring the instructions themselves. So prompt engineering is one component of context engineering, not a separate or competing discipline."
     },
     {
       "q": "Is context engineering replacing prompt engineering?",

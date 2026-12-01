@@ -18,6 +18,8 @@ Datamarcos runs live, mentor-led online programs led by founder Deepesh Mishra, 
 - [Forward Deployed Engineer (FDE) Courses in India Compared (2026)](https://www.datamarcos.com/guides/forward-deployed-engineer-courses-india-compared-2026)
 - [Forward Deployed Engineer Interview Questions and How to Prepare](https://www.datamarcos.com/guides/forward-deployed-engineer-interview-questions)
 - [Forward Deployed Engineer Jobs in India: Roles, Skills and Companies Hiring](https://www.datamarcos.com/guides/forward-deployed-engineer-jobs-india)
+- [Forward Deployed Engineer vs AI Engineer: Differences, Skills and Which to Choose](https://www.datamarcos.com/guides/forward-deployed-engineer-vs-ai-engineer)
+- [Data Governance and Privacy for AI Systems: A Practical Guide for Engineers](https://www.datamarcos.com/guides/data-governance-and-privacy-for-ai-systems)
 - [What Is Agentic AI? A Practical Explanation for Engineers](https://www.datamarcos.com/guides/what-is-agentic-ai)
 - [Agentic AI Roadmap 2026: From Python Basics to Production Agents](https://www.datamarcos.com/guides/agentic-ai-roadmap)
 - [Agentic AI Engineer Jobs: Skills Employers Ask For](https://www.datamarcos.com/guides/agentic-ai-engineer-jobs-skills)

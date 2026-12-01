@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Data Engineering Roadmap 2026: From SQL to AI-Ready Data Platforms",
   "description": "A step-by-step data engineering roadmap for 2026: SQL and Python, cloud data lakes, Spark, orchestration, dbt, streaming and data quality, then RAG and AI-ready data.",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-11-27",
-  "lastReviewed": "2026-11-27",
+  "dateModified": "2026-12-01",
+  "lastReviewed": "2026-12-01",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -216,6 +216,10 @@ export const guide: Guide = {
       ]
     },
     {
+      "type": "p",
+      "text": "For AI systems specifically (PII masking, permission-aware retrieval, erasure), see [data governance and privacy for AI systems](/guides/data-governance-and-privacy-for-ai-systems)."
+    },
+    {
       "type": "h2",
       "id": "stage-8-ai-ready-data-rag-and-agents",
       "text": "Stage 8: AI-ready data, RAG and agents"
@@ -313,6 +317,7 @@ export const guide: Guide = {
       "items": [
         "Community checklist: the [data engineer roadmap on roadmap.sh](https://roadmap.sh/data-engineer).",
         "Official docs: [Spark](https://spark.apache.org/docs/latest/), [Airflow](https://airflow.apache.org/docs/apache-airflow/stable/index.html), [dbt](https://docs.getdbt.com/docs/introduction), [Kafka](https://kafka.apache.org/documentation/), [Delta Lake](https://docs.delta.io/latest/index.html), [Iceberg](https://iceberg.apache.org/docs/latest/).",
+        "Official blogs to follow: [Databricks blog](https://www.databricks.com/blog), [dbt Labs blog](https://www.getdbt.com/blog), [Apache Airflow blog](https://airflow.apache.org/blog/), [Apache Spark news](https://spark.apache.org/news/).",
         "Compare structured options in our [data engineering courses with GenAI in India compared](/guides/data-engineering-courses-with-genai-india-compared-2026) guide."
       ]
     },
@@ -338,6 +343,10 @@ export const guide: Guide = {
     {
       "q": "What is the best data engineering roadmap for beginners in 2026?",
       "a": "Start with SQL and data modelling, then Python, one cloud's storage and data lake, Spark with a table format such as Delta Lake or Iceberg, orchestration and dbt, streaming, data quality and governance, and finally AI-ready data skills such as embeddings, vector search and RAG pipelines."
+    },
+    {
+      "q": "How can I learn AI data engineering from blogs in 2026?",
+      "a": "Use blogs to stay current, not as your roadmap. Follow official sources such as the Databricks blog, the dbt Labs blog, the Apache Airflow blog and Apache Spark news for new features, then rebuild one idea from each post in your own portfolio pipeline. Pair them with this roadmap's stages and the official docs to fill gaps."
     },
     {
       "q": "Which cloud should I learn first for data engineering?",

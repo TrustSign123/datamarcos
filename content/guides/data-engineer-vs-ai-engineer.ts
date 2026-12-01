@@ -120,7 +120,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "So \"data engineer vs AI engineer\" is increasingly a question of **which first**, not **which one**."
+      "text": "So \"data engineer vs AI engineer\" is increasingly a question of **which first**, not **which one**. Governance is a shared job too: see [data governance and privacy for AI systems](/guides/data-governance-and-privacy-for-ai-systems)."
     },
     {
       "type": "h2",

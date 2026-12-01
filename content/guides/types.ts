@@ -11,7 +11,7 @@ export type GuideCluster = "Agentic AI" | "Generative AI" | "Data Engineering" |
 
 export type GuideBlock =
   | { type: "p"; text: string }
-  | { type: "h2"; text: string; id: string }
+  | { type: "h2"; text: string; id: string; alsoId?: string }
   | { type: "h3"; text: string; id: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
@@ -41,6 +41,8 @@ export type Guide = {
   /** When set, Article JSON-LD publishes this Person (worksFor the Datamarcos Organization) as the author instead of the Organization. */
   authorPerson?: { name: string; jobTitle: string };
   cluster: GuideCluster;
+  /** Extra hub groups this guide should also appear in (optional). */
+  alsoInClusters?: GuideCluster[];
   relatedProgram: { href: string; title: string; summary: string; cta: string };
   /** Optional author box shown after the FAQ, with a "reviewed on" date (ISO). Use only facts published elsewhere on the site. */
   authorBox?: { name: string; role: string; bio: string; image?: string; imageAlt?: string; profileUrl?: string; reviewedOn: string };

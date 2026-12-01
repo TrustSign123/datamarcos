@@ -53,7 +53,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Google autocomplete in India follows the same spread: people search “agentic ai engineer jobs”, “ai engineer jobs”, “generative ai jobs” and “llm engineer jobs”. Search interest is not the same for each phrase. In a Google Trends India, last-12-months comparison fetched on 29 November 2026, **“ai engineer jobs” had a mean relative interest of 62.1**, “generative ai jobs” 22.4, “agentic ai jobs” 11.3 and “llm engineer jobs” 0.8. Those numbers are relative within that batch, not search volumes. The practical implication is: **search and apply under several titles**, and judge the role by the duties, not by whether the heading says “agentic.”"
+      "text": "Google autocomplete in India follows the same spread: people search “agentic ai engineer jobs”, “ai engineer jobs”, “generative ai jobs” and “llm engineer jobs”. Search interest is not the same for each phrase. In a Google Trends India, last-12-months comparison fetched on 29 November 2026, **“ai engineer jobs” had a mean relative interest of 62.1**, “generative ai jobs” 22.4, “agentic ai jobs” 11.3 and “llm engineer jobs” 0.8. Those numbers are relative within that batch, not search volumes. The practical implication is: **search and apply under several titles**, and judge the role by the duties, not by whether the heading says “agentic.” If you are weighing a customer-facing path, compare [FDE vs AI engineer](/guides/forward-deployed-engineer-vs-ai-engineer)."
     },
     {
       "type": "h2",
@@ -198,7 +198,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "**EY, Agentic AI Engineer – Manager (New York).** This is a senior, US-based posting (7–9 years), included because it states the job in unusually clear engineering language. To qualify, EY asks for “Hands-on evidence of shipping large-language-model applications, agents, or complex model-driven workflows used for real work,” plus “Strong capability in Python, TypeScript, or another language used for production services,” experience with “model APIs, structured outputs, retrieval, tool use, and evaluation of variable behavior,” and “access boundaries and scoped authority.” Among the listed responsibilities: “Design agent architectures that use deterministic steps, a single-agent loop, or coordinated agents only when measured performance justifies the complexity”; “Implement scoped identities, credentials, budgets, approval points, and emergency containment so agents act within explicit limits”; and “Build representative tests that measure verified task success, tool use, recovery, human takeover, and prohibited actions rather than isolated responses.” The “ideally” list includes “Experience with MCP or comparable standards.” The role “requires up to 50% travel” ([EY posting](https://careers.ey.com/ey/job/New-York-Agentic-AI-Engineer-Manager-NY-10001-8604/1450048533/))."
+      "text": "**EY, Agentic AI Engineer – Manager (New York)** (posting closed by 1 December 2026; quoted as it read on 29 November 2026). This is a senior, US-based posting (7–9 years), included because it states the job in unusually clear engineering language. To qualify, EY asks for “Hands-on evidence of shipping large-language-model applications, agents, or complex model-driven workflows used for real work,” plus “Strong capability in Python, TypeScript, or another language used for production services,” experience with “model APIs, structured outputs, retrieval, tool use, and evaluation of variable behavior,” and “access boundaries and scoped authority.” Among the listed responsibilities: “Design agent architectures that use deterministic steps, a single-agent loop, or coordinated agents only when measured performance justifies the complexity”; “Implement scoped identities, credentials, budgets, approval points, and emergency containment so agents act within explicit limits”; and “Build representative tests that measure verified task success, tool use, recovery, human takeover, and prohibited actions rather than isolated responses.” The “ideally” list includes “Experience with MCP or comparable standards.” The role “requires up to 50% travel” ([EY posting](https://careers.ey.com/ey/job/New-York-Agentic-AI-Engineer-Manager-NY-10001-8604/1450048533/))."
     },
     {
       "type": "p",
@@ -331,7 +331,7 @@ export const guide: Guide = {
       "url": "https://agenticcareers.co/roles/ai-agent-engineer"
     },
     {
-      "label": "EY, Agentic AI Engineer – Manager",
+      "label": "EY, Agentic AI Engineer – Manager (closed by 1 Dec 2026)",
       "url": "https://careers.ey.com/ey/job/New-York-Agentic-AI-Engineer-Manager-NY-10001-8604/1450048533/"
     },
     {

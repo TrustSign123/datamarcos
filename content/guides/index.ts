@@ -20,6 +20,8 @@ import { guide as humanInTheLoopAiAgents } from "./human-in-the-loop-ai-agents";
 import { guide as fdeJobsIndia } from "./forward-deployed-engineer-jobs-india";
 import { guide as agenticAiEngineerJobsSkills } from "./agentic-ai-engineer-jobs-skills";
 import { guide as dataEngineerJobFresher } from "./how-to-get-a-data-engineer-job-as-a-fresher";
+import { guide as fdeVsAiEngineer } from "./forward-deployed-engineer-vs-ai-engineer";
+import { guide as dataGovernanceForAi } from "./data-governance-and-privacy-for-ai-systems";
 
 /** Every guide file, any status. Only `approved` ones are exposed by lib/guides.ts. */
-export const allGuides: Guide[] = [fdeCoursesCompared2026, agenticCoursesCompared2026, genaiCoursesCompared2026, deCoursesCompared2026, ragVsFineTuning, whatIsFde, langgraphVsCrewaiVsAutogen, whatIsAgenticAi, fdeInterviewQuestions, dataEngineerVsAiEngineer, agenticAiProjects, howToBuildAnMcpServer, n8nVsLanggraph, agenticAiRoadmap, dataEngineeringRoadmap, howToBuildARagPipeline, promptEngineeringVsContextEngineering, humanInTheLoopAiAgents, fdeJobsIndia, agenticAiEngineerJobsSkills, dataEngineerJobFresher];
+export const allGuides: Guide[] = [fdeCoursesCompared2026, agenticCoursesCompared2026, genaiCoursesCompared2026, deCoursesCompared2026, ragVsFineTuning, whatIsFde, langgraphVsCrewaiVsAutogen, whatIsAgenticAi, fdeInterviewQuestions, dataEngineerVsAiEngineer, agenticAiProjects, howToBuildAnMcpServer, n8nVsLanggraph, agenticAiRoadmap, dataEngineeringRoadmap, howToBuildARagPipeline, promptEngineeringVsContextEngineering, humanInTheLoopAiAgents, fdeJobsIndia, agenticAiEngineerJobsSkills, dataEngineerJobFresher, fdeVsAiEngineer, dataGovernanceForAi];
