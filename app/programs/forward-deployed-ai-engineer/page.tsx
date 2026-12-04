@@ -611,7 +611,7 @@ export default async function ForwardDeployedAIEngineerPage() {
           <div className="ds-pdf"><GatedBrochureFrame src={FDE_BROCHURE} title="Forward Deployed AI Engineer program brochure" course={FDE_COURSE} cover="/images/forward-deployed-ai-engineer/brochure-cover-preview.webp" /></div>
         </div>
       </section>
-      <RelatedGuides slugs={["forward-deployed-engineer-courses-india-compared-2026", "what-is-a-forward-deployed-engineer", "forward-deployed-engineer-interview-questions", "how-to-build-a-rag-pipeline", "human-in-the-loop-ai-agents", "forward-deployed-engineer-jobs-india", "forward-deployed-engineer-vs-ai-engineer", "data-governance-and-privacy-for-ai-systems"]} wrapClassName="ds-wrap" />
+      <RelatedGuides slugs={["forward-deployed-engineer-courses-india-compared-2026", "what-is-a-forward-deployed-engineer", "forward-deployed-engineer-interview-questions", "how-to-build-a-rag-pipeline", "human-in-the-loop-ai-agents", "forward-deployed-engineer-jobs-india", "forward-deployed-engineer-vs-ai-engineer", "data-governance-and-privacy-for-ai-systems", "how-to-deploy-llm-applications-in-production", "how-to-evaluate-llm-apps-and-ai-agents"]} wrapClassName="ds-wrap" />
 
       {/* 14. APPLY: counselling call, risk reversal */}
       <section className="ds-apply" id="apply" aria-labelledby="fx-apply-title">

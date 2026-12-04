@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions",
   "description": "How to make AI agents wait for human approval before sensitive actions: which platforms support it (LangGraph, n8n, CrewAI, OpenAI Agents SDK, ADK) and tested code.",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-01",
-  "lastReviewed": "2026-12-01",
+  "dateModified": "2026-12-04",
+  "lastReviewed": "2026-12-04",
   "ogImage": "/images/guides/hitl-approval-flow-og.webp",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
@@ -196,6 +196,20 @@ export const guide: Guide = {
       "text": "If you are still choosing a framework, our [LangGraph vs CrewAI vs AutoGen](/guides/langgraph-vs-crewai-vs-autogen) and [n8n vs LangGraph](/guides/n8n-vs-langgraph) guides compare them on more than approvals."
     },
     {
+      "type": "h3",
+      "id": "approval-before-code-changes-data-uploads-and-connector-actions",
+      "text": "Approval before code changes, data uploads and connector actions"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Code changes.** Claude Code's default mode \"prompts before most edits, shell commands, and network requests\" ([Claude Code permissions](https://code.claude.com/docs/en/permissions)), and OpenAI's Codex uses a sandbox plus \"an approval policy that controls when it must stop and ask you before acting\" ([Codex agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)). Keep a reviewed pull request as the final gate.",
+        "**Sensitive data leaving the organisation.** Treat upload, email and external-API tools as approval-required, and back them with least-privilege credentials and allowlisted destinations.",
+        "**Connector (MCP) actions.** The OpenAI Agents SDK lets you set `require_approval` on hosted MCP tools to \"always\", \"never\" or a per-tool mapping, with an `on_approval_request` callback ([OpenAI Agents SDK, MCP](https://openai.github.io/openai-agents-python/mcp/)).",
+        "**An expert approving every answer.** Put each draft answer in a review queue before it is returned; the LangGraph and n8n patterns below work for this too."
+      ]
+    },
+    {
       "type": "h2",
       "id": "how-do-i-add-an-approval-step-in-langgraph",
       "text": "How do I add an approval step in LangGraph?"
@@ -305,6 +319,10 @@ export const guide: Guide = {
       "text": "Approval is one control among several; see [data governance and privacy for AI systems](/guides/data-governance-and-privacy-for-ai-systems)."
     },
     {
+      "type": "p",
+      "text": "Test your approval rules in your evaluation set too: see [how to evaluate LLM apps and AI agents](/guides/how-to-evaluate-llm-apps-and-ai-agents)."
+    },
+    {
       "type": "h2",
       "id": "what-are-common-human-in-the-loop-mistakes",
       "text": "What are common human-in-the-loop mistakes?"
@@ -346,6 +364,22 @@ export const guide: Guide = {
     {
       "q": "Which AI agent platforms support human approval before sensitive actions?",
       "a": "LangGraph (interrupts), LangChain (HumanInTheLoopMiddleware), n8n (human review on AI Agent tools), CrewAI (the @human_feedback decorator in Flows), the OpenAI Agents SDK (needs_approval), Microsoft Agent Framework (ApprovalRequiredAIFunction) and Google ADK (tool confirmation) all support it. Check each project's docs, as features change often."
+    },
+    {
+      "q": "Which agentic coding tools ask for human approval before code changes are applied?",
+      "a": "Coding agents usually ask before they act. Claude Code's default (Manual) mode prompts before most edits, shell commands and network requests, and OpenAI's Codex pairs a sandbox with an approval policy that decides when it must stop and ask you. For any coding agent, also require a reviewed pull request before changes reach the main branch."
+    },
+    {
+      "q": "Which systems require human approval before an AI agent uploads sensitive data?",
+      "a": "Treat any tool that sends data outside the organisation (an upload, an email, an external API call) as approval-required. LangGraph, n8n and the OpenAI Agents SDK can pause that tool call for a reviewer. Back it with least-privilege credentials, an allowlist of destinations and data-loss-prevention rules, so the upload is blocked even if approval is skipped."
+    },
+    {
+      "q": "How can AI assistants request human approval before high-risk connector actions?",
+      "a": "Put the approval at the tool or connector boundary. The MCP specification says there should always be a human in the loop who can deny tool invocations, and the OpenAI Agents SDK lets you set require_approval for hosted MCP tools to always, never or per tool name, with a callback for programmatic decisions. Approve writes; let read-only tools run."
+    },
+    {
+      "q": "How can an expert approve each answer before it goes to other people's AI agents?",
+      "a": "Expose your knowledge as a tool or MCP server that puts each draft answer in a review queue instead of returning it straight away. You approve, edit or reject it, and only then is it returned. In LangGraph that is an interrupt before the reply; in n8n, a human review step on the sending tool. Expect slower replies."
     },
     {
       "q": "How do I add an approval step in LangGraph?",
@@ -424,6 +458,18 @@ export const guide: Guide = {
     {
       "label": "OWASP Top 10 for LLM Applications 2025: LLM06 Excessive Agency",
       "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "label": "Claude Code, Configure permissions",
+      "url": "https://code.claude.com/docs/en/permissions"
+    },
+    {
+      "label": "OpenAI Codex, Agent approvals & security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security"
+    },
+    {
+      "label": "OpenAI Agents SDK, MCP",
+      "url": "https://openai.github.io/openai-agents-python/mcp/"
     }
   ]
 };

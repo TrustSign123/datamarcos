@@ -289,7 +289,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Point 11 matters more than it looks. Add access-control tests to your evaluation set, for example \"ask, as a user without HR access, who is on medical leave\", and fail the build if restricted content appears. Our [RAG pipeline guide](/guides/how-to-build-a-rag-pipeline) covers building that evaluation set."
+      "text": "Point 11 matters more than it looks. Add access-control tests to your evaluation set, for example \"ask, as a user without HR access, who is on medical leave\", and fail the build if restricted content appears. Our [RAG pipeline guide](/guides/how-to-build-a-rag-pipeline) covers building that evaluation set. For a runnable harness with release gates, see [how to evaluate LLM apps and AI agents](/guides/how-to-evaluate-llm-apps-and-ai-agents)."
     },
     {
       "type": "h2",

@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Data Engineering Roadmap 2026: From SQL to AI-Ready Data Platforms",
   "description": "A step-by-step data engineering roadmap for 2026: SQL and Python, cloud data lakes, Spark, orchestration, dbt, streaming and data quality, then RAG and AI-ready data.",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-12-01",
-  "lastReviewed": "2026-12-01",
+  "dateModified": "2026-12-04",
+  "lastReviewed": "2026-12-04",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -355,6 +355,10 @@ export const guide: Guide = {
     {
       "q": "Which AI storage subscription suits a data engineering team?",
       "a": "There is no single right subscription. Most teams do best with the object storage of the cloud they already use (Amazon S3, Azure Data Lake Storage or Google Cloud Storage) plus an open table format like Delta Lake or Iceberg. Compare access control, data residency, storage tiers and egress costs, and add a vector store only when RAG needs it."
+    },
+    {
+      "q": "Who offers the best licensing, support and roadmap for an AI-powered database used across data engineering teams?",
+      "a": "No vendor is best for every team, and we don't rank them. Shortlist platforms your cloud already supports, then compare the licence model (per seat, usage or capacity), support tiers and response times, the published roadmap and release notes, and support for open formats such as Delta Lake or Iceberg. Finish with a proof of concept on your data."
     },
     {
       "q": "Is coding required for data engineering?",

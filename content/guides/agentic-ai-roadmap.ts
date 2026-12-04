@@ -248,6 +248,10 @@ export const guide: Guide = {
       "text": "**Stage project:** add an eval harness and tracing to your stage 4 or 5 project, then write down three failures you found and how you fixed them."
     },
     {
+      "type": "p",
+      "text": "Step-by-step, with a runnable harness: [how to evaluate LLM apps and AI agents](/guides/how-to-evaluate-llm-apps-and-ai-agents)."
+    },
+    {
       "type": "h2",
       "id": "stage-7-deployment-and-a-capstone",
       "text": "Stage 7: Deployment and a capstone"
@@ -263,6 +267,10 @@ export const guide: Guide = {
     {
       "type": "p",
       "text": "**Capstone idea:** a document-checking or customer-support workflow that combines RAG (stage 4), tools via MCP (stage 5), human approval, and an eval report (stage 6). One finished capstone is worth more than ten half-built demos."
+    },
+    {
+      "type": "p",
+      "text": "Deploying inside a company? Use our [LLM deployment checklist](/guides/how-to-deploy-llm-applications-in-production)."
     },
     {
       "type": "h2",
