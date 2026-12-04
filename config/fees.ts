@@ -1,8 +1,9 @@
 /**
  * Program fees confirmed by Datamarcos (Deepesh Mishra, 11 Nov 2026).
  * India amounts are in INR and include GST. International amounts are in USD.
- * Seat booking is 5% of the fee, rounded to the nearest rupee or dollar, and is
- * adjusted against the full fee. EMI / instalment figures are the fee divided by
+ * Seat reservation is a flat amount (SEAT_AMOUNT: ₹5,000 India, $100 international)
+ * on every course, adjusted against the full fee. It is only offered when it is
+ * lower than the program fee. EMI / instalment figures are the fee divided by
  * 24 months, rounded up. Do not invent discounts or strikethrough prices.
  *
  * Visible on-page fees are market-specific. Meta, OG and FAQ JSON-LD stay
@@ -13,7 +14,8 @@ import { isIndiaMarket } from "@/lib/geo";
 import { NEXT_COHORT_LONG } from "@/config/cohort";
 
 export const EMI_MONTHS = 24;
-export const SEAT_PERCENT = 5;
+/** Flat seat-reservation amount per market (same on every course). Deepesh, 4 Dec 2026. */
+export const SEAT_AMOUNT = { inr: 5_000, usd: 100 } as const;
 
 export const PROGRAM_PRICE = {
   "forward-deployed-ai-engineer": {
@@ -112,9 +114,9 @@ export function formatUsd(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`;
 }
 
-/** 5% of the fee, rounded to the nearest rupee or dollar. */
-export function seatAmount(fee: number): number {
-  return Math.round((fee * SEAT_PERCENT) / 100);
+/** Flat seat-reservation amount for the market (₹5,000 or $100). */
+export function seatAmount(india: boolean): number {
+  return india ? SEAT_AMOUNT.inr : SEAT_AMOUNT.usd;
 }
 
 /** Fee divided by 24 months, rounded up. */
@@ -130,9 +132,14 @@ export type FeeQuote = {
   currency: "INR" | "USD";
   fee: number;
   seat: number;
+  /** True when a seat reservation is offered (the flat amount is lower than the fee). */
+  seatAvailable: boolean;
+  /** Fee minus the seat amount (what remains after reserving). */
+  balance: number;
   emi: number;
   feeFormatted: string;
   seatFormatted: string;
+  balanceFormatted: string;
   emiFormatted: string;
 };
 
@@ -141,7 +148,7 @@ export function feeQuote(slug: FeeSlug, market: Market): FeeQuote {
   const india = isIndiaMarket(market);
   const fee = india ? program.inr : program.usd;
   const format = india ? formatInr : formatUsd;
-  const seat = seatAmount(fee);
+  const seat = seatAmount(india);
   const emi = emiAmount(fee);
   return {
     slug,
@@ -151,9 +158,12 @@ export function feeQuote(slug: FeeSlug, market: Market): FeeQuote {
     currency: india ? "INR" : "USD",
     fee,
     seat,
+    seatAvailable: seat < fee,
+    balance: Math.max(fee - seat, 0),
     emi,
     feeFormatted: format(fee),
     seatFormatted: format(seat),
+    balanceFormatted: format(Math.max(fee - seat, 0)),
     emiFormatted: format(emi)
   };
 }
@@ -183,7 +193,10 @@ export function programFeeFaqAnswer(slug: FeeSlug, market: Market): string {
   const emi = quote.india
     ? `EMI from ${quote.emiFormatted}/month, up to 24 months, subject to approval (EMI via partner).`
     : `Flexible instalments — from ${quote.emiFormatted}/month over 24 months, subject to approval. Instalment options can also be arranged with our counsellor.`;
-  return `The program fee is ${quote.feeFormatted}${gst}. You can book your seat for ${quote.seatFormatted} (5% of the fee, adjusted against the full fee). ${emi} You can pay the full fee on the program page, or talk to a counsellor. The next cohort starts on ${NEXT_COHORT_LONG}.`;
+  const seatLine = quote.seatAvailable
+    ? ` You can reserve your seat for ${quote.seatFormatted} (adjusted against the full fee; balance ${quote.balanceFormatted}).`
+    : "";
+  return `The program fee is ${quote.feeFormatted}${gst}.${seatLine} ${emi} You can pay the full fee on the program page, or talk to a counsellor. The next cohort starts on ${NEXT_COHORT_LONG}.`;
 }
 
 export function allProgramFeesFaqAnswer(market: Market): string {
@@ -193,8 +206,8 @@ export function allProgramFeesFaqAnswer(market: Market): string {
     return `${quote.title}: ${quote.feeFormatted}${gst}`;
   });
   const emi = isIndiaMarket(market)
-    ? "You can book a seat for 5% of the fee (adjusted against the full fee). EMI from the monthly amount listed on each program page is available up to 24 months, subject to approval (EMI via partner)."
-    : "You can book a seat for 5% of the fee (adjusted against the full fee). Flexible instalments from the monthly amount listed on each program page are available over 24 months, subject to approval. You can also ask our counsellor about instalment options.";
+    ? `You can reserve a seat for ${formatInr(SEAT_AMOUNT.inr)} on programs priced above that (adjusted against the full fee). EMI from the monthly amount listed on each program page is available up to 24 months, subject to approval (EMI via partner).`
+    : `You can reserve a seat for ${formatUsd(SEAT_AMOUNT.usd)} on every program (adjusted against the full fee). Flexible instalments from the monthly amount listed on each program page are available over 24 months, subject to approval. You can also ask our counsellor about instalment options.`;
   return `${lines.join(". ")}. ${emi}`;
 }
 

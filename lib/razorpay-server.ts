@@ -62,13 +62,16 @@ export async function createProgramOrder(input: PaymentOrderInput): Promise<
   const auth = credentials();
   const quote = feeQuote(input.slug, input.market);
   const intent = paymentIntentLabel(input.type, quote.leadCourse);
+  if (input.type === "seat" && !quote.seatAvailable) {
+    return { ok: false, status: 400, error: "A seat reservation is not offered for this program. Please pay the program fee or talk to a counsellor.", fallback: "lead", intent };
+  }
   if (!auth) {
     return { ok: false, status: 503, error: "Online payment is not configured yet.", fallback: "lead", intent };
   }
 
   const amount = paymentAmountMinor(quote, input.type);
   const description = input.type === "seat"
-    ? `Book your seat – ${quote.title}`
+    ? `Reserve your seat – ${quote.title}`
     : `Program fee – ${quote.title}`;
   const receipt = `dm-${input.type}-${Date.now().toString(36)}`.slice(0, 40);
 
