@@ -38,7 +38,7 @@ function openLeadFallback(course: string, type: PaymentType) {
   const intent = paymentIntentLabel(type, course);
   const api = (window as Window & { DMLead?: { open: (opts: Record<string, string>) => void } }).DMLead;
   if (api?.open) {
-    api.open({ course, cta: intent, intent, title: type === "seat" ? "Book your seat" : "Pay the program fee" });
+    api.open({ course, cta: intent, intent, title: type === "seat" ? "Reserve your seat" : "Pay the program fee" });
     return;
   }
   const button = document.createElement("button");
@@ -162,7 +162,7 @@ export function FeesEnrolmentClient({ quote, paymentsEnabled }: { quote: FeeQuot
     }
   }
 
-  const payLabel = paying === "seat" ? `Pay ${quote.seatFormatted} to book your seat` : `Pay ${quote.feeFormatted}`;
+  const payLabel = paying === "seat" ? `Pay ${quote.seatFormatted} to reserve your seat` : `Pay ${quote.feeFormatted}`;
 
   const counsellorCta = useMemo(() => ({
     course: quote.leadCourse,
@@ -174,20 +174,22 @@ export function FeesEnrolmentClient({ quote, paymentsEnabled }: { quote: FeeQuot
       <div className="dm-fees-wrap">
         <header className="dm-fees-head">
           <p className="dm-fees-eyebrow">Fees &amp; enrolment</p>
-          <h2 id="dm-fees-title">Book a seat, pay the fee, or choose EMI.</h2>
-          <p>Prices below are for this program. The 5% seat booking is adjusted against the full fee. No discounts are shown here — the figure is the current program fee.</p>
+          <h2 id="dm-fees-title">{quote.seatAvailable ? "Reserve your seat, pay the fee, or choose EMI." : "Pay the fee or choose EMI."}</h2>
+          <p>Prices below are for this program.{quote.seatAvailable ? ` The ${quote.seatFormatted} seat reservation is adjusted against the full fee.` : ""} No discounts are shown here — the figure is the current program fee.</p>
           <p className="dm-fees-start"><CalendarClock size={15} aria-hidden="true" /> Next batch starts {NEXT_COHORT_LONG}.</p>
         </header>
         {done && <p className="dm-fees-done" role="status">{done}</p>}
-        <div className="dm-fees-grid">
-          <article className="dm-fees-card">
-            <p className="dm-fees-kicker"><Bookmark size={16} aria-hidden="true" /> Book your seat</p>
-            <p className="dm-fees-amount">{quote.seatFormatted}</p>
-            <p className="dm-fees-sub">5% of the program fee, adjusted against the full fee.</p>
-            <button type="button" className="dm-fees-btn dm-fees-btn-primary" onClick={() => startPayment("seat")} data-course={quote.leadCourse}>
-              Book your seat <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </article>
+        <div className={quote.seatAvailable ? "dm-fees-grid" : "dm-fees-grid dm-fees-grid-2"}>
+          {quote.seatAvailable && (
+            <article className="dm-fees-card">
+              <p className="dm-fees-kicker"><Bookmark size={16} aria-hidden="true" /> Reserve your seat</p>
+              <p className="dm-fees-amount">{quote.seatFormatted}</p>
+              <p className="dm-fees-sub">Adjusted against the full fee. Balance after reserving: {quote.balanceFormatted}.</p>
+              <button type="button" className="dm-fees-btn dm-fees-btn-primary" onClick={() => startPayment("seat")} data-course={quote.leadCourse}>
+                Reserve your seat for {quote.seatFormatted} <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </article>
+          )}
           <article className="dm-fees-card">
             <p className="dm-fees-kicker"><Wallet size={16} aria-hidden="true" /> Program fee</p>
             <p className="dm-fees-amount">{quote.feeFormatted}</p>
@@ -226,8 +228,8 @@ export function FeesEnrolmentClient({ quote, paymentsEnabled }: { quote: FeeQuot
           <div className="dm-fees-modal" role="dialog" aria-modal="true" aria-labelledby="dm-pay-title">
             <button type="button" className="dm-fees-close" aria-label="Close" onClick={() => !busy && setPaying(null)}>&times;</button>
             <p className="dm-fees-eyebrow">Secure checkout</p>
-            <h3 id="dm-pay-title">{paying === "seat" ? "Book your seat" : "Pay the program fee"}</h3>
-            <p className="dm-fees-modal-copy">Share your details, then pay <strong>{paying === "seat" ? quote.seatFormatted : quote.feeFormatted}</strong> {paying === "seat" ? "to book your seat" : "as the full program fee"} for {quote.title}.</p>
+            <h3 id="dm-pay-title">{paying === "seat" ? "Reserve your seat" : "Pay the program fee"}</h3>
+            <p className="dm-fees-modal-copy">Share your details, then pay <strong>{paying === "seat" ? quote.seatFormatted : quote.feeFormatted}</strong> {paying === "seat" ? "to reserve your seat" : "as the full program fee"} for {quote.title}.</p>
             <form onSubmit={onContact}>
               <label>
                 Full name <span aria-hidden="true">*</span>

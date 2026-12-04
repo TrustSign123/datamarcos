@@ -54,7 +54,7 @@ export function faqsForJsonLd<T extends FaqLike>(faqs: T[]): T[] {
 }
 
 /** Course-page FAQ answer that points to the fees block, so prices appear only in Fees & enrolment. */
-export const FEES_SECTION_FAQ_ANSWER = "The fee, seat booking and EMI options are listed in the Fees & enrolment section on this page. A counsellor can help you choose.";
+export const FEES_SECTION_FAQ_ANSWER = "The fee, seat reservation and EMI options are listed in the Fees & enrolment section on this page. A counsellor can help you choose.";
 
 /** Visible course-page FAQs: any answer with an amount is replaced by a pointer to the Fees & enrolment section (display only; pricing logic is unchanged). */
 export function faqsPointingToFees<T extends FaqLike & { link?: { href: string; label: string } }>(faqs: T[]): T[] {
