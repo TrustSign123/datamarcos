@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "How to Get a Data Engineer Job as a Fresher in 2026",
   "description": "How to get a data engineer job as a fresher in 2026: the skills postings ask for, projects that get you shortlisted, where to apply in India, and honest limits. No placement promises.",
   "datePublished": "2026-11-29",
-  "dateModified": "2026-11-29",
-  "lastReviewed": "2026-11-29",
+  "dateModified": "2026-12-04",
+  "lastReviewed": "2026-12-04",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -189,12 +189,17 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "career-switch-and-without-experience-notes",
-      "text": "Career-switch and “without experience” notes"
+      "id": "how-to-get-a-data-engineer-job-without-experience",
+      "alsoId": "career-switch-and-without-experience-notes",
+      "text": "How to get a data engineer job without experience"
     },
     {
       "type": "p",
-      "text": "The query “how to get data engineer job without experience” is a real autocomplete suggestion. If you are a student, the experience you can honestly show is internships, campus or personal pipelines, and contributions that ran on a schedule. If you already work as an analyst, QA or backend developer, one production-like pipeline plus strong SQL is usually a shorter path than starting from zero. Do not hide that background; hiring managers often prefer it to an empty “fresher” resume with only coursework."
+      "text": "**Short answer:** Replace \"experience\" with evidence. Build one or two pipelines that run on a schedule with data-quality checks, publish them with a clear README, get SQL and Python to interview level, and apply to junior, trainee, ETL, BI and analyst roles that touch production data. Internships and adjacent roles count as experience."
+    },
+    {
+      "type": "p",
+      "text": "If you are a student, the experience you can honestly show is internships, campus or personal pipelines, and contributions that ran on a schedule. If you already work as an analyst, QA or backend developer, one production-like pipeline plus strong SQL is usually a shorter path than starting from zero. Do not hide that background; hiring managers often prefer it to an empty “fresher” resume with only coursework."
     },
     {
       "type": "h2",

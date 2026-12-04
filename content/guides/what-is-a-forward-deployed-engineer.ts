@@ -11,8 +11,8 @@ export const guide: Guide = {
   "h1": "What Is a Forward Deployed Engineer? A Practical Guide for Engineers in India",
   "description": "What a forward deployed engineer (FDE) does, how the role differs from software and AI engineers, the skills it needs, and a practical roadmap for India.",
   "datePublished": "2026-10-30",
-  "dateModified": "2026-12-01",
-  "lastReviewed": "2026-12-01",
+  "dateModified": "2026-12-04",
+  "lastReviewed": "2026-12-04",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -28,7 +28,7 @@ export const guide: Guide = {
   "body": [
     {
       "type": "p",
-      "text": "**Definition:** FDE stands for forward deployed engineer. A forward deployed engineer (FDE, often searched as \"FDE engineer\") is a software engineer who works inside a customer's environment to make a product, usually an AI system, work with that customer's real data, systems, security rules and users. FDEs scope the problem, write and deploy production code, and stay until people actually use it."
+      "text": "**Definition:** FDE stands for forward deployed engineer. A forward deployed engineer (FDE, often searched as \"FDE engineer\" or \"forward deployment engineer\") is a software engineer who works inside a customer's environment to make a product, usually an AI system, work with that customer's real data, systems, security rules and users. FDEs scope the problem, write and deploy production code, and stay until people actually use it."
     },
     {
       "type": "p",
@@ -72,8 +72,9 @@ export const guide: Guide = {
     },
     {
       "type": "h2",
-      "id": "what-a-forward-deployed-engineer-actually-does",
-      "text": "What a forward deployed engineer actually does"
+      "id": "what-does-a-forward-deployed-engineer-do-roles-and-responsibilities",
+      "alsoId": "what-a-forward-deployed-engineer-actually-does",
+      "text": "What does a forward deployed engineer do? Roles and responsibilities"
     },
     {
       "type": "p",
@@ -123,6 +124,10 @@ export const guide: Guide = {
     {
       "type": "p",
       "text": "(Illustrative example, not a description of a specific employer.)"
+    },
+    {
+      "type": "p",
+      "text": "For the step-by-step version of this work, see [how to deploy LLM applications inside a client organization](/guides/how-to-deploy-llm-applications-in-production)."
     },
     {
       "type": "h2",
@@ -428,7 +433,7 @@ export const guide: Guide = {
   ],
   "faqs": [
     {
-      "q": "What is FDE?",
+      "q": "What is FDE, and what does FDE stand for?",
       "a": "In software and AI, FDE stands for forward deployed engineer: an engineer embedded with a customer to make a product, usually an AI system, work with that customer's real data, systems and security rules. FDEs scope the problem, build and deploy production code, and stay until people use it. Outside software, FDE can also mean full disk encryption."
     },
     {
@@ -438,6 +443,10 @@ export const guide: Guide = {
     {
       "q": "What does an FDE do?",
       "a": "An FDE (forward deployed engineer) takes a product, usually an AI system, and makes it work inside one customer's real environment. Day to day that means discovery calls with business owners, scoping the solution, writing and deploying integration code on the customer's data, getting it through security review, and staying until people actually use it."
+    },
+    {
+      "q": "What does a forward deployment engineer do?",
+      "a": "\"Forward deployment engineer\" is a common variant of forward deployed engineer (FDE); the job is the same. An FDE embeds with a customer, finds the real problem, builds and deploys the integration code that makes a product, usually an AI system, work on that customer's data and systems, gets it through security review and stays until people use it."
     },
     {
       "q": "Is a forward deployed engineer the same as a software engineer?",

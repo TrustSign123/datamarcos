@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Data Engineer vs AI Engineer: Which Path Should You Choose?",
   "description": "Data engineer vs AI engineer: what each role builds, skills and tools, where they overlap, which to choose first, and a roadmap from data engineering to AI.",
   "datePublished": "2026-11-10",
-  "dateModified": "2026-11-10",
-  "lastReviewed": "2026-11-10",
+  "dateModified": "2026-12-04",
+  "lastReviewed": "2026-12-04",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -289,7 +289,7 @@ export const guide: Guide = {
     },
     {
       "q": "Which pays more in India, data engineer or AI engineer?",
-      "a": "Pay varies widely by company, city, responsibilities and experience. We don't publish salary figures we can't source. Check current, dated salary reports and real job posts for your city and level."
+      "a": "Neither title pays more by default, and we don't publish salary figures we can't source. Pay follows scope, not the title: ownership of production systems, closeness to revenue, seniority, company type and city. Compare live job posts and dated salary reports for the same level and city, then choose by the work you want to do."
     },
     {
       "q": "Do I need machine learning to be an AI engineer?",

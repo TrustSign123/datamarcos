@@ -243,6 +243,10 @@ export const guide: Guide = {
       ]
     },
     {
+      "type": "p",
+      "text": "Both roles are judged on whether the system works in production: see [how to deploy LLM applications](/guides/how-to-deploy-llm-applications-in-production) and [how to evaluate LLM apps and AI agents](/guides/how-to-evaluate-llm-apps-and-ai-agents)."
+    },
+    {
       "type": "h2",
       "id": "which-should-you-choose",
       "text": "Which should you choose?"
