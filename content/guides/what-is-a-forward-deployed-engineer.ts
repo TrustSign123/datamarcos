@@ -11,8 +11,8 @@ export const guide: Guide = {
   "h1": "What Is a Forward Deployed Engineer? A Practical Guide for Engineers in India",
   "description": "What a forward deployed engineer (FDE) does, how the role differs from software and AI engineers, the skills it needs, and a practical roadmap for India.",
   "datePublished": "2026-10-30",
-  "dateModified": "2026-12-04",
-  "lastReviewed": "2026-12-04",
+  "dateModified": "2026-12-11",
+  "lastReviewed": "2026-12-11",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -463,6 +463,27 @@ export const guide: Guide = {
     {
       "q": "What is the difference between an FDE and a solutions architect?",
       "a": "Solutions architects mainly design solutions, often before a sale. FDEs design and also build, deploy and support the solution after the sale."
+    },
+    {
+      "q": "Is a forward deployed engineer just a consultant?",
+      "a": "No. A consultant can be rewarded for a recommendation; a forward deployed engineer is judged on running software. FDEs do consulting-style work such as discovery, scoping and stakeholder meetings, but they also write production code, get it through the customer's security review, deploy it and support it until people actually use it."
+    },
+    {
+      "q": "Why does post-sales need a forward deployed engineer?",
+      "a": "Because a signed contract is not a working system. After the sale, the product still has to connect to the customer's data, pass their security review and fit how their people work. Pre-sales architects rarely write and maintain that production code. An FDE does, turning a purchase into real use and feeding product gaps back to engineering.",
+      "after": "What that post-sale work looks like step by step: [deploying LLM applications inside a client organization](/guides/how-to-deploy-llm-applications-in-production)."
+    },
+    {
+      "q": "Does a forward deployed engineer need deep coding, consulting skills or domain expertise?",
+      "a": "Coding comes first: FDEs write and own production code, so strong Python, APIs, SQL and cloud basics are the entry ticket. Consulting skills (discovery, scoping, explaining trade-offs) come next and grow with practice. Domain expertise helps but is usually learned on the job, one customer at a time, rather than required on day one."
+    },
+    {
+      "q": "Who created the forward deployed engineer role?",
+      "a": "Palantir Technologies is credited with popularising it. The \"forward deployed\" label comes from military jargon, and Palantir was using it as a job title for staff by 2009. In 2026 Anthropic, OpenAI, AWS, Microsoft and Google Cloud announced forward-deployed engineering teams, so it is now a market-wide role rather than one company's model."
+    },
+    {
+      "q": "What is an AI forward deployed engineer (AI FDE)?",
+      "a": "An AI FDE is a forward deployed engineer whose deployments are AI systems: LLM applications, RAG assistants and agents built on a customer's own data and tools. To become one, get solid at Python, APIs and cloud, add RAG, agents, evaluation and security, then practise customer-facing delivery on a realistic end-to-end project."
     },
     {
       "q": "Is there a forward deployed engineer course in India?",

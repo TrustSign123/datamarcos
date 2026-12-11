@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Data Engineer vs AI Engineer: Which Path Should You Choose?",
   "description": "Data engineer vs AI engineer: what each role builds, skills and tools, where they overlap, which to choose first, and a roadmap from data engineering to AI.",
   "datePublished": "2026-11-10",
-  "dateModified": "2026-12-04",
-  "lastReviewed": "2026-12-04",
+  "dateModified": "2026-12-11",
+  "lastReviewed": "2026-12-11",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -230,6 +230,10 @@ export const guide: Guide = {
     {
       "type": "p",
       "text": "If you are already a data engineer, steps 1-7 are your base: start at step 8. The new skills are LLM APIs, retrieval quality, agent design and evaluation, not a new career from zero. For a stage-by-stage data engineering path, including the 2026 AI-ready data skills, see the [data engineering roadmap](/guides/data-engineering-roadmap)."
+    },
+    {
+      "type": "p",
+      "text": "For a cloud-specific path, see the [Azure data engineering roadmap](/guides/azure-data-engineering-roadmap)."
     },
     {
       "type": "h2",

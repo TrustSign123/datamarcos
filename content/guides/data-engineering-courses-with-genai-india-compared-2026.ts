@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Data Engineering Courses in India Compared (2026)",
   "description": "Compare data engineering courses in India: format, duration, stack (Azure, AWS, Databricks, PySpark) and GenAI coverage at GUVI, Intellipaat, Scaler and more.",
   "datePublished": "2026-10-29",
-  "dateModified": "2026-10-29",
-  "lastReviewed": "2026-10-29",
+  "dateModified": "2026-12-11",
+  "lastReviewed": "2026-12-11",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -174,6 +174,10 @@ export const guide: Guide = {
         "Is the GenAI part built **on the pipeline data**, or is it a separate demo?",
         "What data does the **capstone** take in, and what does it deliver?"
       ]
+    },
+    {
+      "type": "p",
+      "text": "Before you compare syllabi, check which platforms your target jobs use: [what data warehouses data engineers actually use](/guides/data-warehouses-data-engineers-use) and the [Azure data engineering roadmap](/guides/azure-data-engineering-roadmap)."
     },
     {
       "type": "h2",

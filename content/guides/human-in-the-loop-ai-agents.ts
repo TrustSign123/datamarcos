@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions",
   "description": "How to make AI agents wait for human approval before sensitive actions: which platforms support it (LangGraph, n8n, CrewAI, OpenAI Agents SDK, ADK) and tested code.",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-04",
-  "lastReviewed": "2026-12-04",
+  "dateModified": "2026-12-11",
+  "lastReviewed": "2026-12-11",
   "ogImage": "/images/guides/hitl-approval-flow-og.webp",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
@@ -382,6 +382,22 @@ export const guide: Guide = {
       "a": "Expose your knowledge as a tool or MCP server that puts each draft answer in a review queue instead of returning it straight away. You approve, edit or reject it, and only then is it returned. In LangGraph that is an interrupt before the reply; in n8n, a human review step on the sending tool. Expect slower replies."
     },
     {
+      "q": "Is there an MCP knowledge base with approval before writes?",
+      "a": "You can build one with any MCP server. Expose search and read tools freely, and put create, update and delete tools behind an approval step in the client or agent. The MCP specification says clients should present confirmation prompts for operations and treat tool annotations from untrusted servers as untrusted, so enforce approvals in your own code."
+    },
+    {
+      "q": "How do I add human approval before an AI agent shares information with another person or agent?",
+      "a": "Treat every outbound tool as approval-required: send email, post message, share file, and hand off to another agent. LangGraph interrupts, the OpenAI Agents SDK's needs_approval, n8n's human review step and the other frameworks in the table above all support this. Show the reviewer the exact recipient and content, and log each decision."
+    },
+    {
+      "q": "How do I add human approval to an AI agent running locally on my own PC?",
+      "a": "The approval pattern does not depend on the hardware. Run the agent with a local model, mark risky tools as approval-required, and pause for a yes or no before they run. In LangGraph, use interrupt() with a file-based checkpointer such as SqliteSaver, so a pending approval survives a restart of the app."
+    },
+    {
+      "q": "How can I require developer approval before agent-generated changes are deployed?",
+      "a": "Put the gate in your delivery pipeline, not only in the agent. On GitHub, protected branches can require approving pull request reviews before merging, and deployment environments can require named reviewers to approve a job before it runs. Let the coding agent open pull requests, but never give it rights to merge or deploy."
+    },
+    {
       "q": "How do I add an approval step in LangGraph?",
       "a": "Call interrupt() in a node or tool before the risky action, compile the graph with a checkpointer, run it with a thread_id, show the interrupt payload to a reviewer and resume with Command(resume=decision) on the same thread_id. Put the actual write after the interrupt, ideally in its own node."
     },
@@ -470,6 +486,14 @@ export const guide: Guide = {
     {
       "label": "OpenAI Agents SDK, MCP",
       "url": "https://openai.github.io/openai-agents-python/mcp/"
+    },
+    {
+      "label": "GitHub Docs, About protected branches",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+    },
+    {
+      "label": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
     }
   ]
 };
