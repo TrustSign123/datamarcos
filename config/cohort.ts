@@ -3,9 +3,9 @@
  * Confirmed by Deepesh Mishra (CEO), 11 November 2026.
  * Change this file when a new common start date is announced.
  */
-export const NEXT_COHORT_ISO = "2026-12-05";
-export const NEXT_COHORT_SHORT = "5 Dec 2026";
-export const NEXT_COHORT_LONG = "5 December 2026";
+export const NEXT_COHORT_ISO = "2026-12-19";
+export const NEXT_COHORT_SHORT = "19 Dec 2026";
+export const NEXT_COHORT_LONG = "19 December 2026";
 
 /** Compact label for cards, menus and tight UI. */
 export const NEXT_COHORT_CARD = `Starts ${NEXT_COHORT_SHORT}`;
