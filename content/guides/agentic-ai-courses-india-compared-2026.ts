@@ -423,7 +423,7 @@ export const guide: Guide = {
     },
     {
       "q": "When are the Datamarcos agentic AI classes?",
-      "a": "As listed on the Datamarcos course pages on 1 December 2026, all current batches start on 5 December 2026. The Generative AI & Agentic AI Engineer program has two live sessions a week plus a weekday lab, about 8 to 12 hours a week in total. Exact session days and times are confirmed on a counsellor call."
+      "a": "As listed on the Datamarcos course pages on 11 December 2026, all current batches start on 19 December 2026. The Generative AI & Agentic AI Engineer program has two live sessions a week plus a weekday lab, about 8 to 12 hours a week in total. Exact session days and times are confirmed on a counsellor call."
     },
     {
       "q": "Do I need to know machine learning to learn agentic AI?",
@@ -435,7 +435,7 @@ export const guide: Guide = {
     },
     {
       "q": "Is the Datamarcos Applied Agentic AI Certification live?",
-      "a": "Yes. It's an 8-week, live, mentor-led online program led by Deepesh Mishra, with one module and one project each week and an integrated capstone. The next batch starts on 5 December 2026, and exact session days and times are confirmed on a counsellor call."
+      "a": "Yes. It's an 8-week, live, mentor-led online program led by Deepesh Mishra, with one module and one project each week and an integrated capstone. The next batch starts on 19 December 2026, and exact session days and times are confirmed on a counsellor call."
     }
   ],
   "sources": [
