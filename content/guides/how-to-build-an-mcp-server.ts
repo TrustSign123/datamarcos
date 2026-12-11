@@ -264,6 +264,10 @@ export const guide: Guide = {
       "text": "The Model Context Protocol also says tools should keep a [human in the loop](/guides/human-in-the-loop-ai-agents) who can deny a tool call."
     },
     {
+      "type": "p",
+      "text": "Taking an MCP-connected app into a company? See [how to deploy LLM applications inside a client organization](/guides/how-to-deploy-llm-applications-in-production)."
+    },
+    {
       "type": "h2",
       "id": "common-beginner-mistakes",
       "text": "Common beginner mistakes"

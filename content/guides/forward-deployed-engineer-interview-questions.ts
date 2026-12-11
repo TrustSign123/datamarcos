@@ -144,6 +144,10 @@ export const guide: Guide = {
       "text": "For question 11, a strong answer treats retrieved text as untrusted input. It mentions separating instructions from data, limiting what tools the agent can call, requiring approval for risky actions and testing with adversarial documents. OWASP's [prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and [excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) pages are a good checklist. If you want the agent-design background, read [what is agentic AI](/guides/what-is-agentic-ai)."
     },
     {
+      "type": "p",
+      "text": "Background reading: [deploying LLM apps in production](/guides/how-to-deploy-llm-applications-in-production) and [evaluating LLM apps and AI agents](/guides/how-to-evaluate-llm-apps-and-ai-agents)."
+    },
+    {
       "type": "h3",
       "id": "practical-coding",
       "text": "Practical coding"

@@ -258,6 +258,10 @@ export const guide: Guide = {
       "text": "Libraries such as [Ragas](https://docs.ragas.io/) provide metrics including Context Precision, Context Recall, Faithfulness and Response Relevancy. Keep a fixed test set and re-run it after every change to chunking, embeddings, prompts or models."
     },
     {
+      "type": "p",
+      "text": "For agents, repeated trials and release gates, see [how to evaluate LLM apps and AI agents](/guides/how-to-evaluate-llm-apps-and-ai-agents)."
+    },
+    {
       "type": "h3",
       "id": "security-and-access-control",
       "text": "Security and access control"
