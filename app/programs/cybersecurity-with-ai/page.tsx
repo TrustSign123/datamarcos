@@ -1,7 +1,7 @@
 import { CyberCareerOSPage } from "@/components/program/cyber/CyberCareerOSPage";
 import { jsonLdFor } from "@/components/program/IntlCoursePage";
 import { cybersecurityCourse } from "@/config/intl-course-data/cybersecurity";
-import { faqsWithProgramFees } from "@/config/fees";
+import { faqsWithProgramFees, feeQuote } from "@/config/fees";
 import { NEXT_COHORT_FAQ_ANSWER } from "@/config/cohort";
 import { brochureHrefForMarket } from "@/config/lead";
 import { faqsForJsonLd, isIndiaMarket } from "@/lib/geo";
@@ -31,7 +31,7 @@ export default async function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <CyberCareerOSPage course={course} faqs={faqs} brochureHref={brochureHrefForMarket(course.brochure, market)} india={isIndiaMarket(market)} />
+      <CyberCareerOSPage course={course} faqs={faqs} brochureHref={brochureHrefForMarket(course.brochure, market)} india={isIndiaMarket(market)} quote={feeQuote(SLUG, market)} />
     </>
   );
 }
