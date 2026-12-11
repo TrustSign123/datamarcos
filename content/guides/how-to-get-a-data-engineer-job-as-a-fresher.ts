@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "How to Get a Data Engineer Job as a Fresher in 2026",
   "description": "How to get a data engineer job as a fresher in 2026: the skills postings ask for, projects that get you shortlisted, where to apply in India, and honest limits. No placement promises.",
   "datePublished": "2026-11-29",
-  "dateModified": "2026-12-04",
-  "lastReviewed": "2026-12-04",
+  "dateModified": "2026-12-11",
+  "lastReviewed": "2026-12-11",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -122,6 +122,10 @@ export const guide: Guide = {
         "**Only then, Spark or a warehouse.** PySpark, Databricks, Snowflake or BigQuery become useful once you have a pipeline to put them in.",
         "**Optional: a small GenAI-on-your-data layer.** About 30% of the described fresher listings in the October index mentioned machine learning or generative AI. A modest RAG or Text-to-SQL demo on a dataset you already engineered is a bonus, not a substitute for SQL."
       ]
+    },
+    {
+      "type": "p",
+      "text": "Targeting Azure roles? See the [Azure data engineering roadmap](/guides/azure-data-engineering-roadmap). Unsure which warehouse to learn? Read [what data warehouses data engineers actually use](/guides/data-warehouses-data-engineers-use)."
     },
     {
       "type": "h2",

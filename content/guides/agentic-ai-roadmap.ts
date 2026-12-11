@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Agentic AI Roadmap 2026: From Python Basics to Production Agents",
   "description": "A practical agentic AI roadmap for 2026: Python and APIs, LLM basics, tool calling, RAG, LangGraph and MCP, evaluation and security, with a project at every stage.",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-11-27",
-  "lastReviewed": "2026-11-27",
+  "dateModified": "2026-12-11",
+  "lastReviewed": "2026-12-11",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -384,6 +384,10 @@ export const guide: Guide = {
     {
       "q": "Do I need machine learning or deep learning before learning agentic AI?",
       "a": "No. Agentic AI is mainly about building software around existing models: calling them, giving them tools and data, and testing the results. Basic understanding of how LLMs behave helps, but you don't need to train models to start."
+    },
+    {
+      "q": "In what order should I take computer science, machine learning and agentic AI courses?",
+      "a": "Start with programming fundamentals: Python, data structures, APIs, databases and Git. Then learn how LLMs behave and build agents with tools, retrieval and evaluation. Classic machine learning theory is useful but not a prerequisite for building agents; study it alongside or afterwards if you want to train or fine-tune models yourself."
     },
     {
       "q": "Can a non-programmer learn agentic AI?",
