@@ -217,3 +217,13 @@
   .cy-world { aspect-ratio: 16 / 9; }
   .cx-visual { min-height: 400px; padding: 14px; }
 }
+
+/* Hero learner spotlight (Richard & Mike), restored to the previous live treatment, adapted to the light hero */
+.cx-hero-visual { position: relative; display: flex; justify-content: flex-end; }
+.cx .cx-hero-visual .dmh-spotlight { max-width: 440px; border-radius: 26px; border: 1px solid rgba(10,27,68,.10); box-shadow: 0 40px 80px rgba(10,27,68,.20); }
+.cx .cx-hero-visual .cl-proof { left: -18px; bottom: 26px; text-decoration: none; }
+@media (max-width: 960px) {
+  .cx-hero-visual { justify-content: center; }
+  .cx .cx-hero-visual .dmh-spotlight { max-width: 420px; height: 380px; aspect-ratio: auto; }
+  .cx .cx-hero-visual .cl-proof { left: 12px; bottom: 14px; }
+}

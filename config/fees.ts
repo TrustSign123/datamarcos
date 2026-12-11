@@ -75,8 +75,8 @@ export const PROGRAM_PRICE = {
   "cybersecurity-with-ai": {
     title: "Cybersecurity with AI",
     leadCourse: "Cybersecurity with AI",
-    inr: 30_000,
-    usd: 900
+    inr: 70_000,
+    usd: 1_500
   },
   "genai-at-work": {
     title: "GenAI at Work",

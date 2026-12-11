@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, Check, PhoneCall, RotateCcw, ShieldCheck, UsersRound } from "lucide-react";
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, Check, Linkedin, PhoneCall, RotateCcw, ShieldCheck, UsersRound } from "lucide-react";
 import { LearnerSpotlight, type SpotlightLearner } from "@/components/home/LearnerSpotlight";
 import { LearnerVideoCard } from "@/components/home/LearnerVideoCard";
 import { LearnerVideoStrip } from "@/components/home/LearnerVideoStrip";
@@ -99,19 +99,12 @@ export function CyberCareerOSPage({ course, faqs, brochureHref, india, quote }: 
             </dl>
             <p className="cx-hero-note"><ViewFeesLink /> <span>Seat reservation {quote.seatFormatted}, adjusted against the fee.</span></p>
           </div>
-          <div className="cx-visual">
-            <Image className="cx-visual-bg" src="/images/cyber-course/matrix-screen.webp" alt="" fill priority sizes="(max-width: 960px) 92vw, 520px" />
-            <div className="cx-visual-spot"><LearnerSpotlight learners={heroLearners} /></div>
-            <div className="cx-visual-cap">
-              <b>Datamarcos certificate of completion</b>
-              <span>Live online sessions, recorded access if you miss one, and mentor feedback on your capstone.</span>
-            </div>
-          </div>
-        </div>
-        <div className="cl-wrap">
-          <div className="cx-trusted" aria-label="Teams our mentor has trained">
-            <p>Teams our mentor has trained</p>
-            <ul>{claudeLogos.map((l) => <li key={l.name}><Image src={l.src} alt={l.name} width={l.w} height={l.h} unoptimized /></li>)}</ul>
+          <div className="cl-hero-visual cx-hero-visual">
+            <LearnerSpotlight learners={heroLearners} />
+            <a className="ds-hero-proof cl-proof" href={DEEPESH_LINKEDIN} target="_blank" rel="noreferrer">
+              <span className="ds-hero-proof-icon" aria-hidden="true"><Linkedin size={18} /></span>
+              <span><b>Learner recommendations</b><small>Read them on LinkedIn</small></span>
+            </a>
           </div>
         </div>
       </section>
