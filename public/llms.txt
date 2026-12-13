@@ -36,6 +36,8 @@ Datamarcos runs live, mentor-led online programs led by founder Deepesh Mishra, 
 - [Prompt Engineering vs Context Engineering: What's the Difference and Which Should You Learn?](https://www.datamarcos.com/guides/prompt-engineering-vs-context-engineering)
 - [Generative AI Courses in India Compared (2026)](https://www.datamarcos.com/guides/generative-ai-courses-india-compared-2026)
 - [Data Engineering Roadmap 2026: From SQL to AI-Ready Data Platforms](https://www.datamarcos.com/guides/data-engineering-roadmap)
+- [Azure Data Engineering Roadmap 2026: Skills, Services, DP-700 and a 30-Day Starter Plan](https://www.datamarcos.com/guides/azure-data-engineering-roadmap)
+- [What Data Warehouses Do Data Engineers Actually Use in 2026? Snowflake, BigQuery, Databricks, Redshift and Fabric Compared](https://www.datamarcos.com/guides/data-warehouses-data-engineers-use)
 - [How to Get a Data Engineer Job as a Fresher in 2026](https://www.datamarcos.com/guides/how-to-get-a-data-engineer-job-as-a-fresher)
 - [Data Engineer vs AI Engineer: Which Path Should You Choose?](https://www.datamarcos.com/guides/data-engineer-vs-ai-engineer)
 - [Data Engineering Courses in India Compared (2026)](https://www.datamarcos.com/guides/data-engineering-courses-with-genai-india-compared-2026)

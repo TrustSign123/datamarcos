@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Data Engineering Roadmap 2026: From SQL to AI-Ready Data Platforms",
   "description": "A step-by-step data engineering roadmap for 2026: SQL and Python, cloud data lakes, Spark, orchestration, dbt, streaming and data quality, then RAG and AI-ready data.",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-12-04",
-  "lastReviewed": "2026-12-04",
+  "dateModified": "2026-12-11",
+  "lastReviewed": "2026-12-11",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -121,7 +121,8 @@ export const guide: Guide = {
       "items": [
         "Joins, aggregations, window functions, CTEs and query plans.",
         "Normalisation versus dimensional modelling (facts, dimensions, slowly changing dimensions).",
-        "Practice on a real database; the [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html) is a free starting point."
+        "Practice on a real database; the [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html) is a free starting point.",
+        "Which warehouse you will model in at work (Snowflake, BigQuery, Databricks, Redshift or Fabric) is covered in [what data warehouses data engineers actually use](/guides/data-warehouses-data-engineers-use)."
       ]
     },
     {
@@ -158,6 +159,10 @@ export const guide: Guide = {
         "Identity and access basics: who can read what, and why secrets never live in code.",
         "Cost basics: storage tiers and why scanning everything every day is expensive."
       ]
+    },
+    {
+      "type": "p",
+      "text": "Choosing Azure? Follow our [Azure data engineering roadmap](/guides/azure-data-engineering-roadmap), with a 30-day starter plan."
     },
     {
       "type": "h2",
@@ -353,6 +358,16 @@ export const guide: Guide = {
       "a": "Pick the cloud most common in the jobs you are applying for and go deep in that one. The core ideas (object storage, access control, orchestration, cost) transfer, so a second cloud is much faster to learn later."
     },
     {
+      "q": "What data warehouses do data engineers actually use in 2026?",
+      "a": "Most jobs use Snowflake, Google BigQuery, Databricks SQL, Amazon Redshift or Microsoft Fabric, usually matching the company's cloud. All rely on SQL, columnar storage and separate storage and compute, so learn modelling and incremental loading once and the skills transfer. Our data warehouses guide compares them and explains which to learn first.",
+      "after": "Read [what data warehouses data engineers actually use](/guides/data-warehouses-data-engineers-use)."
+    },
+    {
+      "q": "Is there a 30-day Azure data engineering roadmap?",
+      "a": "Yes. If you already know SQL and Python, 30 days is enough to work through Azure Data Lake Storage, Data Factory, Spark with Databricks or Fabric, streaming and security once, ending with one small pipeline. Our Azure data engineering roadmap has a day-by-day plan with free official links. Becoming job-ready takes a few months more.",
+      "after": "Open the [Azure data engineering roadmap](/guides/azure-data-engineering-roadmap)."
+    },
+    {
       "q": "Which AI storage subscription suits a data engineering team?",
       "a": "There is no single right subscription. Most teams do best with the object storage of the cloud they already use (Amazon S3, Azure Data Lake Storage or Google Cloud Storage) plus an open table format like Delta Lake or Iceberg. Compare access control, data residency, storage tiers and egress costs, and add a vector store only when RAG needs it."
     },
@@ -370,7 +385,8 @@ export const guide: Guide = {
     },
     {
       "q": "Should I learn Databricks or Snowflake?",
-      "a": "Learn the concepts first (SQL, Spark, table formats, orchestration), then pick the platform your target employers use. Both now include AI features: Databricks has Agent Bricks and Snowflake has Cortex AI."
+      "a": "Learn the concepts first (SQL, Spark, table formats, orchestration), then pick the platform your target employers use. Both now include AI features: Databricks has Agent Bricks and Snowflake has Cortex AI.",
+      "after": "Compare all five major platforms in [what data warehouses data engineers use in 2026](/guides/data-warehouses-data-engineers-use)."
     },
     {
       "q": "Is a data engineering certification necessary?",

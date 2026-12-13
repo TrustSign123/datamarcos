@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Data Governance and Privacy for AI Systems: A Practical Guide for Engineers",
   "description": "How to govern data and protect privacy in RAG and AI agent systems: classification, PII masking, permission-aware retrieval, audit logs, DPDP, GDPR and EU AI Act basics.",
   "datePublished": "2026-12-01",
-  "dateModified": "2026-12-01",
-  "lastReviewed": "2026-12-01",
+  "dateModified": "2026-12-11",
+  "lastReviewed": "2026-12-11",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -341,6 +341,14 @@ export const guide: Guide = {
     {
       "q": "Does India's DPDP Act apply to AI systems?",
       "a": "The DPDP Act applies to digital personal data, so it covers AI systems that process such data, including RAG indexes and logs. The DPDP Rules, 2025 phase in over 18 months: Consent Manager rules took effect on 13 November 2026, and the main obligations of Data Fiduciaries are scheduled for 13 May 2027. Take legal advice for specific cases."
+    },
+    {
+      "q": "What data governance rules and laws apply to storage used for corporate AI?",
+      "a": "The same rules as for any personal or confidential data, applied to AI copies too: training sets, vector indexes, caches and logs. In India that means the DPDP Act and Rules; with EU data, GDPR; for high-risk systems, the EU AI Act's data governance article. Practically: data residency, encryption, access control, retention limits, audit logs and deletion."
+    },
+    {
+      "q": "What should an AI storage quote request include to meet data governance requirements?",
+      "a": "Ask vendors to confirm, in writing: storage regions and data residency; encryption at rest and in transit, including customer-managed keys; role-based access and integration with your identity provider; immutable audit logs; retention, deletion and backup controls, including for snapshots; independent security attestations; breach notification terms; and how data is exported when the contract ends."
     },
     {
       "q": "Is masking PII enough to make an AI system private?",
