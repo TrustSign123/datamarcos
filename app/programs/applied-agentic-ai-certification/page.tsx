@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CourseLanding } from "@/components/program/landing/CourseLanding";
 import { YouTubeFacade } from "@/components/YouTubeFacade";
 import { journeyFromPhases } from "@/lib/journey";
@@ -99,7 +100,7 @@ export default async function AppliedAgenticAIPage() {
         levels={[
           { level: "Ready now", who: "You work in QA, software, product or data and are open to learning basic Python.", next: "Join the next batch. A counsellor confirms your fit first." },
           { level: "Ready with refreshers", who: "No prior AI experience, and Python is new to you.", next: "Beginner-friendly refreshers are provided." },
-          { level: "Ready to go deeper", who: "About 2+ years of engineering and you want production depth.", next: "Look at GenAI & Agentic AI Engineer or Forward Deployed AI Engineer." }
+          { level: "Ready to go deeper", who: "About 2+ years of engineering and you want production depth.", next: <>Look at GenAI & Agentic AI Engineer or <Link href="/programs/forward-deployed-ai-engineer">Forward Deployed AI Engineer</Link>.</> }
         ]}
         transitions={appliedShifts.map((s) => ({ from: s.from, to: s.to }))}
         fitFor={appliedPrereqs}

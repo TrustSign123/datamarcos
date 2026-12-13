@@ -23,7 +23,7 @@ import { NEXT_COHORT_LONG } from "@/config/cohort";
 import { faqsPointingToFees } from "@/lib/geo";
 
 export type LandingFaq = { q: string; a: string; link?: { href: string; label: string } };
-export type LandingLevel = { level: string; who: string; next: string };
+export type LandingLevel = { level: string; who: string; next: React.ReactNode };
 
 /**
  * One course landing in the FDE structure. Every string is passed in from the course's own config,

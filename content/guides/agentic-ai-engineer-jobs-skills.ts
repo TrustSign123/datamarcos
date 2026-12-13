@@ -288,6 +288,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "If the roles you are targeting involve deploying agents inside a customer's own environment, see our live [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer)."
+    },
+    {
+      "type": "p",
       "text": "Also recorded on 29 November 2026, with no stable public URL to cite: LinkedIn public job search, “LLM engineer” in India, observed 29 November 2026 (headline count is an unfiltered keyword total). Google Trends, geo=IN, timeframe “today 12-m”, fetched 29 November 2026 (relative interest within the batch, not volumes)."
     }
   ],

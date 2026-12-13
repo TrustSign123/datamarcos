@@ -315,7 +315,8 @@ export const guide: Guide = {
       "items": [
         "The [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) starts with LLM foundations, including context window limits and hallucination causes, then prompt engineering and structured output, production RAG and tool-using agents with memory, with a project in every module. No prior AI experience is required.",
         "The [Generative AI & Agentic AI Engineer](/programs/genai-agentic-ai-engineer) program covers prompt engineering and structured outputs in its foundations phase, then RAG systems, tool use with MCP, and memory, human-in-the-loop and agent evaluation.",
-        "Teams that want a shared approach to prompting and context design can book a private cohort through [corporate training](/corporate-training)."
+        "Teams that want a shared approach to prompting and context design can book a private cohort through [corporate training](/corporate-training).",
+        "Working engineers who want to apply context engineering on real client deployments can look at the [Forward Deployed Engineer program](/programs/forward-deployed-ai-engineer)."
       ]
     },
     {

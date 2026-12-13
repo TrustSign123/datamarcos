@@ -353,6 +353,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "Engineers who will own approval-gated agents inside a customer's environment can look at our [live FDE program](/programs/forward-deployed-ai-engineer)."
+    },
+    {
+      "type": "p",
       "text": "A runnable copy of the approval example (standard library and LangGraph), with tests, is in the [agentic-ai-projects repository](https://github.com/datamarcos-official/agentic-ai-projects/tree/main/examples/human-approval) on GitHub."
     }
   ],

@@ -332,6 +332,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "Already working as a data engineer and drawn to deploying AI with customers? See our [live online FDE course](/programs/forward-deployed-ai-engineer)."
+    },
+    {
+      "type": "p",
       "text": "More free articles are on the [Datamarcos guides hub](/guides)."
     },
     {
