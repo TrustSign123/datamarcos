@@ -344,7 +344,8 @@ export const guide: Guide = {
         "The [Generative AI & Agentic AI Engineer](/programs/genai-agentic-ai-engineer) program spends Weeks 4–7 on RAG systems: embeddings and vector databases, advanced RAG and evaluation, knowledge graphs and GraphRAG, and multimodal document intelligence, ending in a Knowledge Copilot project with hybrid RAG and role-based access.",
         "The [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) covers production RAG in Week 3, where you build a knowledge-base chatbot with hybrid search, reranking and RAGAS evaluation. No prior AI experience is required.",
         "Already have a RAG prototype? [LLMOps & AI Evaluation](/programs/llmops-ai-evaluation) focuses on evaluating, observing and deploying it, including retrieval quality.",
-        "For teams, the same material is available as private cohorts through [corporate training](/corporate-training)."
+        "For teams, the same material is available as private cohorts through [corporate training](/corporate-training).",
+        "Deploying RAG inside a client's environment, with their security review and handover? That is the focus of the [forward deployed AI engineer program](/programs/forward-deployed-ai-engineer)."
       ]
     },
     {

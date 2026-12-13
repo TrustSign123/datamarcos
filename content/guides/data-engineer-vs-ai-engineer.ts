@@ -275,6 +275,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "Data engineers with a few years of experience who want customer-facing AI work can also consider the [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer)."
+    },
+    {
+      "type": "p",
       "text": "**CTA:** [Talk to a counsellor](/contact) about which path fits your current experience."
     }
   ],

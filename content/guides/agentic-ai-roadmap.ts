@@ -360,7 +360,8 @@ export const guide: Guide = {
       "items": [
         "The [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) covers stages 2–6 in eight weeks, with a project in every module and hands-on work in n8n, LangChain, LangGraph, CrewAI and MCP. No prior AI experience is required.",
         "The [Generative AI & Agentic AI Engineer](/programs/genai-agentic-ai-engineer) program goes deeper into stages 4–7: RAG and knowledge engineering, multi-agent workflows, evaluation, security and deployment.",
-        "Teams can get the same path as a private cohort through [corporate training](/corporate-training)."
+        "Teams can get the same path as a private cohort through [corporate training](/corporate-training).",
+        "Experienced engineers who want to take agents into client environments can follow the [22-week live FDE program](/programs/forward-deployed-ai-engineer)."
       ]
     },
     {

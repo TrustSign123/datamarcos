@@ -238,6 +238,10 @@ export const guide: Guide = {
     },
     {
       "type": "p",
+      "text": "If you build these agent workflows for clients rather than for your own team, see the [Forward Deployed AI Engineer course](/programs/forward-deployed-ai-engineer)."
+    },
+    {
+      "type": "p",
       "text": "**CTA:** [Talk to a counsellor](/contact) about which tool and program fit your goals."
     }
   ],
