@@ -1,0 +1,32 @@
+/* Christmas offer popup (site-wide overlay, once per session). z-index stays below the lead modal (2147483000). */
+.xm-popup{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));}
+.xm-popup-backdrop{position:absolute;inset:0;background:rgba(10,27,68,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.xm-popup-dialog{position:relative;z-index:1;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);animation:xm-pop .28s ease-out;}
+@keyframes xm-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.xm-popup-dialog{animation:none}}
+.xm-poster{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;background:#fff;color:#0a1b44;text-decoration:none;box-shadow:0 28px 80px rgba(10,27,68,.45);outline:none;border:3px solid #fff;}
+.xm-poster:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px #e0313b,0 28px 80px rgba(10,27,68,.45);}
+.xm-poster-art{display:block;width:100%;height:auto;flex:none;}
+.xm-poster-body{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:4px 24px 26px;background:#fff;}
+.xm-poster-kicker{display:inline-block;padding:6px 14px;border-radius:999px;background:#fdecec;color:#c62833;font-weight:800;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;}
+.xm-poster-title{display:flex;flex-direction:column;font-family:var(--ds-font-display,inherit);font-weight:800;font-size:2.1rem;line-height:1.1;color:#0a1b44;}
+.xm-poster-title strong{color:#d62833;font-size:2.9rem;letter-spacing:-.01em;}
+.xm-poster-sub{font-size:1.35rem;color:#1557e5;}
+.xm-poster-valid{font-size:.98rem;font-weight:600;color:#334155;}
+.xm-poster-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;padding:14px 28px;border-radius:999px;background:#1f9d55;color:#fff;font-weight:800;font-size:1.08rem;box-shadow:0 10px 24px rgba(31,157,85,.35);}
+.xm-poster:hover .xm-poster-cta{background:#178a49;}
+.xm-popup-close{position:absolute;top:-14px;right:-14px;z-index:2;width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #fff;background:#0a1b44;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);}
+.xm-popup-close:hover,.xm-popup-close:focus-visible{background:#e0313b;outline:2px solid #fff;outline-offset:2px;}
+@media (max-width:480px){
+  .xm-popup{padding:20px 14px;}
+  .xm-popup-dialog{width:calc(100vw - 28px);}
+  .xm-poster{border-radius:16px;}
+  .xm-poster-body{padding:2px 18px 20px;gap:8px;}
+  .xm-poster-title{font-size:1.7rem;}
+  .xm-poster-title strong{font-size:2.4rem;}
+  .xm-poster-sub{font-size:1.15rem;}
+  .xm-popup-close{top:-12px;right:-8px;}
+}
+@media (max-height:640px){
+  .xm-poster-art{width:70%;margin:0 auto;}
+}
