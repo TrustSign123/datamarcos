@@ -13,6 +13,7 @@ import { WhatsAppCTA } from "@/components/Integrations";
 import { AnalyticsTags } from "@/components/AnalyticsTags";
 import { AnalyticsListeners } from "@/components/AnalyticsListeners";
 import { LeadModal } from "@/components/lead/LeadModal";
+import { ChristmasOfferPopup } from "@/components/ChristmasOfferPopup";
 import { site } from "@/config/site";
 import { getMarket } from "@/lib/geo-server";
 import { MarketProvider } from "@/components/MarketProvider";
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <HideOnAdLanding><Footer /></HideOnAdLanding>
           <WhatsAppCTA />
           <LeadModal />
+          <ChristmasOfferPopup />
         </MarketProvider>
       </body>
     </html>
