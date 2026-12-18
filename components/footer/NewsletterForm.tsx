@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { LEAD_NOT_SURE, leadEndpoint } from "@/config/lead";
@@ -22,8 +23,13 @@ export function NewsletterForm() {
     if (String(data.get("website") || "")) { setState("done"); return; } // honeypot
     const email = String(data.get("email") || "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setState("error"); setMessage("Please enter a valid email address."); return; }
-    const phone = toE164(String(data.get("phone") || "").trim(), readDetectedPhoneCountry() || "IN");
-    if (!phone) { setState("error"); setMessage(PHONE_ERROR); return; }
+    const consentEmail = data.get("consent_email") === "on";
+    const consentWhatsapp = data.get("consent_whatsapp") === "on";
+    const phoneRaw = String(data.get("phone") || "").trim();
+    // WhatsApp number is optional, unless the visitor asked for WhatsApp updates.
+    if (consentWhatsapp && !phoneRaw) { setState("error"); setMessage("Please enter your WhatsApp number to receive updates on WhatsApp."); return; }
+    const phone = phoneRaw ? toE164(phoneRaw, readDetectedPhoneCountry() || "IN") : "";
+    if (phoneRaw && !phone) { setState("error"); setMessage(PHONE_ERROR); return; }
     setState("loading"); setMessage("");
     const attribution = readAttribution() as Record<string, string>;
     try {
@@ -33,6 +39,7 @@ export function NewsletterForm() {
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           name: "Newsletter subscriber", email, phone, course: LEAD_NOT_SURE,
+          consent_email: consentEmail, consent_whatsapp: consentWhatsapp, consent_at: new Date().toISOString(),
           cta: "Footer - Newsletter Subscribe", intent: "newsletter", source: "newsletter",
           page: window.location.href,
           utm_source: attribution.utm_source || "", utm_medium: attribution.utm_medium || "", utm_campaign: attribution.utm_campaign || "",
@@ -59,7 +66,16 @@ export function NewsletterForm() {
       <label className="dmf-sr" htmlFor="dmf-news-email">Email address</label>
       <input id="dmf-news-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="Enter your email" required aria-invalid={state === "error"} aria-describedby={message ? "dmf-news-msg" : undefined} />
       <label className="dmf-sr" htmlFor="dmf-news-phone">WhatsApp number</label>
-      <input id="dmf-news-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="WhatsApp number" required />
+      <input id="dmf-news-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="WhatsApp number (optional)" />
+      <div className="dmf-news-consent">
+        <label className="dmf-news-check"><input type="checkbox" name="consent_email" /> <span>Send me course updates by email</span></label>
+        <label className="dmf-news-check"><input type="checkbox" name="consent_whatsapp" /> <span>Send me updates on WhatsApp</span></label>
+        <p className="dmf-news-note">
+          Datamarcos (datamarcos.com) collects your name, email and phone number to send course updates and for counselling calls.
+          You can withdraw your consent at any time by replying STOP on WhatsApp, clicking unsubscribe in our emails, or writing to Datamarcos at{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>. See our <Link href="/privacy">Privacy Policy</Link>.
+        </p>
+      </div>
       <input className="dmf-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button type="submit" disabled={state === "loading"}>
         {state === "loading" ? <Loader2 className="dmf-spin" size={16} aria-hidden="true" /> : null}
