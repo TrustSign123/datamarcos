@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions",
   "description": "How to make AI agents wait for human approval before sensitive actions: which platforms support it (LangGraph, n8n, CrewAI, OpenAI Agents SDK, ADK) and tested code.",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-11",
-  "lastReviewed": "2026-12-11",
+  "dateModified": "2026-12-18",
+  "lastReviewed": "2026-12-18",
   "ogImage": "/images/guides/hitl-approval-flow-og.webp",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
@@ -420,6 +420,10 @@ export const guide: Guide = {
     {
       "q": "Does adding human approval make an AI agent secure?",
       "a": "No, it is one layer. Also limit which tools the agent has, give each tool the minimum permissions, enforce authorisation in the target system, defend against prompt injection and keep an audit log. Approval catches mistakes the other layers miss."
+    },
+    {
+      "q": "How do you assign human owners to AI agents?",
+      "a": "Assign every production AI agent a named business owner (accountable for workflow policy and approval thresholds) and a technical owner (accountable for reliability, evaluations, and incident response). Map each high-risk tool action to an RBAC approver group with SLA escalation and audit logging so no sensitive write executes without clear human accountability."
     }
   ],
   "sources": [

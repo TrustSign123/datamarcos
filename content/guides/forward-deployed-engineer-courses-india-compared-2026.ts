@@ -12,8 +12,8 @@ export const guide: Guide = {
   h1: "Forward Deployed Engineer (FDE) Courses in India Compared (2026)",
   description: "24 forward deployed engineer (FDE) courses open to learners in India, compared by duration, live hours, format, projects, credential and eligibility, with a curriculum-by-skill matrix.",
   datePublished: "2026-10-27",
-  dateModified: "2026-12-11",
-  lastReviewed: "2026-12-11",
+  dateModified: "2026-12-18",
+  lastReviewed: "2026-12-18",
   author: "Datamarcos Team",
   cluster: "Forward Deployed Engineering",
   relatedProgram: {
@@ -107,7 +107,8 @@ export const guide: Guide = {
     { q: "Which FDE course is the shortest?", a: "Among the programs we compared, Internshala's self-paced course and Maven's Agent Lab bootcamp run 4 weeks, and ADaSci's self-paced CFDE route takes about 3–6 weeks before the exam. Short courses are useful for orientation; client-style practice takes longer." },
     { q: "Can a fresher become a forward deployed engineer?", a: "Many FDE programs expect prior engineering experience: for example, IIT Hyderabad's program is aimed at engineers with roughly 2–5 years and Fireblaze's at 1–8 years. A few, such as IIT Roorkee CEC's certificate, are open to fresh graduates. Expect to build a strong portfolio, and possibly to start in an adjacent role." },
     { q: "How long does an FDE course take?", a: "The programs compared here run from about 4 weeks to 12 months. Many live programs aimed at working engineers take 3 to 8 months." },
-    { q: "Do FDE courses guarantee jobs?", a: "Don't assume so; read each provider's terms. At Datamarcos it's placement support, not a job guarantee, and we don't promise a salary or a hike." }
+    { q: "Do FDE courses guarantee jobs?", a: "Don't assume so; read each provider's terms. At Datamarcos it's placement support, not a job guarantee, and we don't promise a salary or a hike." },
+    { q: "Should I join Scaler or Bosscoder for an AI Forward Deployed Engineer course?", a: "Both Scaler (a 12-month program built around a continuous client engagement) and Bosscoder Academy (a roughly six-month, seven-module program with live sessions and mentorship) offer AI FDE tracks. Compare duration, instructor depth, live production-deployment projects, and security/evaluation coverage—alongside focused cohorts like Datamarcos's 22-week [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer)—before deciding which pace fits your background." },
   ],
   sources: [
     { label: "IIT Delhi CEP, Advanced Certificate in AI Forward Deployed Engineering (Batch 2)", url: "https://cepqip.iitd.ac.in/post/program/advanced-certificate-in-ai-forward-deployed-engineering" },

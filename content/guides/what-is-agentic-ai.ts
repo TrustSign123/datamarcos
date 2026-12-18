@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "What Is Agentic AI? A Practical Explanation for Engineers",
   "description": "A clear, engineer-friendly explanation of agentic AI: how agents plan, use tools and act, how this differs from generative AI, and how real agentic systems are built.",
   "datePublished": "2026-11-06",
-  "dateModified": "2026-11-06",
-  "lastReviewed": "2026-11-06",
+  "dateModified": "2026-12-18",
+  "lastReviewed": "2026-12-18",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -307,6 +307,10 @@ export const guide: Guide = {
     {
       "q": "Can an agent run without any human in the loop?",
       "a": "Technically yes, but for anything that changes money, data or customer records most teams add an approval step, because agents can act on wrong or manipulated outputs."
+    },
+    {
+      "q": "How is agentic AI different from earlier forms of AI?",
+      "a": "Traditional machine learning predicts or classifies from fixed inputs, and standard generative AI produces a single response to a prompt. Agentic AI adds a goal-directed loop: it breaks a task into steps, calls external tools or APIs, checks intermediate results against memory or rules, and adapts until the objective is complete or escalated."
     }
   ],
   "sources": [
