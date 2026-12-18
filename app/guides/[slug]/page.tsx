@@ -45,7 +45,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const url = `${site.url}/guides/${guide.slug}`;
   const org = { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.url };
   const author = guide.authorPerson
-    ? { "@type": "Person", "@id": `${site.url}/#deepesh-mishra`, name: guide.authorPerson.name }
+    ? {
+        "@type": "Person", "@id": `${site.url}/#deepesh-mishra`, name: guide.authorPerson.name,
+        // Batch 12: spell out the author Person (jobTitle, worksFor) on the two new guides.
+        ...(["how-to-become-a-forward-deployed-engineer", "agentic-ai-in-data-engineering"].includes(guide.slug)
+          ? { jobTitle: guide.authorPerson.jobTitle, worksFor: { "@type": "Organization", "@id": ORG_ID, name: site.name } }
+          : {})
+      }
     : org;
   const articleImage = `${site.url}${guide.ogImage || "/og/datamarcos-home.jpg"}`;
 

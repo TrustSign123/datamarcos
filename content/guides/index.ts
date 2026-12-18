@@ -26,6 +26,8 @@ import { guide as howToDeployLlmApps } from "./how-to-deploy-llm-applications-in
 import { guide as howToEvaluateLlmApps } from "./how-to-evaluate-llm-apps-and-ai-agents";
 import { guide as azureDataEngineeringRoadmap } from "./azure-data-engineering-roadmap";
 import { guide as dataWarehousesDataEngineersUse } from "./data-warehouses-data-engineers-use";
+import { guide as howToBecomeFde } from "./how-to-become-a-forward-deployed-engineer";
+import { guide as agenticAiInDataEngineering } from "./agentic-ai-in-data-engineering";
 
 /** Every guide file, any status. Only `approved` ones are exposed by lib/guides.ts. */
-export const allGuides: Guide[] = [fdeCoursesCompared2026, agenticCoursesCompared2026, genaiCoursesCompared2026, deCoursesCompared2026, ragVsFineTuning, whatIsFde, langgraphVsCrewaiVsAutogen, whatIsAgenticAi, fdeInterviewQuestions, dataEngineerVsAiEngineer, agenticAiProjects, howToBuildAnMcpServer, n8nVsLanggraph, agenticAiRoadmap, dataEngineeringRoadmap, howToBuildARagPipeline, promptEngineeringVsContextEngineering, humanInTheLoopAiAgents, fdeJobsIndia, agenticAiEngineerJobsSkills, dataEngineerJobFresher, fdeVsAiEngineer, dataGovernanceForAi, howToDeployLlmApps, howToEvaluateLlmApps, azureDataEngineeringRoadmap, dataWarehousesDataEngineersUse];
+export const allGuides: Guide[] = [fdeCoursesCompared2026, agenticCoursesCompared2026, genaiCoursesCompared2026, deCoursesCompared2026, ragVsFineTuning, whatIsFde, langgraphVsCrewaiVsAutogen, whatIsAgenticAi, fdeInterviewQuestions, dataEngineerVsAiEngineer, agenticAiProjects, howToBuildAnMcpServer, n8nVsLanggraph, agenticAiRoadmap, dataEngineeringRoadmap, howToBuildARagPipeline, promptEngineeringVsContextEngineering, humanInTheLoopAiAgents, fdeJobsIndia, agenticAiEngineerJobsSkills, dataEngineerJobFresher, fdeVsAiEngineer, dataGovernanceForAi, howToDeployLlmApps, howToEvaluateLlmApps, azureDataEngineeringRoadmap, dataWarehousesDataEngineersUse, howToBecomeFde, agenticAiInDataEngineering];

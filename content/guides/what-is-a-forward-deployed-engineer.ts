@@ -11,8 +11,8 @@ export const guide: Guide = {
   "h1": "What Is a Forward Deployed Engineer? A Practical Guide for Engineers in India",
   "description": "What a forward deployed engineer (FDE) does, how the role differs from software and AI engineers, the skills it needs, and a practical roadmap for India.",
   "datePublished": "2026-10-30",
-  "dateModified": "2026-12-11",
-  "lastReviewed": "2026-12-11",
+  "dateModified": "2026-12-18",
+  "lastReviewed": "2026-12-18",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -492,6 +492,10 @@ export const guide: Guide = {
     {
       "q": "Which companies hire forward deployed engineers?",
       "a": "AI labs, data and AI platform companies, enterprise software vendors and consulting firms all have FDE or similar roles. Check current postings, because titles vary."
+    },
+    {
+      "q": "Do Forward Deployed Engineers code?",
+      "a": "Yes. Forward Deployed Engineers write production code every week—building backend APIs, enterprise data integrations, retrieval and agent workflows, automated evaluations, and monitoring inside customer environments. Client discovery, scoping, and stakeholder demos are core parts of the job, but they complement hands-on software engineering rather than replacing it."
     }
   ],
   "sources": [
