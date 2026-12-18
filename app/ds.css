@@ -1740,3 +1740,19 @@ html[data-theme] body .ds-pr-stack li.is-final h3 { color: #fff; }
 
 .ds-pr-home { margin: 8px 0 20px; }
 
+
+/* Footer newsletter: DPDP consent notice and channel checkboxes. */
+.dmf-news-consent { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 4px 8px 6px; }
+.dmf-news-check { display: inline-flex; align-items: center; gap: 8px; color: var(--ds-navy); font-size: .88rem; cursor: pointer; }
+.dmf-news-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--ds-navy); }
+.dmf-news-note { flex-basis: 100%; margin: 2px 0 0; color: #475569; font-size: .78rem; line-height: 1.5; }
+.dmf-news-note a { color: var(--ds-navy); text-decoration: underline; }
+html[data-theme] .footer.dmf .dmf-news-note a { display: inline; margin: 0; color: var(--ds-navy); }
+/* Keep the Subscribe button on the input row on desktop; consent block sits below. */
+@media (min-width: 768px) {
+  .dmf-news-form input[type="email"] { grid-column: 1; grid-row: 1; }
+  .dmf-news-form input[type="tel"] { grid-column: 2; grid-row: 1; }
+  .dmf-news-form button[type="submit"] { grid-column: 3; grid-row: 1; }
+  .dmf-news-consent { grid-row: 2; }
+  .dmf-news-err { grid-row: 3; }
+}
