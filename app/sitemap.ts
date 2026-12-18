@@ -23,7 +23,7 @@ const pages: { path: string; priority: number; lastModified?: string }[] = [
   { path: "/about", priority: 0.5 },
   { path: "/contact", priority: 0.5 },
   { path: "/become-a-trainer", priority: 0.3 },
-  { path: "/privacy", priority: 0.2 },
+  { path: "/privacy-policy", priority: 0.2, lastModified: "2026-12-18" },
   { path: "/terms", priority: 0.2 },
   { path: "/refund-policy", priority: 0.2 }
 ];

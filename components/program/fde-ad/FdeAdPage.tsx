@@ -371,7 +371,7 @@ export async function FdeAdPage() {
             <li><Link href="/placements">Learner outcomes</Link></li>
             <li><Link href="/programs/forward-deployed-ai-engineer">Full course page</Link></li>
             <li><Link href={REFUND_POLICY_PATH}>{REFUND_LABEL}</Link></li>
-            <li><Link href="/privacy">Privacy</Link></li>
+            <li><Link href="/privacy-policy">Privacy</Link></li>
             <li><Link href="/terms">Terms</Link></li>
           </ul>
         </div>

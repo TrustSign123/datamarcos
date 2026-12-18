@@ -73,7 +73,7 @@ export function NewsletterForm() {
         <p className="dmf-news-note">
           Datamarcos (datamarcos.com) collects your name, email and phone number to send course updates and for counselling calls.
           You can withdraw your consent at any time by replying STOP on WhatsApp, clicking unsubscribe in our emails, or writing to Datamarcos at{" "}
-          <a href={`mailto:${site.email}`}>{site.email}</a>. See our <Link href="/privacy">Privacy Policy</Link>.
+          <a href={`mailto:${site.email}`}>{site.email}</a>. See our <Link href="/privacy-policy">Privacy Policy</Link>.
         </p>
       </div>
       <input className="dmf-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
