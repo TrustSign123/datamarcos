@@ -27,7 +27,7 @@ export const guide: Guide = {
   "body": [
     {
       "type": "p",
-      "text": "**Short answer:** Learn data engineering in eight stages: (1) SQL and data modelling; (2) Python for data; (3) cloud storage and data lakes; (4) batch processing with Spark; (5) orchestration and transformation (Airflow or Azure Data Factory, plus dbt); (6) streaming; (7) data quality, governance and cost; and, new for 2026, (8) AI-ready data: embeddings, vector search and RAG pipelines that feed GenAI and agents. Pick **one** cloud and go deep before touching a second. Build a portfolio pipeline that grows with every stage instead of many unrelated toy projects."
+      "text": "**Short answer:** Learn data engineering in eight stages: (1) SQL and data modelling; (2) Python for data; (3) cloud storage and data lakes; (4) batch processing with Spark; (5) orchestration and transformation (Airflow or Azure Data Factory, plus dbt); (6) streaming; (7) data quality, governance and cost; and, new for 2026, (8) AI-ready data: embeddings, [vector search](/guides/vector-databases-for-rag) and RAG pipelines that feed GenAI and agents. Pick **one** cloud and go deep before touching a second. Build a portfolio pipeline that grows with every stage instead of many unrelated toy projects."
     },
     {
       "type": "p",
@@ -114,7 +114,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "SQL is the one skill every data engineering interview checks. Go beyond SELECT:"
+      "text": "SQL is the one skill every [data engineering interview](/guides/data-engineer-interview-questions) checks. Go beyond SELECT:"
     },
     {
       "type": "ul",

@@ -73,7 +73,7 @@ export const guide: Guide = {
         [
           "Integrations",
           "Large built-in catalogue (the n8n README says 1,500+ integrations) plus HTTP and custom nodes",
-          "You write tools as functions or use LangChain integrations"
+          "You write tools as functions or use [LangChain integrations](/guides/langchain-vs-langgraph)"
         ],
         [
           "Loops and branching",

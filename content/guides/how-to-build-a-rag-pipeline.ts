@@ -15,13 +15,34 @@ export const guide: Guide = {
   "ogImage": "/images/guides/rag-pipeline-steps-og.webp",
   "howTo": {
     "steps": [
-      { "name": "Load", "text": "Read PDFs, docs, web pages, tickets, database rows" },
-      { "name": "Chunk", "text": "Split into passages and keep metadata (source, page, date)" },
-      { "name": "Index", "text": "Turn chunks into something searchable" },
-      { "name": "Retrieve", "text": "Find the top-k chunks for a question" },
-      { "name": "Augment", "text": "Put the chunks into a prompt with clear rules" },
-      { "name": "Generate", "text": "Call the model" },
-      { "name": "Evaluate", "text": "Check retrieval and answer quality" }
+      {
+        "name": "Load",
+        "text": "Read PDFs, docs, web pages, tickets, database rows"
+      },
+      {
+        "name": "Chunk",
+        "text": "Split into passages and keep metadata (source, page, date)"
+      },
+      {
+        "name": "Index",
+        "text": "Turn chunks into something searchable"
+      },
+      {
+        "name": "Retrieve",
+        "text": "Find the top-k chunks for a question"
+      },
+      {
+        "name": "Augment",
+        "text": "Put the chunks into a prompt with clear rules"
+      },
+      {
+        "name": "Generate",
+        "text": "Call the model"
+      },
+      {
+        "name": "Evaluate",
+        "text": "Check retrieval and answer quality"
+      }
     ]
   },
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
@@ -121,7 +142,7 @@ export const guide: Guide = {
           "3. Index",
           "Turn chunks into something searchable",
           "TF-IDF or BM25 keyword search",
-          "Embeddings in a vector store, or hybrid search"
+          "Embeddings in a [vector store](/guides/vector-databases-for-rag), or hybrid search"
         ],
         [
           "4. Retrieve",

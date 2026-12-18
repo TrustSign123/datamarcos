@@ -27,7 +27,7 @@ export const guide: Guide = {
   "body": [
     {
       "type": "p",
-      "text": "**Short answer:** Deploying an LLM application inside a client organisation is mostly not about the model. It is about fitting a working prototype into the client's data access rules, hosting constraints, security review, release process and daily work. A dependable order is: agree the use case and success measure, pick a hosting option the client can approve, put the model behind a small gateway with limits, logging and a fallback, prove quality with an evaluation set, pass security review, roll out to a small group first, then hand over with runbooks and owners."
+      "text": "**Short answer:** Deploying an LLM application inside a client organisation is mostly not about the model. It is about fitting a working prototype into the client's data access rules, hosting constraints, [security review](/guides/ai-agent-security), release process and daily work. A dependable order is: agree the use case and success measure, pick a hosting option the client can approve, put the model behind a small gateway with limits, logging and a fallback, prove quality with an evaluation set, pass security review, roll out to a small group first, then hand over with runbooks and owners."
     },
     {
       "type": "p",
@@ -371,7 +371,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "You learn this work by doing it end to end on realistic constraints, not by watching model demos. At Datamarcos, the [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) is a 22-week live program built around four client-style engagements, each running from customer discovery to production handover. Its week-by-week plan includes containers, CI/CD and deployment (week 4), AI security engineering (week 15), governance and compliance (week 16), LLMOps and observability (week 17), scale, reliability and incident response (week 18), and UAT, handoff, adoption and ROI (week 19). It is aimed at working engineers. Placement support, not a job guarantee."
+      "text": "You learn this work by doing it end to end on realistic constraints, not by watching model demos. At Datamarcos, the [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) is a 22-week live program built around four client-style engagements, each running from customer discovery to production handover. Its week-by-week plan includes containers, CI/CD and deployment (week 4), AI security engineering (week 15), governance and compliance (week 16), [LLMOps](/guides/what-is-llmops) and observability (week 17), scale, reliability and incident response (week 18), and UAT, handoff, adoption and ROI (week 19). It is aimed at working engineers. Placement support, not a job guarantee."
     },
     {
       "type": "p",

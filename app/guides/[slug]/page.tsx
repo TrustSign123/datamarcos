@@ -47,8 +47,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const author = guide.authorPerson
     ? {
         "@type": "Person", "@id": `${site.url}/#deepesh-mishra`, name: guide.authorPerson.name,
-        // Batch 12: spell out the author Person (jobTitle, worksFor) on the two new guides.
-        ...(["how-to-become-a-forward-deployed-engineer", "agentic-ai-in-data-engineering"].includes(guide.slug)
+        // Batches 12-13: spell out the author Person (jobTitle, worksFor) on the guides added in those batches.
+        ...(["how-to-become-a-forward-deployed-engineer", "agentic-ai-in-data-engineering", "vector-databases-for-rag", "data-engineer-interview-questions", "ai-agent-security", "generative-ai-engineer-roadmap", "how-to-build-an-ai-agent", "multi-agent-system-architecture", "langchain-vs-langgraph", "what-is-llmops", "generative-ai-interview-questions", "corporate-ai-training-for-employees"].includes(guide.slug)
           ? { jobTitle: guide.authorPerson.jobTitle, worksFor: { "@type": "Organization", "@id": ORG_ID, name: site.name } }
           : {})
       }
@@ -134,7 +134,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h2 id="faq">FAQ</h2>
             {guide.faqs.map((f) => (
               <details key={f.q}>
-                <summary>{f.q}</summary>
+                <summary><Inline text={f.q} /></summary>
                 <p><Inline text={f.a} /></p>
                 {f.after && <p><Inline text={f.after} /></p>}
               </details>

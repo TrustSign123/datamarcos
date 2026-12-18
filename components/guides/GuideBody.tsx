@@ -32,8 +32,8 @@ export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
       {blocks.map((b, idx) => {
         switch (b.type) {
           case "p": return <p key={idx}><Inline text={b.text} /></p>;
-          case "h2": return <h2 key={idx} id={b.id}>{b.alsoId && <span id={b.alsoId} />}{b.text}</h2>;
-          case "h3": return <h3 key={idx} id={b.id}>{b.text}</h3>;
+          case "h2": return <h2 key={idx} id={b.id}>{b.alsoId && <span id={b.alsoId} />}<Inline text={b.text} /></h2>;
+          case "h3": return <h3 key={idx} id={b.id}><Inline text={b.text} /></h3>;
           case "ul": return <ul key={idx}>{b.items.map((t) => <li key={t}><Inline text={t} /></li>)}</ul>;
           case "ol": return <ol key={idx}>{b.items.map((t) => <li key={t}><Inline text={t} /></li>)}</ol>;
           case "note": return <p key={idx} className="guide-note"><Inline text={b.text} /></p>;

@@ -31,7 +31,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "This guide is for learners and early-career data engineers who keep seeing \"Snowflake vs Databricks vs BigQuery\" and want a straight answer to two questions: what do teams actually run, and what should I learn first? You will get a plain-English comparison, the concepts that transfer between all of them, and a small warehouse you can run on your laptop to practise the patterns interviewers ask about."
+      "text": "This guide is for learners and early-career data engineers who keep seeing \"Snowflake vs Databricks vs BigQuery\" and want a straight answer to two questions: what do teams actually run, and what should I learn first? You will get a plain-English comparison, the concepts that transfer between all of them, and a small warehouse you can run on your laptop to practise the patterns [interviewers ask about](/guides/data-engineer-interview-questions)."
     },
     {
       "type": "h2",

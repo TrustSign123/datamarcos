@@ -31,11 +31,20 @@ Datamarcos runs live, mentor-led online programs led by founder Deepesh Mishra, 
 - [n8n vs LangGraph: Which Should You Use for AI Agents?](https://www.datamarcos.com/guides/n8n-vs-langgraph)
 - [Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions](https://www.datamarcos.com/guides/human-in-the-loop-ai-agents)
 - [How to Evaluate LLM Apps and AI Agents: Metrics, Test Sets and a Python Harness](https://www.datamarcos.com/guides/how-to-evaluate-llm-apps-and-ai-agents)
+- [AI Agent Security: Key Risks, Best Practices and a Checklist (2026)](https://www.datamarcos.com/guides/ai-agent-security)
+- [How to Build an AI Agent: A Step-by-Step Guide for Beginners (2026)](https://www.datamarcos.com/guides/how-to-build-an-ai-agent)
+- [Multi-Agent System Architecture: Design Patterns, Trade-offs and Examples (2026)](https://www.datamarcos.com/guides/multi-agent-system-architecture)
+- [LangChain vs LangGraph: Differences, Examples and When to Use Each (2026)](https://www.datamarcos.com/guides/langchain-vs-langgraph)
 - [How to Build an MCP Server: A Step-by-Step Beginner's Guide](https://www.datamarcos.com/guides/how-to-build-an-mcp-server)
 - [RAG vs Fine-Tuning: When to Use Each](https://www.datamarcos.com/guides/rag-vs-fine-tuning)
 - [How to Build a RAG Pipeline: A Step-by-Step Guide with Python Code](https://www.datamarcos.com/guides/how-to-build-a-rag-pipeline)
 - [Prompt Engineering vs Context Engineering: What's the Difference and Which Should You Learn?](https://www.datamarcos.com/guides/prompt-engineering-vs-context-engineering)
 - [Generative AI Courses in India Compared (2026)](https://www.datamarcos.com/guides/generative-ai-courses-india-compared-2026)
+- [Vector Databases for RAG: How They Work and How to Choose One (2026)](https://www.datamarcos.com/guides/vector-databases-for-rag)
+- [Generative AI Engineer Roadmap 2026: A Step-by-Step Learning Path](https://www.datamarcos.com/guides/generative-ai-engineer-roadmap)
+- [Generative AI Interview Questions and Answers (2026): LLMs, RAG, Agents and Evaluation](https://www.datamarcos.com/guides/generative-ai-interview-questions)
+- [What Is LLMOps? The LLM Operations Lifecycle, Tools and LLMOps vs MLOps (2026)](https://www.datamarcos.com/guides/what-is-llmops)
+- [Corporate AI Training for Employees: How to Plan, Deliver and Measure It (2026)](https://www.datamarcos.com/guides/corporate-ai-training-for-employees)
 - [Data Engineering Roadmap 2026: From SQL to AI-Ready Data Platforms](https://www.datamarcos.com/guides/data-engineering-roadmap)
 - [Azure Data Engineering Roadmap 2026: Skills, Services, DP-700 and a 30-Day Starter Plan](https://www.datamarcos.com/guides/azure-data-engineering-roadmap)
 - [What Data Warehouses Do Data Engineers Actually Use in 2026? Snowflake, BigQuery, Databricks, Redshift and Fabric Compared](https://www.datamarcos.com/guides/data-warehouses-data-engineers-use)
@@ -43,6 +52,7 @@ Datamarcos runs live, mentor-led online programs led by founder Deepesh Mishra, 
 - [How to Get a Data Engineer Job as a Fresher in 2026](https://www.datamarcos.com/guides/how-to-get-a-data-engineer-job-as-a-fresher)
 - [Data Engineer vs AI Engineer: Which Path Should You Choose?](https://www.datamarcos.com/guides/data-engineer-vs-ai-engineer)
 - [Data Engineering Courses in India Compared (2026)](https://www.datamarcos.com/guides/data-engineering-courses-with-genai-india-compared-2026)
+- [Data Engineer Interview Questions and Answers (2026): SQL, Spark, Pipelines and GenAI](https://www.datamarcos.com/guides/data-engineer-interview-questions)
 
 ## Company
 

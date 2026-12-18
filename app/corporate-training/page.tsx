@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
+import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { site } from "@/config/site";
 import { corporateProgrammes, corporateStack, founderCredentials, programmeLabel } from "@/config/corporate";
 
@@ -108,6 +109,8 @@ export default function CorporateTrainingPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides slugs={["corporate-ai-training-for-employees"]} />
 
       <section className="section" id="inquiry" aria-labelledby="inquiry-title">
         <div className="container ct-cta">

@@ -27,7 +27,7 @@ export const guide: Guide = {
   "body": [
     {
       "type": "p",
-      "text": "**Short answer:** Fresher data engineer jobs exist in India, but they are a smaller slice of a large market and they fill with people who can be tested on SQL and Python, plus one cloud or Spark-style pipeline. A dated public index of October 2026 listings counted 236 fresher and intern data-engineer openings, mostly full-time jobs, with Bengaluru the largest city share. The way through is not a long certificate list. It is two or three public pipeline projects, daily applications to junior and adjacent titles, and honest interview practice. This guide is based on those listings, one official fresher job description, and the search queries people actually type. It does not promise a shortlist, a job or a salary."
+      "text": "**Short answer:** Fresher data engineer jobs exist in India, but they are a smaller slice of a large market and they fill with people who can be tested on SQL and Python, plus one cloud or Spark-style pipeline. A dated public index of October 2026 listings counted 236 fresher and intern data-engineer openings, mostly full-time jobs, with Bengaluru the largest city share. The way through is not a long certificate list. It is two or three public pipeline projects, daily applications to junior and adjacent titles, and honest [interview practice](/guides/data-engineer-interview-questions). This guide is based on those listings, one official fresher job description, and the search queries people actually type. It does not promise a shortlist, a job or a salary."
     },
     {
       "type": "p",
