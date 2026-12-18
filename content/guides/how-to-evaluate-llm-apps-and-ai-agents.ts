@@ -89,7 +89,7 @@ export const guide: Guide = {
       "type": "ul",
       "items": [
         "**Offline evaluation** is \"for pre-deployment testing\": benchmarking versions against each other, regression testing so new versions don't degrade quality, and unit tests of individual components. It runs on a curated dataset with reference outputs.",
-        "**Online evaluation** is \"for production monitoring\": tracking quality on live traffic, flagging unusual patterns, and finding issues to add to the offline dataset."
+        "**Online evaluation** is \"for [production monitoring](/guides/what-is-llmops)\": tracking quality on live traffic, flagging unusual patterns, and finding issues to add to the offline dataset."
       ]
     },
     {

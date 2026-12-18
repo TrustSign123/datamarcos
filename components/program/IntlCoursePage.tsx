@@ -151,6 +151,7 @@ export async function IntlCoursePage({ course }: { course: IntlCourse }) {
         india={isIndiaMarket(market)}
         apply={{ eyebrow: "Small-batch live cohorts", title: <>{course.applyLead} <em>{course.applyEm}</em></>, body: course.applyBody, bullets: course.applyBullets, formTitle: "Request a call back.", submitLabel: "Request my call", trust: course.trust, successBody: course.successBody }}
         related={course.related}
+        relatedGuides={course.slug === "llmops-ai-evaluation" ? ["what-is-llmops"] : undefined}
       />
     </>
   );

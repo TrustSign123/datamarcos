@@ -102,7 +102,7 @@ export const guide: Guide = {
     {
       "type": "h2",
       "id": "how-an-agent-works-the-core-loop",
-      "text": "How an agent works: the core loop"
+      "text": "How an agent works: the [core loop](/guides/how-to-build-an-ai-agent)"
     },
     {
       "type": "ol",
@@ -164,7 +164,7 @@ export const guide: Guide = {
     {
       "type": "h2",
       "id": "single-agent-or-multi-agent",
-      "text": "Single agent or multi-agent?"
+      "text": "Single agent or [multi-agent](/guides/multi-agent-system-architecture)?"
     },
     {
       "type": "table",

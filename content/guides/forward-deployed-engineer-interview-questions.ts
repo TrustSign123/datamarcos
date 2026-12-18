@@ -39,7 +39,7 @@ export const guide: Guide = {
         "**Coding**, often practical rather than puzzle-style.",
         "**Ambiguous problem solving and system design.**",
         "**Customer skills**, such as discovery, explaining trade-offs and handling pushback.",
-        "**For AI FDE roles, applied AI design**, such as RAG, agents, evaluation and security."
+        "**For AI FDE roles, [applied AI design](/guides/generative-ai-interview-questions)**, such as RAG, agents, evaluation and [security](/guides/ai-agent-security)."
       ]
     },
     {

@@ -248,7 +248,7 @@ export const guide: Guide = {
     {
       "type": "h2",
       "id": "step-7-security-basics-before-you-share-it",
-      "text": "Step 7: Security basics (before you share it)"
+      "text": "Step 7: [Security basics](/guides/ai-agent-security) (before you share it)"
     },
     {
       "type": "ul",

@@ -132,7 +132,7 @@ export const guide: Guide = {
     {
       "type": "h2",
       "id": "how-to-tell-a-genai-engineering-course-from-an-awareness-course",
-      "text": "How to tell a GenAI \"engineering\" course from an \"awareness\" course"
+      "text": "How to tell a GenAI \"[engineering](/guides/generative-ai-engineer-roadmap)\" course from an \"awareness\" course"
     },
     {
       "type": "table",

@@ -431,7 +431,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "If you already have Python and SQL, the shortest honest path is: one cloud's storage and access model (stages 1–2), one orchestrator (stage 3), Spark with Delta (stage 4), one serving layer (stage 5), then quality and security (stage 7), all through **one project you can explain end to end**. Microsoft's [data engineer career path](https://learn.microsoft.com/en-us/training/career-paths/data-engineer) lists official training; the community [roadmap.sh data engineer roadmap](https://roadmap.sh/data-engineer) is a useful checklist. Interviewers care far more about why you partitioned a table that way or how you handled a failed run than about how many services you have tried."
+      "text": "If you already have Python and SQL, the shortest honest path is: one cloud's storage and access model (stages 1–2), one orchestrator (stage 3), Spark with Delta (stage 4), one serving layer (stage 5), then quality and security (stage 7), all through **one project you can explain end to end**. Microsoft's [data engineer career path](https://learn.microsoft.com/en-us/training/career-paths/data-engineer) lists official training; the community [roadmap.sh data engineer roadmap](https://roadmap.sh/data-engineer) is a useful checklist. [Interviewers](/guides/data-engineer-interview-questions) care far more about why you partitioned a table that way or how you handled a failed run than about how many services you have tried."
     },
     {
       "type": "h2",

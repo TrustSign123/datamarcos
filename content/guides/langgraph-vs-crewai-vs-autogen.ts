@@ -223,7 +223,7 @@ export const guide: Guide = {
     },
     {
       "q": "Is LangGraph part of LangChain?",
-      "a": "LangGraph is built by the LangChain team and works with LangChain components, but you can use it on its own to orchestrate agents."
+      "a": "LangGraph is built by the [LangChain](/guides/langchain-vs-langgraph) team and works with LangChain components, but you can use it on its own to orchestrate agents."
     },
     {
       "q": "LangGraph vs n8n: which should I learn?",

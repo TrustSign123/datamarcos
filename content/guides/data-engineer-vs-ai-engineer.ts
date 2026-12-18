@@ -206,7 +206,7 @@ export const guide: Guide = {
     {
       "type": "h2",
       "id": "roadmap-from-data-engineer-to-ai-engineer-or-both",
-      "text": "Roadmap: from data engineer to AI engineer (or both)"
+      "text": "[Roadmap: from data engineer to AI engineer](/guides/generative-ai-engineer-roadmap) (or both)"
     },
     {
       "type": "p",

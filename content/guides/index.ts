@@ -28,6 +28,16 @@ import { guide as azureDataEngineeringRoadmap } from "./azure-data-engineering-r
 import { guide as dataWarehousesDataEngineersUse } from "./data-warehouses-data-engineers-use";
 import { guide as howToBecomeFde } from "./how-to-become-a-forward-deployed-engineer";
 import { guide as agenticAiInDataEngineering } from "./agentic-ai-in-data-engineering";
+import { guide as b13_vector_databases_for_rag } from "./vector-databases-for-rag";
+import { guide as b13_data_engineer_interview_questions } from "./data-engineer-interview-questions";
+import { guide as b13_ai_agent_security } from "./ai-agent-security";
+import { guide as b13_generative_ai_engineer_roadmap } from "./generative-ai-engineer-roadmap";
+import { guide as b13_how_to_build_an_ai_agent } from "./how-to-build-an-ai-agent";
+import { guide as b13_multi_agent_system_architecture } from "./multi-agent-system-architecture";
+import { guide as b13_langchain_vs_langgraph } from "./langchain-vs-langgraph";
+import { guide as b13_what_is_llmops } from "./what-is-llmops";
+import { guide as b13_generative_ai_interview_questions } from "./generative-ai-interview-questions";
+import { guide as b13_corporate_ai_training_for_employees } from "./corporate-ai-training-for-employees";
 
 /** Every guide file, any status. Only `approved` ones are exposed by lib/guides.ts. */
-export const allGuides: Guide[] = [fdeCoursesCompared2026, agenticCoursesCompared2026, genaiCoursesCompared2026, deCoursesCompared2026, ragVsFineTuning, whatIsFde, langgraphVsCrewaiVsAutogen, whatIsAgenticAi, fdeInterviewQuestions, dataEngineerVsAiEngineer, agenticAiProjects, howToBuildAnMcpServer, n8nVsLanggraph, agenticAiRoadmap, dataEngineeringRoadmap, howToBuildARagPipeline, promptEngineeringVsContextEngineering, humanInTheLoopAiAgents, fdeJobsIndia, agenticAiEngineerJobsSkills, dataEngineerJobFresher, fdeVsAiEngineer, dataGovernanceForAi, howToDeployLlmApps, howToEvaluateLlmApps, azureDataEngineeringRoadmap, dataWarehousesDataEngineersUse, howToBecomeFde, agenticAiInDataEngineering];
+export const allGuides: Guide[] = [fdeCoursesCompared2026, agenticCoursesCompared2026, genaiCoursesCompared2026, deCoursesCompared2026, ragVsFineTuning, whatIsFde, langgraphVsCrewaiVsAutogen, whatIsAgenticAi, fdeInterviewQuestions, dataEngineerVsAiEngineer, agenticAiProjects, howToBuildAnMcpServer, n8nVsLanggraph, agenticAiRoadmap, dataEngineeringRoadmap, howToBuildARagPipeline, promptEngineeringVsContextEngineering, humanInTheLoopAiAgents, fdeJobsIndia, agenticAiEngineerJobsSkills, dataEngineerJobFresher, fdeVsAiEngineer, dataGovernanceForAi, howToDeployLlmApps, howToEvaluateLlmApps, azureDataEngineeringRoadmap, dataWarehousesDataEngineersUse, howToBecomeFde, agenticAiInDataEngineering, b13_vector_databases_for_rag, b13_data_engineer_interview_questions, b13_ai_agent_security, b13_generative_ai_engineer_roadmap, b13_how_to_build_an_ai_agent, b13_multi_agent_system_architecture, b13_langchain_vs_langgraph, b13_what_is_llmops, b13_generative_ai_interview_questions, b13_corporate_ai_training_for_employees];

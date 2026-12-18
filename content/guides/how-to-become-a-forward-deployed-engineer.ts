@@ -27,7 +27,7 @@ export const guide: Guide = {
   "body": [
     {
       "type": "p",
-      "text": "To become an AI Forward Deployed Engineer (FDE), combine production software engineering (Python or TypeScript, APIs, cloud deployment, and data pipelines) with applied LLM engineering (RAG, tool-using agents, and automated evaluations) and customer discovery skills. Build at least two end-to-end systems that integrate with messy business data, enforce security guardrails, and prove measurable workflow reliability before applying."
+      "text": "To become an AI Forward Deployed Engineer (FDE), combine production software engineering (Python or TypeScript, APIs, cloud deployment, and data pipelines) with applied LLM engineering (RAG, tool-using agents, and automated evaluations) and customer discovery skills. Build at least two end-to-end systems that integrate with messy business data, enforce [security guardrails](/guides/ai-agent-security), and prove measurable workflow reliability before applying."
     },
     {
       "type": "p",

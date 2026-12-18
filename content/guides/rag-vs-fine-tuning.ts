@@ -216,7 +216,7 @@ export const guide: Guide = {
     },
     {
       "q": "Do I need a vector database for RAG?",
-      "a": "You need some kind of index. That can be a dedicated vector database, a vector extension in your existing database, or a platform's built-in search."
+      "a": "You need some kind of index. That can be a dedicated [vector database](/guides/vector-databases-for-rag), a vector extension in your existing database, or a platform's built-in search."
     },
     {
       "q": "Is RAG or fine-tuning more useful to learn for AI jobs in India?",

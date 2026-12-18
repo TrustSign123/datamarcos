@@ -51,11 +51,11 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "**They copy data into new places.** Text gets chunked, embedded and stored in a vector database, cached, written to prompt logs, and sometimes sent to a third-party model API. Each copy is a new place where personal data lives and must be secured, kept only as long as needed and deleted on request."
+      "text": "**They copy data into new places.** Text gets chunked, embedded and stored in a [vector database](/guides/vector-databases-for-rag), cached, written to prompt logs, and sometimes sent to a third-party model API. Each copy is a new place where personal data lives and must be secured, kept only as long as needed and deleted on request."
     },
     {
       "type": "p",
-      "text": "**They act.** An agent with tools does not just read data; it can send it somewhere. An agent that can both read a customer table and send email can exfiltrate that table if a prompt injection tells it to."
+      "text": "**They act.** An agent with tools does not just read data; it can send it somewhere. An agent that can both read a customer table and send email can exfiltrate that table if a [prompt injection](/guides/ai-agent-security) tells it to."
     },
     {
       "type": "p",

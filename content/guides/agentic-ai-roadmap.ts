@@ -27,7 +27,7 @@ export const guide: Guide = {
   "body": [
     {
       "type": "p",
-      "text": "**Short answer:** The best way to learn agentic AI is to build a small working agent at every step, in seven stages, in this order: (1) Python, APIs and JSON; (2) how LLMs behave and how to prompt them for structured output; (3) tool calling and the agent loop in plain Python; (4) retrieval (RAG) and memory; (5) an orchestration framework such as LangGraph, plus MCP for connecting tools; (6) evaluation, observability and security; (7) deployment and one end-to-end capstone. Build one small project at every stage. Most working professionals who study a few hours a week can get through stages 1–5 in a few months; stages 6–7 are what separate a demo from something a company will trust."
+      "text": "**Short answer:** The best way to learn agentic AI is to build a small working agent at every step, in seven stages, in this order: (1) Python, APIs and JSON; (2) how LLMs behave and how to prompt them for structured output; (3) [tool calling and the agent loop](/guides/how-to-build-an-ai-agent) in plain Python; (4) retrieval (RAG) and memory; (5) an orchestration framework such as LangGraph, plus MCP for connecting tools; (6) evaluation, observability and security; (7) deployment and one end-to-end capstone. Build one small project at every stage. Most working professionals who study a few hours a week can get through stages 1–5 in a few months; stages 6–7 are what separate a demo from something a company will trust."
     },
     {
       "type": "p",
@@ -215,7 +215,7 @@ export const guide: Guide = {
         "**Stateful graphs:** LangGraph lets you model steps, branches, retries and human approval explicitly. If you're choosing between frameworks, read [LangGraph vs CrewAI vs AutoGen](/guides/langgraph-vs-crewai-vs-autogen).",
         "**Low-code orchestration:** [n8n](https://docs.n8n.io/advanced-ai/) is a fast way to wire agents into real apps (email, Sheets, Slack). Our [n8n vs LangGraph](/guides/n8n-vs-langgraph) guide explains when each fits.",
         "**MCP:** the [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) is \"an open-source standard for connecting AI applications to external systems\". Building one small MCP server is the clearest way to understand how agents reach tools; follow [How to build an MCP server](/guides/how-to-build-an-mcp-server).",
-        "**Multi-agent designs:** learn them last. Use several agents only when roles genuinely differ (for example, a researcher and a reviewer) and you can measure that the split helps."
+        "**[Multi-agent designs](/guides/multi-agent-system-architecture):** learn them last. Use several agents only when roles genuinely differ (for example, a researcher and a reviewer) and you can measure that the split helps."
       ]
     },
     {
@@ -395,7 +395,7 @@ export const guide: Guide = {
       "a": "Yes, but plan to learn basic Python. Low-code tools such as n8n let you build working agent workflows early, which keeps you motivated, while Python lets you debug, test and customise them later."
     },
     {
-      "q": "Should I learn LangChain, LangGraph or CrewAI first?",
+      "q": "Should I learn [LangChain, LangGraph](/guides/langchain-vs-langgraph) or CrewAI first?",
       "a": "Build one agent loop in plain Python first so you understand what a framework does. After that, LangGraph is a good choice for stateful workflows with human approval, and CrewAI for role-based multi-agent setups. Our LangGraph vs CrewAI vs AutoGen guide compares them."
     },
     {

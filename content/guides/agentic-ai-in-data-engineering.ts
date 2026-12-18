@@ -178,7 +178,7 @@ export const guide: Guide = {
     {
       "type": "h2",
       "id": "how-to-upskill-a-data-team-on-generative-agentic-ai",
-      "text": "How to Upskill a Data Team on Generative & Agentic AI"
+      "text": "[How to Upskill a Data Team](/guides/corporate-ai-training-for-employees) on Generative & Agentic AI"
     },
     {
       "type": "p",
