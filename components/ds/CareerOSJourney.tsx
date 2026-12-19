@@ -37,7 +37,7 @@ function Phone({ src, alt }: { src: string; alt: string }) {
 const Illus = () => <span className="cos-illus">Illustration</span>;
 
 /** `outcomesLink` adds a "See learner outcomes" link to /placements (off on /placements itself). */
-export function CareerOSJourney({ id = "careeros", variant = "full", course, ctaPrefix = "CareerOS", outcomesLink = true }: { id?: string; variant?: "full" | "compact"; course?: string; ctaPrefix?: string; outcomesLink?: boolean }) {
+export function CareerOSJourney({ id = "careeros", variant = "full", course, ctaPrefix = "CareerOS", outcomesLink = true, hideDisclaimer = false }: { id?: string; variant?: "full" | "compact"; course?: string; ctaPrefix?: string; outcomesLink?: boolean; hideDisclaimer?: boolean }) {
   const root = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const el = root.current;
@@ -125,7 +125,7 @@ export function CareerOSJourney({ id = "careeros", variant = "full", course, cta
           {outcomesLink && <p className="cos-outcomes"><Link href={PLACEMENTS_PATH}>See learner outcomes and stories <ArrowRight size={14} aria-hidden="true" /></Link></p>}
         </div>
       </div>
-      <p className="cos-disclaimer" role="note">Placement support, not a job guarantee.</p>
+      {!hideDisclaimer && <p className="cos-disclaimer" role="note">Placement support, not a job guarantee.</p>}
     </section>
   );
 }

@@ -1,11 +1,11 @@
 /**
  * Next public batch start date for all 12 live programs.
- * Confirmed by Deepesh Mishra (CEO), 11 November 2026.
+ * Confirmed by Deepesh Mishra (CEO), 11 November 2026; updated to 23 January 2027 on 19 December 2026.
  * Change this file when a new common start date is announced.
  */
-export const NEXT_COHORT_ISO = "2026-12-19";
-export const NEXT_COHORT_SHORT = "19 Dec 2026";
-export const NEXT_COHORT_LONG = "19 December 2026";
+export const NEXT_COHORT_ISO = "2027-01-23";
+export const NEXT_COHORT_SHORT = "23 Jan 2027";
+export const NEXT_COHORT_LONG = "23 January 2027";
 
 /** Compact label for cards, menus and tight UI. */
 export const NEXT_COHORT_CARD = `Starts ${NEXT_COHORT_SHORT}`;
