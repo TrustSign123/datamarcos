@@ -1,7 +1,6 @@
 /* /home-preview: homepage concept preview. Scoped to .hp; uses the ds.css tokens. */
 .hp { --hp-line: #e1e8f4; --hp-soft: #f5f8fe; --hp-muted: #5b6883; color: var(--ds-text, #2a3650); background: #fff; overflow-x: clip; }
 .hp-wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
-.hp-preview-tag { margin: 0; padding: 7px 16px; text-align: center; background: var(--ds-navy); color: #fff; font-size: .78rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
 
 /* Hero */
 .hp-hero { position: relative; isolation: isolate; padding: clamp(40px, 6vw, 84px) 0 clamp(44px, 6vw, 80px); background: radial-gradient(60% 80% at 100% 0%, #eaf1ff 0%, transparent 70%), linear-gradient(180deg, #f8faff 0%, #fff 100%); }
@@ -285,17 +284,8 @@
 @media (max-width: 600px) { .hp-trainers { gap: 28px; } .hp-trainers > .hp-trainer { flex-basis: 100%; max-width: 420px; } }
 
 /* Hide global nav/announcement on /home-preview so slim white header owns the top */
-body:has(.hp) .dmx-announce,
-body:has(.hp) .dmx-header { display: none !important; }
 
 /* Slim white header */
-.hp-slim-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid #E2E8F0; }
-.hp-slim-bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
-.hp-slim-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0A1B44; }
-.hp-slim-copy { display: flex; flex-direction: column; line-height: 1.05; }
-.hp-slim-copy strong { font-size: 16px; font-weight: 800; letter-spacing: 0.06em; color: #0A1B44; }
-.hp-slim-copy small { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #64748B; margin-top: 2px; }
-.hp-slim-cta { padding: 11px 20px !important; font-size: 14px !important; font-weight: 700 !important; border-radius: 10px !important; }
 
 /* IK-mirrored Hero */
 .hp-hero.hp-hero-ik { background: linear-gradient(180deg, #F5F8FE 0%, #EEF4FF 100%); padding: 40px 0 52px; border-bottom: 1px solid #DCE7FB; }
@@ -360,6 +350,36 @@ body:has(.hp) .dmx-header { display: none !important; }
   .hp-hero-stats > div { padding: 0 6px; }
   .hp-hero-stats dt { font-size: 11px; }
   .hp-form-card { padding: 20px 18px 22px; }
-  .hp-slim-bar { min-height: 60px; }
-  .hp-slim-cta { padding: 9px 14px !important; font-size: 13px !important; }
+}
+
+/* Anchor targets on the homepage land below the sticky global header. */
+.hp [id] { scroll-margin-top: 96px; }
+/* Homepage mobile header: the longer "Book Free Counselling" label must leave room for the hamburger (≤1024px). */
+@media (max-width: 1024px) {
+  .dmx-header .dmx-bar { gap: 8px; }
+  .dmx-mobile-actions .dmx-apply-long { padding: 0 10px; font-size: .78rem; white-space: nowrap; flex-shrink: 0; }
+  .dmx-mobile-actions .dmx-burger { flex-shrink: 0; }
+}
+@media (max-width: 400px) {
+  .dmx-header .dmx-bar { padding-left: 0; padding-right: 0; }
+  .dmx-header .brand { gap: 6px; }
+  .dmx-header .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
+  .dmx-header .brand-mark svg { width: 25px; height: 25px; }
+  .dmx-header .brand-copy strong { font-size: .76rem; letter-spacing: .08em; }
+  .dmx-header .brand-copy small { font-size: .42rem; letter-spacing: .1em; }
+  .dmx-mobile-actions .dmx-apply-long { padding: 0 8px; font-size: .72rem; }
+  .dmx-mobile-actions .dmx-burger { width: 40px; height: 40px; }
+}
+@media (max-width: 374px) {
+  .dmx-header .brand-copy strong { font-size: .68rem; letter-spacing: .04em; }
+  .dmx-header .brand-copy small { display: none; }
+  .dmx-header .brand-mark { width: 28px; height: 28px; flex-basis: 28px; }
+  .dmx-header .brand-mark svg { width: 22px; height: 22px; }
+  .dmx-mobile-actions .dmx-apply-long { font-size: .66rem; padding: 0 6px; }
+  .dmx-mobile-actions .dmx-burger { width: 36px; height: 36px; }
+  .dmx-mobile-actions { gap: 4px; }
+}
+@media (max-width: 340px) {
+  .dmx-header .brand-copy strong { font-size: .7rem; }
+  .dmx-mobile-actions .dmx-apply-long { font-size: .66rem; padding: 0 6px; }
 }

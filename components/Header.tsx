@@ -164,10 +164,10 @@ export function Header() {
           </nav>
           <div className="dmx-actions">
             <a className="dmx-icon" href={env.whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><MessageCircle size={19} /></a>
-            <Link className="dmx-apply" href="/programs" data-dm-lead data-cta="Header - Apply Now">Apply Now <ArrowRight size={16} /></Link>
+            <Link className="dmx-apply" href="/programs" data-dm-lead data-cta={pathname === "/" ? "Header - Book Free Counselling" : "Header - Apply Now"}>{pathname === "/" ? "Book Free Counselling" : "Apply Now"} <ArrowRight size={16} /></Link>
           </div>
           <div className="dmx-mobile-actions">
-            <Link className="dmx-apply dmx-apply-sm" href="/programs" data-dm-lead data-cta="Mobile header - Apply Now">Apply Now</Link>
+            <Link className={`dmx-apply dmx-apply-sm${pathname === "/" ? " dmx-apply-long" : ""}`} href="/programs" data-dm-lead data-cta={pathname === "/" ? "Mobile header - Book Free Counselling" : "Mobile header - Apply Now"}>{pathname === "/" ? "Book Free Counselling" : "Apply Now"}</Link>
             <button className="dmx-burger" type="button" aria-label={drawer ? "Close menu" : "Open menu"} aria-expanded={drawer} aria-controls="dmx-drawer" onClick={() => setDrawer(!drawer)}>
               {drawer ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -213,7 +213,7 @@ export function Header() {
           </div>
         </div>
         <div className="dmx-drawer-foot">
-          <button type="button" className="dmx-apply dmx-apply-block" data-dm-lead data-cta="Mobile menu - Apply Now" onClick={closeAll}>Apply Now <ArrowRight size={17} /></button>
+          <button type="button" className="dmx-apply dmx-apply-block" data-dm-lead data-cta={pathname === "/" ? "Mobile menu - Book Free Counselling" : "Mobile menu - Apply Now"} onClick={closeAll}>{pathname === "/" ? "Book Free Counselling" : "Apply Now"} <ArrowRight size={17} /></button>
           <div className="dmx-drawer-contact">
             <a href={env.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a>
             <a href={phoneHref}><Phone size={17} /> {site.phone}</a>
