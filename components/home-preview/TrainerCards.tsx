@@ -9,8 +9,8 @@ function initials(name: string) {
 
 /**
  * Trainer highlight cards in the style of the /fde-ai-engineer trainer carousel (portrait photo with a
- * colour fade at the foot, uppercase name with LinkedIn icon, title and one line), adapted to the
- * blue/white system. Grid: 4 columns on desktop, 2 on tablet, stacked on mobile.
+ * colour fade at the foot, uppercase name with LinkedIn icon, title, company logo row and profile details),
+ * adapted to the blue/white system. Layout: 3 columns x 2 rows on desktop, 2 on tablet, stacked on mobile.
  */
 export function TrainerCards() {
   return (
@@ -22,7 +22,7 @@ export function TrainerCards() {
           <article className="hp-trainer" key={t.id}>
             <div className="hp-trainer-photo">
               {t.photo ? (
-                <Image src={t.photo} alt={t.photoAlt || t.name} width={480} height={560} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 285px" />
+                <Image src={t.photo} alt={t.photoAlt || t.name} width={480} height={560} sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px" />
               ) : (
                 <span className="hp-trainer-initials" aria-hidden="true">{initials(t.name)}</span>
               )}
@@ -36,6 +36,21 @@ export function TrainerCards() {
             </h3>
             <p className="hp-trainer-title">{t.title}</p>
             {t.lines?.map((line) => <p key={line} className="hp-trainer-line">{line}</p>)}
+            {t.logoRows?.length ? (
+              <div className="hp-trainer-logos">
+                {t.logoRows.map((row) => (
+                  <div className="hp-trainer-logo-row" key={row.label}>
+                    <span className="hp-trainer-logo-label">{row.label}</span>
+                    <div className="hp-trainer-logo-list">
+                      {row.logos.map((logo) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img key={logo.name} src={logo.src} alt={logo.name} title={logo.name} loading="lazy" />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
             {t.aboutHref ? <Link className="hp-trainer-about" href={t.aboutHref}>{t.aboutLabel || "About"} <ArrowUpRight size={13} aria-hidden="true" /></Link> : null}
             {hasMore && (
               <details className="hp-trainer-more">

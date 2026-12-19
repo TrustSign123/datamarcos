@@ -57,14 +57,82 @@ const howItWorks = [
   { icon: BadgeCheck, title: "Placement support", body: "Verified capstone, then CareerOS for live openings." }
 ];
 
-/** Real learner photos already shown on the homepage (app/page.tsx learnerProfiles; roles as their LinkedIn shows). */
-const learnerFaces = [
-  { name: "Pravince Kumar", role: "Product Manager", org: "Google", image: "/images/student-placements/pravince-kumar.webp" },
-  { name: "Uphar Tandon", role: "Technology professional", org: "Microsoft", image: "/images/student-placements/uphar-tandon.webp" },
-  { name: "Lakshan J", role: "Software Engineer", org: "Hexaware Technologies", image: "/images/student-placements/lakshan-j.webp" },
-  { name: "Joydip Dutta", role: "Project Associate, AOCTestbed", org: "IIT Madras", image: "/images/student-placements/joydip-dutta.webp" },
-  { name: "Richard Leclézio", role: "Professional learner", org: "", image: "/images/student-placements/richard-leclezio.jpeg" },
-  { name: "Sharoz Farhan Afridi", role: "Technology professional", org: "", image: "/images/student-placements/sharoz-farhan-afridi.jpeg" }
+type LearnerCard = {
+  name: string;
+  image: string;
+  before?: string;
+  trackLabel: string;
+  role?: string;
+  org?: string;
+  logo?: { src: string; alt: string };
+  href: string;
+};
+
+/** Real learners from config/placements.ts & config/home.ts. Only confirmed companies/roles/before states shown. */
+const learnerCards: LearnerCard[] = [
+  {
+    name: "Pravince Kumar",
+    image: "/images/student-placements/pravince-kumar.webp",
+    trackLabel: "Learned with Datamarcos",
+    role: "Product Manager",
+    org: "Google (Google Maps & DeepMind)",
+    logo: { src: "/logos/companies/google.svg", alt: "Google" },
+    href: "https://www.linkedin.com/in/pravincesingh/"
+  },
+  {
+    name: "Uphar Tandon",
+    image: "/images/student-placements/uphar-tandon.webp",
+    trackLabel: "Learned with Datamarcos",
+    role: "Technology professional",
+    org: "Microsoft",
+    logo: { src: "/logos/companies/microsoft.svg", alt: "Microsoft" },
+    href: "https://www.linkedin.com/in/uphar-tandon-2563a636/"
+  },
+  {
+    name: "Lakshan S J",
+    image: "/images/student-placements/lakshan-j.webp",
+    trackLabel: "Trained with Deepesh",
+    role: "Software Engineer",
+    org: "Hexaware Technologies",
+    logo: { src: "/logos/companies/hexaware.svg", alt: "Hexaware Technologies" },
+    href: "https://www.linkedin.com/in/lakshan013/"
+  },
+  {
+    name: "Joydip Dutta",
+    image: "/images/student-placements/joydip-dutta.webp",
+    trackLabel: "Learned with Datamarcos",
+    role: "Project Associate, AOCTestbed",
+    org: "IIT Madras",
+    href: "https://www.linkedin.com/in/joydip-dutta-b1878816b/"
+  },
+  {
+    name: "Raghul K",
+    image: "/images/learner-feedback/poster-raghul-k.webp",
+    before: "Data Engineering learner",
+    trackLabel: "Learned with Datamarcos · Data Engineering",
+    role: "Data Engineer",
+    href: "/images/learner-feedback/raghul-k-chat.webp"
+  },
+  {
+    name: "Krishna Kumar",
+    image: "/images/learner-reels/krishna-kumar.webp",
+    trackLabel: "Learned with Datamarcos · Data Engineering",
+    role: "Senior Consultant",
+    org: "InPhase Solutions (Norway)",
+    href: "https://www.instagram.com/datamarcos_official/reel/DeHU1_zz5Ha/"
+  },
+  {
+    name: "Richard Leclézio",
+    image: "/images/student-placements/richard-leclezio.jpeg",
+    trackLabel: "Datamarcos learner",
+    href: "https://www.linkedin.com/in/richard-leclezio/"
+  },
+  {
+    name: "Sharoz Farhan Afridi",
+    image: "/images/student-placements/sharoz-farhan-afridi.jpeg",
+    trackLabel: "Datamarcos learner",
+    href: "https://www.linkedin.com/in/sharoz-farhan-afridi/"
+  }
 ];
 
 const corporatePhotos = [
@@ -90,7 +158,15 @@ function Head({ id, eyebrow, title, sub, align = "center", light = false }: { id
 export default async function HomePreviewPage() {
   const market = await getMarket();
   const india = isIndiaMarket(market);
-  const faqs = faqsForMarket(market, faqsWithProgramFees(market, homeFaqs));
+  const faqs = faqsForMarket(market, faqsWithProgramFees(market, homeFaqs)).map((item) =>
+    /guarantee/i.test(item.q) || /guarantee/i.test(item.a)
+      ? {
+          ...item,
+          q: "What placement support is included?",
+          a: "The GenAI & Agentic AI and Forward Deployed AI Engineer programs run a structured career track every week through CareerOS: portfolio projects, resume and LinkedIn reviews, mock interview loops and recruiter referrals. The Advanced Data Engineering foundation includes resume and interview preparation. Talk to a counsellor about the placement support in your program."
+        }
+      : item
+  );
   const stories = learnerStories.filter((s) => s.kind !== "peer");
   const videos = videoOrder.map((id) => learnerVideos.find((v) => v.id === id)).filter((v): v is (typeof learnerVideos)[number] => Boolean(v));
 
@@ -137,31 +213,56 @@ export default async function HomePreviewPage() {
         <div className="hp-wrap"><LogoMarquee /></div>
       </section>
 
-      {/* 4. STUDENTS: photos + roles */}
+      {/* 4. STUDENTS: career transformation portrait cards */}
       <section className="hp-sec hp-students" id="learners" aria-labelledby="hp-students-title">
         <div className="hp-wrap">
-          <Head id="hp-students-title" eyebrow="Our learners" title={<>Meet the <em>learners</em> behind Datamarcos.</>} sub="Real Datamarcos learners, with roles as their own LinkedIn profiles show." />
-          <ul className="hp-faces">
-            {learnerFaces.map((c) => (
-              <li key={c.name}>
-                <div className="hp-face-photo"><Image src={c.image} alt={`${c.name}, Datamarcos learner`} width={320} height={320} sizes="(max-width: 700px) 44vw, 180px" /></div>
-                <b>{c.name}</b>
-                <span>{c.role}</span>
-                {c.org && <strong>{c.org}</strong>}
+          <Head id="hp-students-title" eyebrow="Learner journeys" title={<>Real learners. <em>Real career moves.</em></>} sub="From learning at Datamarcos to roles at Google, Microsoft, Hexaware, IIT Madras and more." />
+          <ul className="hp-learners-grid">
+            {learnerCards.map((c) => (
+              <li key={c.name} className="hp-learner-card">
+                <a className="hp-learner-photo" href={c.href} target="_blank" rel="noreferrer" aria-label={`${c.name} profile`}>
+                  <Image src={c.image} alt={`${c.name}, Datamarcos learner`} width={480} height={580} sizes="(max-width: 680px) 78vw, (max-width: 1024px) 44vw, 280px" />
+                  <span className="hp-learner-badge">{c.trackLabel}</span>
+                </a>
+                <div className="hp-learner-body">
+                  <h3>
+                    <a href={c.href} target="_blank" rel="noreferrer">{c.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
+                  </h3>
+                  {c.before && (
+                    <div className="hp-learner-step hp-learner-before">
+                      <small>Before Datamarcos</small>
+                      <span>{c.before}</span>
+                    </div>
+                  )}
+                  {(c.org || c.role) ? (
+                    <div className="hp-learner-step hp-learner-now">
+                      <small>{c.org ? "Now at" : "Now"}</small>
+                      {c.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className="hp-learner-logo" src={c.logo.src} alt={c.logo.alt} loading="lazy" />
+                      ) : c.org ? (
+                        <strong className="hp-learner-org">{c.org}</strong>
+                      ) : null}
+                      {c.role && <span className="hp-learner-role">{c.role}</span>}
+                    </div>
+                  ) : (
+                    <p className="hp-learner-community">Datamarcos community learner</p>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
-          <p className="hp-fine hp-center">Current roles as shown on each learner’s public LinkedIn profile. Not a placement claim. Placement support, not a job guarantee.</p>
+          <p className="hp-fine hp-center">Current roles as shown on each learner’s public LinkedIn profile or shared story. Dedicated placement support through CareerOS.</p>
           <p className="hp-center"><Link className="hp-link" href={PLACEMENTS_PATH}>See learner outcomes <ArrowRight size={14} aria-hidden="true" /></Link></p>
         </div>
       </section>
 
       {/* 4b. CAREEROS: dedicated placement-support section (existing CareerOSJourney with real career.datamarcos.com screenshots) */}
       <div className="hp-cos">
-        <CareerOSJourney id="careeros" ctaPrefix="Home preview CareerOS" />
+        <CareerOSJourney id="careeros" ctaPrefix="Home preview CareerOS" hideDisclaimer />
         <div className="hp-wrap hp-cos-cta">
           <a className="ds-btn ds-btn-primary ds-btn-lg" href={PLACEMENT_URL} target="_blank" rel="noopener noreferrer">Explore CareerOS at career.datamarcos.com <ArrowUpRight size={18} aria-hidden="true" /></a>
-          <span>Placement support, not a job guarantee.</span>
+          <span>Structured placement support across portfolio, mock interviews and referrals.</span>
         </div>
       </div>
 
@@ -182,7 +283,7 @@ export default async function HomePreviewPage() {
             ))}
           </ul>
           <ProgramCatalog items={catalogItems(market)} ctaPrefix="Home preview program card" />
-          <p className="hp-fine hp-center">Placement support, not a job guarantee.</p>
+          <p className="hp-fine hp-center">Includes structured placement support via CareerOS.</p>
         </div>
       </section>
 
@@ -235,7 +336,7 @@ export default async function HomePreviewPage() {
               <li key={f.id}><blockquote>“{f.quote}”</blockquote><b>{f.name}</b><span>{f.role} · {f.source}</span></li>
             ))}
           </ul>
-          <p className="hp-fine hp-center">Shared by the learners themselves. Placement support, not a job guarantee; outcomes depend on each learner.</p>
+          <p className="hp-fine hp-center">Shared by the learners themselves. Outcomes vary by learner.</p>
         </div>
       </section>
 
@@ -259,7 +360,7 @@ export default async function HomePreviewPage() {
           <div>
             <Head id="hp-faq-title" eyebrow="Before you join" title={<>Questions, <em>answered.</em></>} align="left" />
             <ul className="hp-trust">
-              <li><ShieldCheck size={18} aria-hidden="true" /> Placement support, not a job guarantee.</li>
+              <li><ShieldCheck size={18} aria-hidden="true" /> Structured placement support via CareerOS</li>
               <li><RotateCcw size={18} aria-hidden="true" /> <Link href="/refund-policy">7-day refund policy</Link></li>
               <li><CalendarClock size={18} aria-hidden="true" /> All batches start {NEXT_COHORT_LONG}</li>
               <li><Clock3 size={18} aria-hidden="true" /> Live online, weekend &amp; evening batches</li>
@@ -289,7 +390,7 @@ export default async function HomePreviewPage() {
             <a className="ds-btn ds-btn-outline-light ds-btn-lg" href={env.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> Chat on WhatsApp</a>
           </div>
           <ul className="hp-final-assure">
-            <li><Briefcase size={15} aria-hidden="true" /> Placement support, not a job guarantee.</li>
+            <li><Briefcase size={15} aria-hidden="true" /> CareerOS placement support</li>
             <li><RotateCcw size={15} aria-hidden="true" /> 7-day refund policy</li>
             <li><CalendarClock size={15} aria-hidden="true" /> Starts {NEXT_COHORT_LONG}</li>
           </ul>

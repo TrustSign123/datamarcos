@@ -200,8 +200,6 @@
 .hp-assure a { color: inherit; }
 
 /* Trainers: /fde-ai-engineer trainer-highlight style, blue/white palette. 4-up desktop, 2-up tablet, stacked mobile. */
-.hp-trainers { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 22px; align-items: flex-start; }
-.hp-trainers > .hp-trainer { flex: 0 1 calc((100% - 4 * 22px) / 5); min-width: 0; }
 .hp-trainer { display: flex; flex-direction: column; gap: 6px; }
 .hp-trainer-photo { position: relative; aspect-ratio: 220 / 260; overflow: hidden; border-radius: 16px; background: linear-gradient(160deg, #eaf1ff, #dbe7ff); box-shadow: 0 10px 26px rgba(10, 27, 68, .08); }
 .hp-trainer-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; filter: grayscale(35%); transition: filter .25s ease, transform .35s ease; }
@@ -226,6 +224,62 @@
 .hp-trainer-group ul { margin: 0; padding-left: 16px; color: #2a3650; font-size: .82rem; line-height: 1.5; }
 .hp-trainer-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 0 !important; list-style: none; }
 .hp-trainer-chips li { padding: 4px 9px; border-radius: 999px; background: #eef4ff; color: var(--ds-navy); font-size: .74rem; font-weight: 600; }
-@media (max-width: 1100px) { .hp-trainers > .hp-trainer { flex-basis: calc((100% - 2 * 22px) / 3); } }
-@media (max-width: 760px) { .hp-trainers > .hp-trainer { flex-basis: calc((100% - 22px) / 2); } }
-@media (max-width: 520px) { .hp-trainers { gap: 28px; } .hp-trainers > .hp-trainer { flex-basis: 100%; max-width: 420px; } }
+@media (max-width: 1100px) {  }
+@media (max-width: 760px) {  }
+@media (max-width: 520px) {   }
+
+/* Lite click-to-play VSL facade */
+.hp-vsl-facade { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #0A1B44; cursor: pointer; overflow: hidden; }
+.hp-vsl-facade picture, .hp-vsl-facade img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.hp-vsl-facade:hover img { transform: scale(1.02); }
+.hp-vsl-facade:focus-visible { outline: 3px solid #1557E5; outline-offset: -3px; }
+
+/* Learners: portrait career transformation cards (4x2 desktop, horizontal snap carousel on mobile) */
+.hp-learners-grid { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.hp-learner-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.hp-learner-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(10, 27, 68, 0.08); }
+.hp-learner-photo { position: relative; display: block; aspect-ratio: 4 / 4.4; background: #EEF2FF; overflow: hidden; }
+.hp-learner-photo::after { content: ""; position: absolute; inset: 52% 0 0; background: linear-gradient(to top, rgba(10, 27, 68, 0.82) 0%, rgba(10, 27, 68, 0) 100%); pointer-events: none; }
+.hp-learner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.hp-learner-badge { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 0.01em; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
+.hp-learner-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.hp-learner-body h3 { margin: 0; font-size: 16px; font-weight: 800; color: #0A1B44; line-height: 1.25; }
+.hp-learner-body h3 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.hp-learner-body h3 a:hover { color: #1557E5; }
+.hp-learner-step { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid #F1F5F9; }
+.hp-learner-step small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; }
+.hp-learner-before span { font-size: 12.5px; color: #475569; }
+.hp-learner-now { border-top-color: #E2E8F0; }
+.hp-learner-now small { color: #1557E5; }
+.hp-learner-logo { height: 22px; width: auto; max-width: 118px; object-fit: contain; object-position: left center; align-self: flex-start; margin: 2px 0; }
+.hp-learner-org { font-size: 13.5px; font-weight: 700; color: #0A1B44; }
+.hp-learner-role { font-size: 13px; color: #334155; line-height: 1.35; }
+.hp-learner-community { margin: 4px 0 0; font-size: 12.5px; color: #64748B; }
+
+@media (max-width: 1024px) {
+  .hp-learners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hp-learners-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 4px 2px 12px;
+    margin: 0 -4px 20px;
+  }
+  .hp-learner-card { flex: 0 0 76%; max-width: 290px; scroll-snap-align: start; }
+}
+
+/* Trainers: 6-card balanced 3x2 grid on desktop, 2 on tablet, 1 on mobile */
+.hp-trainers { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 26px; align-items: flex-start; }
+.hp-trainers > .hp-trainer { flex: 0 1 calc((100% - 2 * 26px) / 3); min-width: 0; }
+.hp-trainer-logos { margin-top: 12px; padding-top: 10px; border-top: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 10px; }
+.hp-trainer-logo-row { display: flex; flex-direction: column; gap: 6px; }
+.hp-trainer-logo-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; }
+.hp-trainer-logo-list { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.hp-trainer-logo-list img { height: 20px; width: auto; max-width: 86px; object-fit: contain; filter: grayscale(1); opacity: 0.72; transition: filter .2s ease, opacity .2s ease; }
+.hp-trainer:hover .hp-trainer-logo-list img, .hp-trainer-logo-list img:hover { filter: grayscale(0); opacity: 1; }
+@media (max-width: 960px) { .hp-trainers > .hp-trainer { flex-basis: calc((100% - 26px) / 2); } }
+@media (max-width: 600px) { .hp-trainers { gap: 28px; } .hp-trainers > .hp-trainer { flex-basis: 100%; max-width: 420px; } }
