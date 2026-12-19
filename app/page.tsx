@@ -326,15 +326,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4b. CAREEROS: dedicated placement-support section (existing CareerOSJourney with real career.datamarcos.com screenshots) */}
-      <div className="hp-cos">
-        <CareerOSJourney id="careeros" ctaPrefix="Homepage - CareerOS" hideDisclaimer />
-        <div className="hp-wrap hp-cos-cta">
-          <a className="ds-btn ds-btn-primary ds-btn-lg" href={PLACEMENT_URL} target="_blank" rel="noopener noreferrer">Explore CareerOS at career.datamarcos.com <ArrowUpRight size={18} aria-hidden="true" /></a>
-          <span>Structured placement support across portfolio, mock interviews and referrals.</span>
-        </div>
-      </div>
-
       {/* 5. PROGRAMS */}
       <section className="hp-sec hp-soft" id="programs" aria-labelledby="hp-programs-title">
         <div className="hp-wrap">
@@ -450,6 +441,15 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* 4b. CAREEROS: dedicated placement-support section (existing CareerOSJourney with real career.datamarcos.com screenshots) */}
+      <div className="hp-cos">
+        <CareerOSJourney id="careeros" ctaPrefix="Homepage - CareerOS" hideDisclaimer />
+        <div className="hp-wrap hp-cos-cta">
+          <a className="ds-btn ds-btn-primary ds-btn-lg" href={PLACEMENT_URL} target="_blank" rel="noopener noreferrer">Explore CareerOS at career.datamarcos.com <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <span>Structured placement support across portfolio, mock interviews and referrals.</span>
+        </div>
+      </div>
 
       {/* 12. FINAL CTA */}
       <section className="hp-final" aria-labelledby="hp-final-title">
