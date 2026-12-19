@@ -131,7 +131,7 @@ export function Header() {
                 </div>
               )}
             </div>
-            {sectionLinks.map((link) => <Link key={link.href} className="dmx-link" href={link.href}>{link.label}</Link>)}
+            {sectionLinks.map((link) => <Link key={link.href} className={`dmx-link${!link.href.includes("#") && pathname === link.href ? " is-active" : ""}`} aria-current={!link.href.includes("#") && pathname === link.href ? "page" : undefined} href={link.href}>{link.label}</Link>)}
             <div className="dmx-item" onMouseEnter={() => hoverOpen("resources")} onMouseLeave={hoverClose}>
               <button type="button" className="dmx-link dmx-trigger" aria-expanded={menu === "resources"} aria-controls="dmx-resources" onClick={() => setMenu(menu === "resources" ? null : "resources")}>
                 Resources <ChevronDown size={16} aria-hidden="true" />

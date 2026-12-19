@@ -84,3 +84,49 @@ html[data-theme] .dmx-mega.cmm-host,
 .cmm-m-cohort { margin: 2px 0 0; font-size: .8rem; font-weight: 700; color: #0A1B44; }
 .cmm-m-links { display: flex; flex-wrap: wrap; gap: 16px; }
 .cmm-m-links a, .cmm-m-links button { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; color: #1557E5; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; text-decoration: none; }
+
+/* Glass crystal nav pill (Dec 2026). Desktop nav only (>1024px). */
+@media (min-width: 1025px) {
+  .dmx-nav {
+    margin: 0 auto;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid rgba(21, 87, 229, .12);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 8px 24px -10px rgba(10, 27, 68, .18), 0 1px 2px rgba(10, 27, 68, .05);
+    position: relative;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .dmx-nav {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .58) 100%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+      border-color: rgba(255, 255, 255, .7);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 0 0 1px rgba(21, 87, 229, .1), 0 10px 28px -12px rgba(10, 27, 68, .22), 0 1px 2px rgba(10, 27, 68, .05);
+    }
+  }
+  .dmx-header.is-scrolled .dmx-nav { background-color: rgba(255, 255, 255, .7); }
+  .dmx-nav .dmx-link {
+    white-space: nowrap;
+    flex: none;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+  }
+  .dmx-nav .dmx-link:hover,
+  .dmx-nav .dmx-link:focus-visible,
+  .dmx-nav .dmx-link.is-active,
+  .dmx-nav .dmx-trigger[aria-expanded="true"] {
+    color: #1557E5;
+    background: #EEF4FF;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 0 0 1px rgba(21, 87, 229, .1);
+  }
+  .dmx-nav .dmx-link:focus-visible { outline: 2px solid #1557E5; outline-offset: 2px; }
+}
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .dmx-bar { gap: 12px; }
+  .dmx-nav { padding: 4px; }
+  .dmx-nav .dmx-link { padding: 0 10px; font-size: .85rem; }
+}
