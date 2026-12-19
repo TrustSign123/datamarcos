@@ -37,7 +37,7 @@ export const leadersCourse: IntlCourse = {
   ],
   notFor: [
     "Engineers looking for a hands-on LLMOps, RAG or agent-building program",
-    "People seeking placement guarantees or salary outcomes — we do not offer those"
+    "People who want placement support: ask our counsellor what is included"
   ],
   outcomes: [
     "Frame an AI opportunity in terms of a user, a workflow and a measurable outcome",
@@ -190,7 +190,7 @@ export const leadersCourse: IntlCourse = {
     "Six weeks, 4–5 hours a week, live and mentor-led",
     "Built around one initiative from your work",
     "No coding required",
-    "Honest outcomes: no placement or salary guarantees"
+    "Placement support with CareerOS"
   ],
   trust: ["6 weeks", "Live & mentor-led", "No coding required"],
   successBody: `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG} and fees. Meanwhile, the brochure has the full 6-week curriculum.`,

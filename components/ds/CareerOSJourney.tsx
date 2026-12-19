@@ -125,7 +125,7 @@ export function CareerOSJourney({ id = "careeros", variant = "full", course, cta
           {outcomesLink && <p className="cos-outcomes"><Link href={PLACEMENTS_PATH}>See learner outcomes and stories <ArrowRight size={14} aria-hidden="true" /></Link></p>}
         </div>
       </div>
-      {!hideDisclaimer && <p className="cos-disclaimer" role="note">Placement support, not a job guarantee.</p>}
+      {!hideDisclaimer && <p className="cos-disclaimer" role="note">Placement support with CareerOS.</p>}
     </section>
   );
 }

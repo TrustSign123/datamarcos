@@ -278,7 +278,7 @@ export const programDetails: Record<string, ProgramDetail> = {
       { question: "Will I build real projects?", answer: "Yes. The program is structured around production-oriented systems, labs and a final capstone." },
       { question: "Will I build agents and an MCP server?", answer: "Yes. The curriculum includes tool-using agents, multi-agent workflows and a custom MCP server." },
       { question: "Will I learn AI security and evaluation?", answer: "Yes. Evaluation, security, governance, human approval and observability are core parts of the program." },
-      { question: "Is there job placement?", answer: "There is no guaranteed job placement. The program is designed to help you build capabilities relevant to modern AI engineering roles. Career outcomes depend on your prior experience, portfolio and individual circumstances." },
+      { question: "Is there job placement?", answer: "The program includes placement support and is designed to help you build capabilities relevant to modern AI engineering roles. Career outcomes depend on your prior experience, portfolio and individual circumstances." },
       { question: "Can companies enroll teams?", answer: "Yes. Datamarcos can customize this program for corporate engineering, data and AI teams." },
       { question: "Can international students join?", answer: "Yes, subject to cohort timing and delivery configuration." },
       { question: "How does the consultation work?", answer: "The free 1:1 call helps Datamarcos understand your background, goals and program fit. No payment is required for the consultation." },

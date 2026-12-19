@@ -310,7 +310,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "What this does **not** mean: there is no guaranteed salary or fast track. FDE roles usually expect real engineering experience, because the customer is trusting you with production systems."
+      "text": "What this does **not** mean: there is no fixed salary or fast track. FDE roles usually expect real engineering experience, because the customer is trusting you with production systems."
     },
     {
       "type": "h2",

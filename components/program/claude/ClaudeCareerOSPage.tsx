@@ -222,8 +222,8 @@ export function ClaudeCareerOSPage() {
               <li key={d.title}><h4>{d.title}</h4><ul>{d.points.map((p) => <li key={p}>{p}</li>)}</ul></li>
             ))}
           </ul>
-          <p className="cl-disclaimer">Placement support, not a job guarantee.</p>
-          <p className="cl-disclaimer-sub">Career services are support, not a placement guarantee. Ask admissions which services are included in your enrollment.</p>
+          <p className="cl-disclaimer">Placement support with CareerOS.</p>
+          <p className="cl-disclaimer-sub">Career services provide placement support. Ask admissions which services are included in your enrollment.</p>
         </div>
       </section>
 

@@ -1,0 +1,34 @@
+/* Guide CTA blocks (lead plan preview). */
+.gcta { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 28px 0; padding: 18px 20px; border-radius: 16px; border: 1px solid #D6E2FA; background: linear-gradient(135deg, #F4F8FF 0%, #FFFFFF 100%); }
+.gcta-mid { border-left: 4px solid #1557E5; }
+.gcta-end { flex-direction: column; align-items: flex-start; padding: 26px; background: linear-gradient(150deg, #0A1B44, #12357F); border-color: #0A1B44; color: #fff; }
+.gcta-copy { min-width: 0; }
+.gcta-kicker { margin: 0 0 4px; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1557E5; }
+.gcta-end .gcta-kicker { color: #9DBBFF; }
+.gcta-text { margin: 0; font-size: .98rem; line-height: 1.5; color: #0A1B44; font-weight: 600; }
+.gcta-end .gcta-text { color: #fff; font-size: 1.1rem; }
+.gcta-actions { display: flex; align-items: center; gap: 14px; flex: none; }
+.gcta-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: #1557E5; color: #fff; font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.gcta-btn:hover { background: #0F46C4; }
+.gcta-end .gcta-btn { background: #fff; color: #0A1B44; }
+.gcta-link { font-size: .86rem; font-weight: 700; color: #1557E5; white-space: nowrap; }
+.gcta-end .gcta-link { color: #C9D9FF; }
+@media (max-width: 640px) { .gcta { flex-direction: column; align-items: flex-start; } .gcta-actions { flex-wrap: wrap; } }
+
+.gcta-sticky { position: fixed; left: 50%; bottom: 18px; z-index: 120; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 16px; border-radius: 999px; background: rgba(255,255,255,.96); border: 1px solid #D6E2FA; box-shadow: 0 14px 34px -10px rgba(10,27,68,.3); transform: translate(-50%, 140%); opacity: 0; transition: transform .25s ease, opacity .25s ease; pointer-events: none; }
+.gcta-sticky.is-visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.gcta-sticky-text { display: inline-flex; align-items: center; gap: 7px; font-size: .86rem; font-weight: 700; color: #0A1B44; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gcta-sticky-text svg { color: #1557E5; flex: none; }
+.gcta-btn-sm { min-height: 36px; border-radius: 999px; font-size: .84rem; }
+.gcta-close { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #F1F3F8; color: #4A5878; cursor: pointer; flex: none; }
+@media (max-width: 640px) {
+  .gcta-sticky { left: 8px; right: 8px; bottom: 8px; max-width: none; transform: translateY(160%); border-radius: 14px; padding: 8px 8px 8px 12px; gap: 8px; }
+  .gcta-sticky.is-visible { transform: translateY(0); }
+  .gcta-sticky-text { flex: 1; min-width: 0; font-size: .76rem; white-space: normal; line-height: 1.25; }
+  .gcta-btn-sm { padding: 0 12px; }
+}
+/* Keep the floating WhatsApp button clear of the guide sticky CTA. */
+@media (max-width: 640px) {
+  body:has(.gcta-sticky.is-visible) .button.primary.whatsapp,
+  body:has(.gcta-sticky.is-visible) .whatsapp { bottom: calc(112px + env(safe-area-inset-bottom)) !important; }
+}

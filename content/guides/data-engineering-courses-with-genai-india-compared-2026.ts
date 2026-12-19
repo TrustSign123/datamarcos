@@ -207,7 +207,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Sessions are live and mentor-led. We don't guarantee placement, salary or a hike."
+      "text": "Sessions are live and mentor-led. Placement support is included."
     },
     {
       "type": "p",

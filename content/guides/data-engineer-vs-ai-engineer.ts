@@ -267,7 +267,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "SQL is required; Python is preferred. There is no placement guarantee. If you are a developer who wants to go straight to AI engineering, the [Generative AI & Agentic AI Engineer](/programs/genai-agentic-ai-engineer) program is the more direct route. Compare options in our [data engineering courses with GenAI guide](/guides/data-engineering-courses-with-genai-india-compared-2026), and find all guides in the [guides hub](/guides). For data or AI upskilling for a whole team, see [corporate training](/corporate-training)."
+      "text": "SQL is required; Python is preferred. Placement support is included. If you are a developer who wants to go straight to AI engineering, the [Generative AI & Agentic AI Engineer](/programs/genai-agentic-ai-engineer) program is the more direct route. Compare options in our [data engineering courses with GenAI guide](/guides/data-engineering-courses-with-genai-india-compared-2026), and find all guides in the [guides hub](/guides). For data or AI upskilling for a whole team, see [corporate training](/corporate-training)."
     },
     {
       "type": "p",

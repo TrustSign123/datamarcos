@@ -40,7 +40,7 @@ export const claudeFaqs = [
   { q: "Do I need to know how to code?", a: "No. You build with Claude and no-code tools. Technical depth is optional." },
   { q: "When are the live classes?", a: "Live online, with evening and weekend options for US and UK time zones. Admissions will confirm upcoming cohort dates." },
   { q: "Will I get a certificate?", a: "Yes. You earn a Datamarcos certificate of completion after 40 hours of live training and your capstone project." },
-  { q: "Do you guarantee a job?", a: "No. Placement support, not a job guarantee. We help with your resume or CV, LinkedIn, mock interviews and job search; outcomes depend on your effort, experience and the market." }
+  { q: "What placement support is included?", a: "Placement support. We help with your resume or CV, LinkedIn, mock interviews and job search; outcomes depend on your effort, experience and the market." }
 ];
 
 /* ---- v2 (29 Nov 2026): sections Deepesh asked to bring back from his brochure. Text quoted from the brochure. ---- */

@@ -222,8 +222,8 @@ export const homeFaqs: FaqItem[] = [
     a: NEXT_COHORT_FAQ_ANSWER
   },
   {
-    q: "Do you offer placement or a job guarantee?",
-    a: "No placement, salary or hike is guaranteed. The GenAI & Agentic AI and Forward Deployed AI Engineer programs run a career track every week: portfolio, resume, LinkedIn, interview loops and referrals. The Advanced Data Engineering foundation includes resume and interview preparation. Talk to a counsellor about the career support in your program."
+    q: "What placement support is included?",
+    a: "Placement support. The GenAI & Agentic AI and Forward Deployed AI Engineer programs run a career track every week: portfolio, resume, LinkedIn, interview loops and referrals. The Advanced Data Engineering foundation includes resume and interview preparation. Talk to a counsellor about the career support in your program."
   },
   {
     q: "Will I get a certificate?",
@@ -264,7 +264,7 @@ export const outcomeStats: OutcomeStat[] = [
 
 export const OUTCOMES_PILL = "As reported by Datamarcos & learners";
 export const OUTCOMES_DISCLAIMER =
-  "Reach figures as published by Datamarcos. Learner stories are shared by the learners themselves (LinkedIn recommendations and messages, quoted verbatim). No placement, salary or hike is guaranteed; outcomes depend on each learner.";
+  "Reach figures as published by Datamarcos. Learner stories are shared by the learners themselves (LinkedIn recommendations and messages, quoted verbatim). Placement support is included; outcomes depend on each learner.";
 
 /**
  * Organisations evidenced in real sources: learners' / recommenders' LinkedIn headlines,

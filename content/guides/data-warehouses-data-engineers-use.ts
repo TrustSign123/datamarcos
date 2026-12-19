@@ -347,7 +347,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "The [Advance Data Engineering with Applied GenAI & Agentic AI](/programs/advance-data-engineering-genai) program starts with a four-month data engineering foundation (Python and SQL, Azure Data Lake, PySpark, Azure Data Factory, AWS data services, Databricks lakehouse architecture, streaming and data quality) and then an advanced GenAI and agentic AI track that includes Snowflake Cortex AI and Databricks Agent Bricks. Sessions are live and mentor-led, on weekends or evenings. Placement support, not a job guarantee. To compare options first, read our [data engineering courses with GenAI in India compared](/guides/data-engineering-courses-with-genai-india-compared-2026) guide."
+      "text": "The [Advance Data Engineering with Applied GenAI & Agentic AI](/programs/advance-data-engineering-genai) program starts with a four-month data engineering foundation (Python and SQL, Azure Data Lake, PySpark, Azure Data Factory, AWS data services, Databricks lakehouse architecture, streaming and data quality) and then an advanced GenAI and agentic AI track that includes Snowflake Cortex AI and Databricks Agent Bricks. Sessions are live and mentor-led, on weekends or evenings. Placement support is included. To compare options first, read our [data engineering courses with GenAI in India compared](/guides/data-engineering-courses-with-genai-india-compared-2026) guide."
     },
     {
       "type": "p",

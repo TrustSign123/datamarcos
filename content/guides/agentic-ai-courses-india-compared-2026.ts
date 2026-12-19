@@ -377,7 +377,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Sessions are live and mentor-led with Deepesh Mishra. Placement support, not a job guarantee."
+      "text": "Sessions are live and mentor-led with Deepesh Mishra. Placement support is included."
     },
     {
       "type": "p",
@@ -431,7 +431,7 @@ export const guide: Guide = {
     },
     {
       "q": "Will an agentic AI certificate get me a job?",
-      "a": "No certificate guarantees a job. Employers look for things you've built and can explain, so choose a course that leaves you with a working, documented project. At Datamarcos it's placement support, not a job guarantee."
+      "a": "Employers look for things you've built and can explain, so choose a course that leaves you with a working, documented project. At Datamarcos it's placement support."
     },
     {
       "q": "Is the Datamarcos Applied Agentic AI Certification live?",

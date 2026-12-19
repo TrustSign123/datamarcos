@@ -190,7 +190,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Learners then build a Knowledge Copilot: a secure copilot with hybrid RAG, text-to-SQL and role-based access. Fine-tuning, small models and cost engineering come later, in week 15. It's a live 18-week program, and there's no placement guarantee."
+      "text": "Learners then build a Knowledge Copilot: a secure copilot with hybrid RAG, text-to-SQL and role-based access. Fine-tuning, small models and cost engineering come later, in week 15. It's a live 18-week program, and placement support is included."
     },
     {
       "type": "p",

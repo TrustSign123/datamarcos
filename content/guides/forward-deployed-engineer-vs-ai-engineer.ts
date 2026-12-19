@@ -288,7 +288,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "You will see \"FDE vs AI engineer salary\" in search suggestions. Pay depends on company, location, seniority and how much of the role is customer-facing, and published figures vary widely. We do not quote salary ranges here; check current postings and offers in your own market. No course or certificate guarantees a role or a salary."
+      "text": "You will see \"FDE vs AI engineer salary\" in search suggestions. Pay depends on company, location, seniority and how much of the role is customer-facing, and published figures vary widely. We do not quote salary ranges here; check current postings and offers in your own market. Placement support helps you prepare for the roles you target."
     },
     {
       "type": "h2",
@@ -297,7 +297,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "At Datamarcos, the [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer) (18 weeks, live) builds the AI engineering core: RAG, agents, evaluation, security and deployment, through three client-style projects and a capstone. The [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) (22 weeks, live) adds the FDE layer on top: four client-style engagements, each from customer discovery to production handover, with security, governance and FDE interview preparation. Both are live, mentor-led and run as small cohorts. Placement support, not a job guarantee."
+      "text": "At Datamarcos, the [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer) (18 weeks, live) builds the AI engineering core: RAG, agents, evaluation, security and deployment, through three client-style projects and a capstone. The [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) (22 weeks, live) adds the FDE layer on top: four client-style engagements, each from customer discovery to production handover, with security, governance and FDE interview preparation. Both are live, mentor-led and run as small cohorts. Placement support is included."
     },
     {
       "type": "p",

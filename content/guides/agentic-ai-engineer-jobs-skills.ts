@@ -284,7 +284,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Datamarcos’s [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer) is an 18-week live program with client-style projects and a capstone. The [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) is an 8-week live program if you are starting from less AI experience. Compare options in [agentic AI courses in India](/guides/agentic-ai-courses-india-compared-2026). We do not guarantee interviews, placement or salary. If you want to discuss fit, [talk to a counsellor](/contact)."
+      "text": "Datamarcos’s [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer) is an 18-week live program with client-style projects and a capstone. The [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) is an 8-week live program if you are starting from less AI experience. Compare options in [agentic AI courses in India](/guides/agentic-ai-courses-india-compared-2026). Placement support, including interview preparation, is part of the program. If you want to discuss fit, [talk to a counsellor](/contact)."
     },
     {
       "type": "p",

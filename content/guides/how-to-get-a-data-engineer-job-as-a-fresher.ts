@@ -175,7 +175,7 @@ export const guide: Guide = {
         "**Use more than one channel.** LinkedIn and Naukri are the boards people type into autocomplete (“…jobs naukri”, “…jobs linkedin”). Also check company career pages, including services firms’ own portals, and treat internships that convert as a real route. The October index found 23 internships among 236 listings.",
         "**Apply while the posting is new**, and keep a simple log of date, title, city and follow-up.",
         "**Use adjacent doors when the “data engineer (fresher)” title is scarce:** a data analyst, BI or ETL role in a team that already runs pipelines, then move internally once you have production evidence.",
-        "**Walk away from paid placement offers.** A legitimate employer does not charge you a registration or “guaranteed job” fee."
+        "**Walk away from paid placement offers.** A legitimate employer does not charge you a registration or job-offer fee."
       ]
     },
     {
@@ -212,7 +212,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Datamarcos’s [Advance Data Engineering with Applied GenAI & Agentic AI](/programs/advance-data-engineering-genai) program is a live, mentor-led path from a cloud data-engineering foundation (Python, SQL, Azure, PySpark, Databricks, streaming) into RAG, agents and a capstone. Compare options in [data engineering courses in India](/guides/data-engineering-courses-with-genai-india-compared-2026). The free [interview prep page](/resources/interview-prep) has practice questions. We do not guarantee interviews, placement or salary. If you want to discuss whether the program fits your current skills, [talk to a counsellor](/contact)."
+      "text": "Datamarcos’s [Advance Data Engineering with Applied GenAI & Agentic AI](/programs/advance-data-engineering-genai) program is a live, mentor-led path from a cloud data-engineering foundation (Python, SQL, Azure, PySpark, Databricks, streaming) into RAG, agents and a capstone. Compare options in [data engineering courses in India](/guides/data-engineering-courses-with-genai-india-compared-2026). The free [interview prep page](/resources/interview-prep) has practice questions. Placement support, including interview preparation, is part of the program. If you want to discuss whether the program fits your current skills, [talk to a counsellor](/contact)."
     },
     {
       "type": "p",
@@ -222,7 +222,7 @@ export const guide: Guide = {
   "faqs": [
     {
       "q": "How do I get a data engineer job as a fresher in 2026?",
-      "a": "Get testable SQL and Python, build two public pipeline projects with quality checks, and apply early to junior, associate, trainee, ETL and adjacent analyst roles in the cities where listings cluster. Use career pages as well as job boards. There is no guaranteed shortcut."
+      "a": "Get testable SQL and Python, build two public pipeline projects with quality checks, and apply early to junior, associate, trainee, ETL and adjacent analyst roles in the cities where listings cluster. Use career pages as well as job boards. There are no shortcuts."
     },
     {
       "q": "Are there data engineer jobs for freshers in India?",
@@ -249,8 +249,8 @@ export const guide: Guide = {
       "a": "Use internships, academic or personal pipelines that actually ran, and adjacent roles (analyst, ETL, BI) that let you work with production data. “Without experience” cannot mean without evidence. Show a repository a hiring manager can run or at least read."
     },
     {
-      "q": "Should I pay for a placement guarantee?",
-      "a": "No. A legitimate employer or training provider should not charge you a fee in exchange for a guaranteed job. If a listing looks like data entry dressed up as data engineering, read the duties and walk away if there is no SQL, Python or pipeline work."
+      "q": "Should I pay an agency for a promised job?",
+      "a": "No. A legitimate employer or training provider should not charge you a fee in exchange for a promised job. If a listing looks like data entry dressed up as data engineering, read the duties and walk away if there is no SQL, Python or pipeline work."
     }
   ],
   "sources": [

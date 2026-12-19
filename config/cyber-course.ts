@@ -86,7 +86,7 @@ export const cyberEnroll = [
 
 /* ---- v3 (11 Dec 2026): restyle in the section order of a premium certificate-program page. Copy is Datamarcos's own. ---- */
 
-export const cyberTicker = ["Admissions open · Live online", "8 weeks · Mentor-led · 45+ hours", "25+ hands-on labs · 6 real-time projects", "Placement support, not a job guarantee"];
+export const cyberTicker = ["Admissions open · Live online", "8 weeks · Mentor-led · 45+ hours", "25+ hands-on labs · 6 real-time projects", "Placement support with CareerOS"];
 
 export const cyberHeroChecks = [
   "Hands-on labs with Kali Linux, Nmap, Burp Suite, Wazuh and Wireshark",

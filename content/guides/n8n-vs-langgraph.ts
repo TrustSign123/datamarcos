@@ -230,7 +230,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Datamarcos's [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) teaches n8n, LangChain, LangGraph, CrewAI and MCP in an 8-week, live online, mentor-led format, with a hands-on project in every module and an integrated multi-agent capstone. No prior AI experience is required; you should be open to learning basic Python. For a deeper engineering track, see [Generative AI & Agentic AI Engineer](/programs/genai-agentic-ai-engineer). If you mainly want to use AI tools in everyday work, see [GenAI at Work](/programs/genai-at-work). Live online, so you can join from anywhere. There is no placement guarantee."
+      "text": "Datamarcos's [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) teaches n8n, LangChain, LangGraph, CrewAI and MCP in an 8-week, live online, mentor-led format, with a hands-on project in every module and an integrated multi-agent capstone. No prior AI experience is required; you should be open to learning basic Python. For a deeper engineering track, see [Generative AI & Agentic AI Engineer](/programs/genai-agentic-ai-engineer). If you mainly want to use AI tools in everyday work, see [GenAI at Work](/programs/genai-at-work). Live online, so you can join from anywhere. Placement support is included."
     },
     {
       "type": "p",

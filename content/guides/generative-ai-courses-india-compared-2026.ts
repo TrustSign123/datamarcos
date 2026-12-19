@@ -211,7 +211,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "It's a career-focused program, not a placement guarantee: hiring outcomes depend on your effort and the market."
+      "text": "It's a career-focused program with placement support; hiring outcomes depend on your effort and the market."
     },
     {
       "type": "p",
@@ -244,8 +244,8 @@ export const guide: Guide = {
       "a": "Yes, if it matches your role. Developers and data engineers benefit most from courses that end in deployed, evaluated projects rather than slides."
     },
     {
-      "q": "Does Datamarcos guarantee placement?",
-      "a": "No. Datamarcos provides career preparation (portfolio, resume, mock interviews), but it doesn't guarantee jobs, salaries or hikes."
+      "q": "What placement support does Datamarcos provide?",
+      "a": "Datamarcos provides placement support: career preparation with portfolio, resume and mock interviews, plus CareerOS."
     }
   ],
   "sources": [

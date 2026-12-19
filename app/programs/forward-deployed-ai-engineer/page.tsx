@@ -99,7 +99,7 @@ const rhythm = [
   { k: "Demo", v: "panel reviews + Demo Day" }
 ];
 
-const notFor = ["You want a watch-only, self-paced video course", "You have never written code", "You expect a guaranteed job or salary"];
+const notFor = ["You want a watch-only, self-paced video course", "You have never written code", "You are looking for placement support; talk to a counsellor about what is included"];
 const fitFor = ["You code comfortably in Python with ~2+ years of experience (or strong shipped projects)", "You enjoy customer problems as much as technical ones", "You can commit 10-14 hours a week for 22 weeks", "You want to build, deploy and defend real systems"];
 const admission = [
   { step: "Apply", body: "Short online application" },
@@ -344,7 +344,7 @@ export default async function ForwardDeployedAIEngineerPage() {
             <p>Companies publicly building FDE teams</p>
             <ul>{fdeHirers.map((name) => <li key={name}>{name}</li>)}</ul>
           </div>
-          <p className="ds-fine ds-center">From public job postings and announcements; not Datamarcos hiring partners. Figures are directional. India hiring: <a href={HINDU_BL} target="_blank" rel="noreferrer">The Hindu BusinessLine, 12 Aug 2026</a>. No placement, salary or hike is guaranteed.</p>
+          <p className="ds-fine ds-center">From public job postings and announcements; not Datamarcos hiring partners. Figures are directional. India hiring: <a href={HINDU_BL} target="_blank" rel="noreferrer">The Hindu BusinessLine, 12 Aug 2026</a>. Placement support is included.</p>
         </div>
       </section>
 
@@ -357,7 +357,7 @@ export default async function ForwardDeployedAIEngineerPage() {
             <div>
               <h3>Roles you become ready for</h3>
               <ul className="ds-chips">{fdeReadyRoles.map((r) => <li key={r}>{r}</li>)}</ul>
-              <p className="ds-fine">Role readiness, not a placement guarantee.</p>
+              <p className="ds-fine">Role readiness, with placement support.</p>
             </div>
             <div>
               <h3>Where graduates aim</h3>
@@ -623,7 +623,7 @@ export default async function ForwardDeployedAIEngineerPage() {
             <ul className="ds-apply-list">
               <li><Rocket size={17} aria-hidden="true" /> 4 client-style engagements, deployed and portfolio-ready</li>
               <li><UsersRound size={17} aria-hidden="true" /> 170+ live hours with mentor Deepesh Mishra</li>
-              <li><ShieldCheck size={17} aria-hidden="true" /> Honest outcomes: no placement or salary guarantees</li>
+              <li><ShieldCheck size={17} aria-hidden="true" /> Placement support with CareerOS</li>
               <li><RotateCcw size={17} aria-hidden="true" /> <span><Link href="/refund-policy">7-day refund policy</Link>: ask within 7 days for a refund.</span></li>
             </ul>
             <Syllabus cta="FDE apply (syllabus)" variant="outline-light" label="Prefer to read first? Get the syllabus" />

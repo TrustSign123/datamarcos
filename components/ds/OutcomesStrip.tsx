@@ -7,9 +7,9 @@ import { outcomeCards, PLACEMENTS_PATH, stripLearnerIds, type OutcomeCard } from
  * Compact placement proof, reused on the homepage and every course page (one component, two layouts):
  *  - variant "band":   learner chips + one line on the CareerOS method + link to /placements (homepage, course tops)
  *  - variant "landed": short "where our learners work today" list, placed next to Fees & enrolment
- * Facts come only from config/placements.ts (each entry names its source). No fees, no placement %, no guarantees.
+ * Facts come only from config/placements.ts (each entry names its source). No fees, no placement %.
  */
-const DISCLAIMER = "Placement support, not a job guarantee.";
+const DISCLAIMER = "Placement support with CareerOS.";
 
 const learners = stripLearnerIds.map((id) => outcomeCards.find((c) => c.id === id)).filter((c): c is OutcomeCard => Boolean(c));
 

@@ -93,7 +93,7 @@ export function CareerJourney({ course, title, objective, duration, steps, ctaPr
                         <li><BookOpen size={16} aria-hidden="true" /><span><small>Mock interviews</small>{careerPrep ?? "Practice interview rounds on CareerOS"}</span></li>
                         <li><Flag size={16} aria-hidden="true" /><span><small>Placement support</small>Live openings and a job tracker on the <a href={PLACEMENT_URL} target="_blank" rel="noopener noreferrer">placement portal (CareerOS) <ArrowUpRight size={12} aria-hidden="true" /></a></span></li>
                       </ul>
-                      <p className="ds-cj-note">Placement support, not a guarantee. Outcomes depend on each learner and the job market.</p>
+                      <p className="ds-cj-note">Placement support with CareerOS. Outcomes depend on each learner and the job market.</p>
                       <button type="button" className="ds-btn ds-btn-primary" data-dm-lead data-course={course} data-cta={`${ctaPrefix} journey - Plan my journey`}>Plan my journey on a free call <ArrowRight size={16} aria-hidden="true" /></button>
                     </>
                   ) : (

@@ -1,5 +1,7 @@
 import { ProgramsCatalog } from "@/components/programs/ProgramsCatalog";
 import { pageMetadata } from "@/lib/seo";
+import { programsItemListJsonLd } from "@/lib/programs-jsonld";
+import { CityHub } from "@/components/programs/CityHub";
 
 export const metadata = pageMetadata({
   path: "/programs",
@@ -8,5 +10,11 @@ export const metadata = pageMetadata({
 });
 
 export default function ProgramsPage() {
-  return <ProgramsCatalog />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(programsItemListJsonLd()) }} />
+      <ProgramsCatalog />
+      <CityHub />
+    </>
+  );
 }

@@ -6,7 +6,7 @@ import { PLACEMENT_DISCLAIMER } from "@/config/placement";
  * Phases are derived from each program's existing curriculum only.
  * The closing phase restates career / placement support already on the pages
  * (weekly career track, CareerOS, mock interviews). It is not a new module
- * and is not a job guarantee.
+ * and describes placement support.
  */
 
 export type PlacementReadyPhase = {
@@ -26,13 +26,13 @@ export type PlacementReadyProgram = {
   kind: PlacementReadyKind;
   /** Large heading, e.g. "Be Placement-Ready in 18 weeks" */
   headline: string;
-  /** Short assurance line under the heading. Readiness, not a guarantee. */
+  /** Short assurance line under the heading. Readiness with placement support. */
   readiness: string;
   phases: PlacementReadyPhase[];
 };
 
 export const PLACEMENT_READY_EYEBROW = "Placement-ready roadmap";
-export const PLACEMENT_READY_NOTE = "Placement support, not a job guarantee.";
+export const PLACEMENT_READY_NOTE = "Placement support with CareerOS.";
 export const PLACEMENT_READY_NOTE_LONG = PLACEMENT_DISCLAIMER;
 export const PLACEMENT_READY_COHORT = `Next cohort starts ${NEXT_COHORT_SHORT}`;
 

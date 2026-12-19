@@ -19,7 +19,7 @@ export function CourseProof({ course, ctaPrefix, courseName }: { course: string;
           <div className="ds-stories">{stories.map((story) => <StoryCard key={story.id} story={story} />)}</div>
           <LearnersNow />
           <p className="ds-soft-cta"><button type="button" className="ds-link" data-dm-lead data-course={course} data-cta={`${ctaPrefix} stories - Talk to a counsellor`}>Ask a counsellor about learner journeys <ArrowRight size={14} aria-hidden="true" /></button></p>
-          <p className="ds-fine">Stories are shared by learners. No placement, salary or hike is guaranteed; outcomes depend on each learner.</p>
+          <p className="ds-fine">Stories are shared by learners. Placement support is included; outcomes depend on each learner.</p>
         </div>
       </section>
       <CareerOSJourney id="placement" course={course} ctaPrefix={`${ctaPrefix} CareerOS`} />
@@ -38,7 +38,7 @@ export function LearnerProof({ course, ctaPrefix, courseName }: { course: string
           <div className="ds-stories">{stories.map((story) => <StoryCard key={story.id} story={story} />)}</div>
           <LearnersNow />
           <p className="ds-soft-cta"><button type="button" className="ds-link" data-dm-lead data-course={course} data-cta={`${ctaPrefix} stories - Talk to a counsellor`}>Ask a counsellor about learner journeys <ArrowRight size={14} aria-hidden="true" /></button></p>
-          <p className="ds-fine">Stories are shared by learners. No placement, salary or hike is guaranteed; outcomes depend on each learner.</p>
+          <p className="ds-fine">Stories are shared by learners. Placement support is included; outcomes depend on each learner.</p>
         </div>
       </section>
       <WhyDatamarcos variant="course" title={<>Why learn {courseName} <em>with us.</em></>} />
