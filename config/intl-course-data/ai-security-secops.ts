@@ -41,7 +41,7 @@ export const aiSecuritySecopsCourse: IntlCourse = {
     "People looking for an official CompTIA, SANS, GIAC, (ISC)² or government certificate. This program issues a Datamarcos certificate of completion",
     "Complete beginners who need a first course in cybersecurity fundamentals",
     "People who want a first introduction to AI in security. Our 8-week Cybersecurity with AI course is the lighter starting point",
-    "People seeking placement or salary guarantees — we do not offer those"
+    "People who want placement support: ask our counsellor what is included"
   ],
   outcomes: [
     "Produce a written threat model of a chat, RAG or agent feature mapped to the OWASP Top 10 for LLM applications",
@@ -141,7 +141,7 @@ export const aiSecuritySecopsCourse: IntlCourse = {
     "Eight weeks, 6–8 hours a week, live and mentor-led",
     "Lab-heavy: LLM and agent application security plus AI-powered SecOps",
     "The advanced counterpart to the 8-week Cybersecurity with AI introduction",
-    "Honest scope: not an official CompTIA, SANS or GIAC certificate, and no placement or salary guarantees"
+    "Honest scope: not an official CompTIA, SANS or GIAC certificate, with placement support"
   ],
   trust: ["8 weeks", "Live & mentor-led", "Lab-heavy"],
   successBody: `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG} and fees. Meanwhile, the brochure has the full 8-week curriculum.`,

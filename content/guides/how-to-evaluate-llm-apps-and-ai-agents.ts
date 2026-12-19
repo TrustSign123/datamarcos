@@ -310,7 +310,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "At Datamarcos, the [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer) covers RAG evaluation in week 5 (advanced RAG and evaluation) and agent evaluation in week 11 (memory, human-in-the-loop and agent evaluation), within an 18-week live program. The 8-week [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) ends with evaluation, reliability and a capstone, and needs no prior AI experience. If you already have a prototype, the 8-week [LLMOps & AI Evaluation](/programs/llmops-ai-evaluation) program starts with production failure modes, evaluation design and observability. The [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) adds evaluation to client-style engagements. Placement support, not a job guarantee."
+      "text": "At Datamarcos, the [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer) covers RAG evaluation in week 5 (advanced RAG and evaluation) and agent evaluation in week 11 (memory, human-in-the-loop and agent evaluation), within an 18-week live program. The 8-week [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) ends with evaluation, reliability and a capstone, and needs no prior AI experience. If you already have a prototype, the 8-week [LLMOps & AI Evaluation](/programs/llmops-ai-evaluation) program starts with production failure modes, evaluation design and observability. The [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) adds evaluation to client-style engagements. Placement support is included."
     },
     {
       "type": "p",

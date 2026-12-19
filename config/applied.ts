@@ -48,7 +48,7 @@ export const appliedPrereqs = [
 ];
 export const appliedNotFor = [
   "You want a watch-only, self-paced video course",
-  "You expect a guaranteed job or salary"
+  "You are looking for placement support; talk to a counsellor about what is included"
 ];
 
 /** pp.5-6 curriculum, one module per week (as on the previous page). Projects are the brochure's own. */
@@ -115,7 +115,7 @@ export const appliedFaqs: AppliedFaq[] = [
   { q: "What will I build?", a: "A project in every module: a multi-SDK LLM playground, a sentiment and intent classifier, a production RAG knowledge-base chatbot, researcher and customer care agents, a multi-agent research coordinator, an MCP server and a voice-enabled assistant, ending in an integrated agentic AI capstone." },
   { q: "Which tools are covered?", a: "Python, the OpenAI, Gemini and Claude SDKs, LangChain, LangGraph, CrewAI, Google ADK, n8n, FAISS, ChromaDB, Pinecone, Weaviate, RAGAS, LangSmith, Langfuse, Guardrails AI, the MCP SDK and FastAPI." },
   { q: "Will I get a certificate?", a: "Yes. Every learner who completes the program receives the Datamarcos Applied Agentic AI Certification, validating hands-on proficiency across LLMs, RAG, agents, multi-agent orchestration and MCP." },
-  { q: "Will I get a job after this?", a: "We do not guarantee placements, salaries or hikes. You leave with portfolio projects, an integrated capstone and career support." },
+  { q: "Will I get a job after this?", a: "You get placement support. You leave with portfolio projects, an integrated capstone and career support." },
   { q: "What is the fee and next batch date?", a: "EMI options are available. Our counsellor shares the fee, instalment options and the next batch date after a short call." },
   { q: "When does the next batch start?", a: NEXT_COHORT_FAQ_ANSWER },
   { q: "Which Datamarcos course should I pick?", a: "Start with Applied Agentic AI if you want a focused 8-week path into agents. Choose the 18-week Generative AI & Agentic AI Engineer program for deeper production, security and LLMOps work.", link: { href: "/programs/genai-agentic-ai-engineer", label: "Generative AI & Agentic AI Engineer program" } }

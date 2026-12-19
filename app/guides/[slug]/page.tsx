@@ -7,6 +7,9 @@ import { GuideBody, Inline } from "@/components/guides/GuideBody";
 import { approvedGuides, formatGuideDate, getApprovedGuide } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
+import { GuideCtaBlock, GuideStickyCta } from "@/components/guides/GuideCta";
+import { guideCtaTopic } from "@/components/guides/guide-cta-topics";
+import "@/components/guides/guide-cta.css";
 
 // Publish gate: only approved guides are pre-rendered; any other slug (including drafts) is a 404.
 export const dynamicParams = false;
@@ -53,6 +56,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           : {})
       }
     : org;
+  const ctaTopic = guideCtaTopic(guide.slug, guide.cluster, guide.relatedProgram.href);
+  // Inline CTA after the intro, mid-article CTA before the middle H2. Guide text itself is unchanged.
+  const h2Idx = guide.body.map((b, i) => (b.type === "h2" ? i : -1)).filter((i) => i >= 0);
+  const firstPara = guide.body.findIndex((b) => b.type === "p");
+  const ctaInserts: Record<number, React.ReactNode> = {};
+  if (firstPara >= 0) ctaInserts[firstPara] = <GuideCtaBlock slug={guide.slug} topic={ctaTopic} placement="inline" />;
+  if (h2Idx.length >= 2) {
+    const midAt = h2Idx[Math.floor(h2Idx.length / 2)] - 1;
+    if (midAt >= 0 && !(midAt in ctaInserts)) ctaInserts[midAt] = <GuideCtaBlock slug={guide.slug} topic={ctaTopic} placement="mid" />;
+  }
   const articleImage = `${site.url}${guide.ogImage || "/og/datamarcos-home.jpg"}`;
 
   const jsonLd: Record<string, unknown>[] = [
@@ -127,7 +140,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       <div className="container guide-narrow guide-content">
         {guide.disclosure && <aside className="guide-disclosure" aria-label="Disclosure"><strong>Disclosure:</strong> <Inline text={guide.disclosure} /></aside>}
-        <GuideBody blocks={guide.body} />
+        <GuideBody blocks={guide.body} inserts={ctaInserts} />
 
         {guide.faqs.length > 0 && (
           <section className="guide-faq" aria-labelledby="faq">
@@ -176,12 +189,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
 
+        <GuideCtaBlock slug={guide.slug} topic={ctaTopic} placement="end" />
+
         <section className="guide-sources" aria-labelledby="sources">
           <h2 id="sources">Sources</h2>
           <p>Accessed {formatGuideDate(guide.lastReviewed)}.</p>
           <ul>{guide.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
         </section>
       </div>
+      <GuideStickyCta slug={guide.slug} topic={ctaTopic} />
     </article>
   );
 }

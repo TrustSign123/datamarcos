@@ -39,7 +39,7 @@ export const cybersecurityCourse: IntlCourse = {
   notFor: [
     "People looking for an official CompTIA, SANS, (ISC)² or government certificate. This program issues a Datamarcos certificate of completion",
     "People who want a self-paced, video-only course. This program is live, with labs and projects",
-    "People seeking placement or salary guarantees — we do not offer those"
+    "People who want placement support: ask our counsellor what is included"
   ],
   outcomes: [
     "Use an AI assistant on a detection or investigation task and verify, with notes, what you accepted, edited or rejected",
@@ -213,7 +213,7 @@ export const cybersecurityCourse: IntlCourse = {
     "Eight weeks, 6–8 hours a week, live and mentor-led",
     "45+ hours live, 25+ hands-on labs and 6 real-time projects",
     "Security ops plus LLM and agent application security",
-    "Honest scope: not an official CompTIA, SANS or (ISC)² certificate, and no placement or salary guarantees"
+    "Honest scope: not an official CompTIA, SANS or (ISC)² certificate, with placement support"
   ],
   trust: ["8 weeks", "Live & mentor-led", "45+ hours live"],
   successBody: `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG} and fees. Meanwhile, the brochure has the full 8-week curriculum.`,

@@ -52,7 +52,7 @@ const reach = [
   { value: "10+", label: "Countries reached" }
 ];
 
-const DISCLAIMER = "Placement support, not a job guarantee.";
+const DISCLAIMER = "Placement support with CareerOS.";
 const heroLearners = ["pravince-kumar", "uphar-tandon", "lakshan-sj", "joydip-dutta"].map((id) => outcomeCards.find((c) => c.id === id)!).filter(Boolean);
 const shreshtha = outcomeCards.find((c) => c.id === "shreshtha-singh-chauhan");
 const hsbc = corporateProgrammes.find((p) => p.org === "HSBC Technology India");

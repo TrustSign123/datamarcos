@@ -170,7 +170,7 @@ export const fdeCompare: CompareRow[] = [
   { label: "Panel reviews & Demo Day", dm: "Every engagement + Demo Day", selfPaced: "No", bootcamp: "Sometimes" },
   { label: "1:1 mentoring", dm: "Architecture reviews and career strategy", selfPaced: "No", bootcamp: "Limited" },
   { label: "FDE interview prep", dm: "Weekly career track + mock FDE loops", selfPaced: "No", bootcamp: "Generic" },
-  { label: "Honest outcomes", dm: "No placement or salary guarantees", selfPaced: "Varies", bootcamp: "Varies" }
+  { label: "Honest outcomes", dm: "Placement support with CareerOS", selfPaced: "Varies", bootcamp: "Varies" }
 ];
 
 /** `link.label` must appear verbatim in `a`; it is rendered as a link. Visible answers may be market-swapped; FAQPage JSON-LD uses the fee-free source text. */
@@ -186,7 +186,7 @@ export const fdeFaqs: FdeFaq[] = [
   { q: "Is security covered in depth?", a: "Yes. There is a full week on AI security (prompt injection, OWASP LLM Top 10, PII masking, guardrails) and a full week on governance and compliance (DPDP, GDPR, HIPAA, EU AI Act essentials), plus red-teaming in the engagement studio." },
   { q: "Do you cover Databricks and Snowflake?", a: "Yes. Week 14 is dedicated to platform FDE work on Databricks, Snowflake and cloud agent platforms such as AWS Bedrock and Azure AI Foundry." },
   // 31 Oct 2026 (FDE best-in-class brief 1.6 #2, "with placement"): merged into this answer rather than added as a near-duplicate.
-  { q: "Will I get a job or placement after this course?", a: "No course can promise you an FDE job, and we do not guarantee placement, salary or hikes. What you get is a portfolio of four deployed, client-style engagements, a weekly career track, FDE-specific mock interview loops, resume and LinkedIn teardowns, and a referral and outreach playbook." },
+  { q: "Will I get a job or placement after this course?", a: "You get placement support: a portfolio is a portfolio of four deployed, client-style engagements, a weekly career track, FDE-specific mock interview loops, resume and LinkedIn teardowns, and a referral and outreach playbook." },
   { q: "Will I get a certificate?", a: "Yes. The Datamarcos Executive Certificate in Forward Deployed AI Engineering is awarded on completing the program and defending your capstone." },
   { q: "What is the fee? Are EMI options available?", a: "EMI options are available. Our counsellor shares the fee, instalment options, scholarships and the next cohort date after a short call. Request a call and we will get back to you." },
   // Next cohort date confirmed by Deepesh, 11 Nov 2026.
@@ -198,7 +198,7 @@ export const fdeFaqs: FdeFaq[] = [
   // 31 Oct 2026 (brief 1.6 #3, "certification"): merged here. Only facts about our own certificate; no claim about the wider market.
   { q: "Is this an IIT, university or official FDE certification?", a: "No. You earn the Datamarcos Executive Certificate in Forward Deployed AI Engineering after completing the program and defending your capstone. It is issued by Datamarcos, not by an IIT, a university or an industry body. We focus on the portfolio you can show: four deployed, client-style engagements." },
   { q: "Is the course available in Bangalore, Hyderabad, Pune or Delhi NCR?", a: "Yes. It's live online, so you can join from anywhere in India (and abroad), with live weekend sessions and a weekday evening lab." },
-  { q: "Do you prepare me for FDE interviews?", a: "Yes. A weekly career track includes FDE-style mock interview loops (system design with ambiguity, live debugging and customer scenarios), plus resume, LinkedIn and portfolio reviews. We don't guarantee interviews or offers." },
+  { q: "Do you prepare me for FDE interviews?", a: "Yes. A weekly career track includes FDE-style mock interview loops (system design with ambiguity, live debugging and customer scenarios), plus resume, LinkedIn and portfolio reviews. This is hands-on placement support for your job search." },
   { q: "How is the FDE program different from the GenAI & Agentic AI Engineer program?", a: "The GenAI program builds LLM, RAG and agent engineering skills. The FDE program assumes engineering experience and adds the customer-facing half of the job: discovery, scoping, SOWs, security reviews, enterprise integration, deployment and handover, practised through four client-style engagements." },
   // Added 31 Oct 2026 (FDE best-in-class brief 1.6, India autocomplete: "free", "vs ai engineer", "skills").
   { q: "Is there a free forward deployed engineer course?", a: "Free material is a good place to start. Our guides on what a forward deployed engineer does and how FDE courses compare are free, and so is the FDE interview prep page. This program is the paid, live, mentor-reviewed route, with four client-style engagements.", link: { href: "/guides/what-is-a-forward-deployed-engineer", label: "guides on what a forward deployed engineer does" } },
@@ -231,7 +231,7 @@ export const fdeJobSkillMap = [
    or facts already on this page. No placement %, salary or hike figures.                     */
 /* ------------------------------------------------------------------ */
 
-/** "Roles you become ready for" (brochure). Role readiness, not a placement guarantee. */
+/** "Roles you become ready for" (brochure). Role readiness with placement support. */
 export const fdeReadyRoles = [
   "AI Forward Deployed Engineer", "AI Solutions Engineer", "Agentic AI Engineer", "GenAI / LLM Application Developer",
   "Platform FDE (Databricks, Snowflake)", "AI Automation Engineer", "AI Solutions Architect", "AI Delivery Lead"

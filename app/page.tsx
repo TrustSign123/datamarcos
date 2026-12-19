@@ -217,15 +217,7 @@ function Head({ id, eyebrow, title, sub, align = "center", light = false }: { id
 
 export default async function Home() {
   const market = await getMarket();
-  const faqs = faqsForMarket(market, faqsWithProgramFees(market, homeFaqs)).map((item) =>
-    /guarantee/i.test(item.q) || /guarantee/i.test(item.a)
-      ? {
-          ...item,
-          q: "What placement support is included?",
-          a: "The GenAI & Agentic AI and Forward Deployed AI Engineer programs run a structured career track every week through CareerOS: portfolio projects, resume and LinkedIn reviews, mock interview loops and recruiter referrals. The Advanced Data Engineering foundation includes resume and interview preparation. Talk to a counsellor about the placement support in your program."
-        }
-      : item
-  );
+  const faqs = faqsForMarket(market, faqsWithProgramFees(market, homeFaqs));
   const stories = learnerStories.filter((s) => s.kind !== "peer");
   const videos = videoOrder.map((id) => learnerVideos.find((v) => v.id === id)).filter((v): v is (typeof learnerVideos)[number] => Boolean(v));
 

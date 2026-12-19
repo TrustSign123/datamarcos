@@ -261,7 +261,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Datamarcos's [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) is an 8-week, live, mentor-led program built around this kind of work: a hands-on project in every module, using n8n, LangChain, LangGraph, CrewAI and MCP, ending in an integrated multi-agent capstone. No prior AI experience is required, and you should be open to learning basic Python. There is no placement guarantee."
+      "text": "Datamarcos's [Applied Agentic AI Certification](/programs/applied-agentic-ai-certification) is an 8-week, live, mentor-led program built around this kind of work: a hands-on project in every module, using n8n, LangChain, LangGraph, CrewAI and MCP, ending in an integrated multi-agent capstone. No prior AI experience is required, and you should be open to learning basic Python. Placement support is included."
     },
     {
       "type": "p",

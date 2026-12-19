@@ -361,8 +361,8 @@ export function CyberCareerOSPage({ course, faqs, brochureHref, india, quote }: 
               <li key={d.title}><h4>{d.title}</h4><ul>{d.points.map((p) => <li key={p}>{p}</li>)}</ul></li>
             ))}
           </ul>
-          <p className="cl-disclaimer">Placement support, not a job guarantee.</p>
-          <p className="cl-disclaimer-sub">Career services are support, not a placement guarantee. Ask admissions which services are included in your enrollment.</p>
+          <p className="cl-disclaimer">Placement support with CareerOS.</p>
+          <p className="cl-disclaimer-sub">Career services provide placement support. Ask admissions which services are included in your enrollment.</p>
         </div>
       </section>
 
@@ -388,7 +388,7 @@ export function CyberCareerOSPage({ course, faqs, brochureHref, india, quote }: 
               <ul>
                 <li><RotateCcw size={16} aria-hidden="true" /> <span><Link href="/refund-policy">7-day refund policy</Link></span></li>
                 <li><PhoneCall size={16} aria-hidden="true" /> Next cohort starts {NEXT_COHORT_LONG}</li>
-                <li><ShieldCheck size={16} aria-hidden="true" /> Placement support, not a job guarantee</li>
+                <li><ShieldCheck size={16} aria-hidden="true" /> Placement support with CareerOS</li>
               </ul>
             </div>
           </div>
@@ -480,7 +480,7 @@ export function CyberCareerOSPage({ course, faqs, brochureHref, india, quote }: 
             <p>Eight weeks, live. Talk to admissions about your goals, background and preferred batch time.</p>
             <ul className="cy-apply-list">
               <li><UsersRound size={17} aria-hidden="true" /> Live, mentor-led sessions with Deepesh Mishra</li>
-              <li><ShieldCheck size={17} aria-hidden="true" /> Placement support, not a job guarantee</li>
+              <li><ShieldCheck size={17} aria-hidden="true" /> Placement support with CareerOS</li>
               <li><RotateCcw size={17} aria-hidden="true" /> <span><Link href="/refund-policy">7-day refund policy</Link>: ask within 7 days for a refund.</span></li>
               <li><PhoneCall size={17} aria-hidden="true" /> Next cohort starts {NEXT_COHORT_LONG}</li>
             </ul>

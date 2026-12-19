@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { GuideBlock } from "@/content/guides/types";
 
 /** Renders **bold**, *italic* and [label](href). Internal hrefs use next/link; external ones open in a new tab. */
@@ -26,7 +26,7 @@ export function Inline({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
+export function GuideBody({ blocks, inserts }: { blocks: GuideBlock[]; inserts?: Record<number, ReactNode> }) {
   return (
     <>
       {blocks.map((b, idx) => {
@@ -57,7 +57,7 @@ export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
             </figure>
           );
         }
-      })}
+      }).flatMap((node, idx) => (inserts && inserts[idx] ? [node, <Fragment key={`ins-${idx}`}>{inserts[idx]}</Fragment>] : [node]))}
     </>
   );
 }

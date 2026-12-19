@@ -36,7 +36,7 @@ export const analyticsCourse: IntlCourse = {
   ],
   notFor: [
     "Experienced data engineers looking for Spark, warehouse architecture or production pipelines — see Advance Data Engineering with GenAI",
-    "People seeking placement or salary guarantees — we do not offer those"
+    "People who want placement support: ask our counsellor what is included"
   ],
   outcomes: [
     "Clean and describe a dataset in a spreadsheet, and ask a precise analytical question",
@@ -332,7 +332,7 @@ export const analyticsCourse: IntlCourse = {
     "Sixteen weeks, 8–10 hours a week, live and mentor-led",
     "SQL, Python, a BI dashboard and a written capstone",
     "No prior programming required",
-    "Honest outcomes: no placement or salary guarantees"
+    "Placement support with CareerOS"
   ],
   trust: ["16 weeks", "Live & mentor-led", "No prior coding required"],
   successBody: `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG} and fees. Meanwhile, the brochure has the full 16-week curriculum.`,

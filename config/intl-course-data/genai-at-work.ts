@@ -36,7 +36,7 @@ export const genaiAtWorkCourse: IntlCourse = {
   ],
   notFor: [
     "Engineers who want to build RAG systems, agents or production APIs — see our engineering programs",
-    "People looking for placement or salary guarantees — we do not offer those"
+    "People who want placement support: ask our counsellor what is included"
   ],
   outcomes: [
     "Use a general-purpose AI assistant for writing, research and meeting follow-up with a clear review step",
@@ -180,7 +180,7 @@ export const genaiAtWorkCourse: IntlCourse = {
     "Six weeks, 5–8 hours a week, live and mentor-led",
     "No coding required; recordings if you miss a class",
     "A personal playbook and one workplace automation",
-    "Honest outcomes: no placement or salary guarantees"
+    "Placement support with CareerOS"
   ],
   trust: ["6 weeks", "Live & mentor-led", "No coding required"],
   successBody: `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG} and fees. Meanwhile, the brochure has the full 6-week curriculum.`,

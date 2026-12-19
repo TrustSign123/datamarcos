@@ -39,7 +39,7 @@ const adeFaqs = [
   { q: "How is the program structured?", a: "Two connected tracks: a four-month Data Engineering Foundation (weeks 1-16), then the Applied GenAI & Agentic AI advanced specialization. Admissions can confirm the advanced track's cohort schedule." },
   { q: "How are the sessions delivered?", a: "Live, mentor-led online sessions with Deepesh Mishra, on weekends or evenings." },
   { q: "What will I build?", a: "Scalable data pipelines, a production-style RAG assistant, a tool-using agent and an integrated capstone that brings data engineering, GenAI and agentic patterns together." },
-  { q: "Is there placement support?", a: "Yes. Resume and interview preparation start in Month 4, then CareerOS gives you practice rounds, live openings and a job tracker. Placement support, not a job guarantee." },
+  { q: "Is there placement support?", a: "Yes. Resume and interview preparation start in Month 4, then CareerOS gives you practice rounds, live openings and a job tracker. Placement support with CareerOS." },
   { q: "Is there a refund policy?", a: "Yes. Datamarcos has a 7-day refund policy. If the program is not right for you, ask within 7 days of enrollment." },
   { q: "When does the next cohort start?", a: NEXT_COHORT_FAQ_ANSWER },
   { q: "Who is this program for?", a: "Professionals who already work with data or want to: analytics and BI professionals moving beyond dashboards, ETL and integration engineers modernizing their stack, software and backend developers expanding into data systems, and database administrators moving toward data platforms and AI." },
@@ -147,7 +147,7 @@ export default async function AdvanceDataEngineeringGenAIPage() {
           { level: "Ready to go further", who: "You already build data platforms and want a customer-facing AI role.", next: "Look at the Forward Deployed AI Engineer program." }
         ]}
         fitFor={adePrereqs}
-        notFor={["You do not want to work with SQL: it is required.", "You want a placement or salary guarantee. We offer placement support, not a job guarantee."]}
+        notFor={["You do not want to work with SQL: it is required.", "You want placement support: we include it through CareerOS."]}
         journey={{ duration: "4-month foundation + advanced track", title: <>Month by month, <em>to data + AI engineer.</em></>, objective: "Modern cloud data engineering first, then GenAI, production RAG, agents and an integrated capstone on real data platforms.", steps: adeJourney, careerPrep: "Resume and interview preparation in Month 4, then practice rounds on CareerOS" }}
         curriculum={{ eyebrow: "Curriculum · two tracks", title: <>From data foundations <em>to agentic applications.</em></>, custom: <AdeCurriculum /> }}
         projects={adeBuildItems.map((item) => ({ code: `P${item.id}`, name: item.title, brief: item.detail }))}

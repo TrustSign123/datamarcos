@@ -160,7 +160,7 @@ export function CourseLanding(p: CourseLandingProps) {
           <div className="ds-wrap">
             <Head id="course-roles-title" eyebrow="Roles you can target" title={p.rolesTitle ?? <>Where this <em>can take you.</em></>} />
             <ul className="ds-rolecards">{p.roles.map((r, i) => <li key={r.title}><span>{String(i + 1).padStart(2, "0")}</span><b>{r.title}</b>{r.body && <small>{r.body}</small>}</li>)}</ul>
-            <p className="ds-fine ds-center">Titles vary by company. Role readiness, not a placement, salary or hike guarantee.</p>
+            <p className="ds-fine ds-center">Titles vary by company. Role readiness, with placement support.</p>
           </div>
         </section>
       )}
@@ -334,7 +334,7 @@ export function CourseLanding(p: CourseLandingProps) {
             <ul className="ds-apply-list">
               {p.apply.bullets.map((b) => <li key={b}><Rocket size={17} aria-hidden="true" /> {b}</li>)}
               <li><UsersRound size={17} aria-hidden="true" /> Live, mentor-led sessions with Deepesh Mishra</li>
-              {!p.apply.bullets.some((b) => /guarantee/i.test(b)) && <li><ShieldCheck size={17} aria-hidden="true" /> Placement support, not a job guarantee</li>}
+              <li><ShieldCheck size={17} aria-hidden="true" /> Placement support with CareerOS</li>
               <li><RotateCcw size={17} aria-hidden="true" /> <span><Link href="/refund-policy">7-day refund policy</Link>: ask within 7 days for a refund.</span></li>
               <li><PhoneCall size={17} aria-hidden="true" /> Next cohort starts {NEXT_COHORT_LONG}</li>
             </ul>

@@ -58,7 +58,7 @@ export const genaiFitFor = [
 export const genaiNotFor = [
   "You want a passive, watch-only video course",
   "You have never written code",
-  "You expect a guaranteed job or salary outcome",
+  "You are looking for placement support; talk to a counsellor about what is included",
   "You prefer theory over shipping"
 ];
 /** p.18 admissions. */
@@ -176,7 +176,7 @@ export const genaiQuestions = [
   { q: "Do you teach evals and observability?", a: "Yes. Eval-first from Week 2; gateways, tracing and CI gates in Week 14." },
   { q: "Do you cover enterprise data platforms?", a: "Yes. Databricks, Snowflake and cloud agent platforms in Week 12." },
   { q: "Who teaches?", a: "A practising architect who has delivered GenAI and FDE programs for enterprise teams." },
-  { q: "Is career support specific to AI hiring?", a: "Yes. Resume, LinkedIn and Naukri, mock loops and a referral playbook. No placement guarantees." },
+  { q: "Is career support specific to AI hiring?", a: "Yes. Resume, LinkedIn and Naukri, mock loops and a referral playbook. Placement support is included." },
   { q: "Do I keep reusable material?", a: "Yes. The full toolkit of templates, runbooks and your deployed project portfolio." }
 ];
 
@@ -202,7 +202,7 @@ export const genaiFaqs: GenaiFaq[] = [
   { q: "What projects will I build?", a: "Three client-style projects: a secure Knowledge Copilot, a Multi-Agent Ops Copilot and a Production Hardening project, followed by a domain-specific capstone defended at Demo Day." },
   { q: "Is security covered in depth?", a: "Yes. A full week on AI security and guardrails, governance and compliance essentials (DPDP, GDPR, HIPAA, EU AI Act), plus red-teaming in the projects." },
   { q: "Do you cover Databricks and Snowflake?", a: "Yes. Week 12 covers Databricks, Snowflake and cloud agent platforms such as AWS Bedrock and Azure AI Foundry." },
-  { q: "Will I get a job after the program?", a: "No placement, salary or hike is guaranteed. The program includes deployed projects, portfolio support, interview preparation, mock interview loops and a referral and outreach playbook." },
+  { q: "Will I get a job after the program?", a: "Placement support is included. The program includes deployed projects, portfolio support, interview preparation, mock interview loops and a referral and outreach playbook." },
   { q: "Will I get a certificate?", a: "Yes. The Datamarcos Executive Certificate in Generative AI and Agentic AI Engineering is awarded on completing the program and defending your capstone." },
   { q: "What is the fee and next cohort date?", a: "EMI options are available. Our counsellor shares the fee, instalment options, scholarships and the next cohort date after a short fit conversation." },
   { q: "When does the next cohort start?", a: NEXT_COHORT_FAQ_ANSWER },

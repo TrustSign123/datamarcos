@@ -6,7 +6,7 @@
  *    Every entry names its source in `source` (editor note, not rendered).
  *  - No invented before/after roles, no placement %, salary, CTC or hike figures, no fees.
  *  - Never say Datamarcos "placed" anyone or "got them the job". Current roles are as each learner's own
- *    LinkedIn / message shows them. "Placement support, not a job guarantee." stays on the page.
+ *    LinkedIn / message shows them. "Placement support" stays on the page.
  *  - Never publish placeholder or sample stories. To add a learner, append a REAL entry below with a source.
  */
 

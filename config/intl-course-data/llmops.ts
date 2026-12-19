@@ -228,7 +228,7 @@ export const llmopsCourse: IntlCourse = {
     "Eight weeks, 8–10 hours a week, live and mentor-led",
     "Built around a prototype you already have or can rebuild",
     "Evaluation, observability, safety and a served capstone",
-    "Honest outcomes: no placement or salary guarantees"
+    "Placement support with CareerOS"
   ],
   trust: ["8 weeks", "Live & mentor-led", "Python required"],
   successBody: `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG} and fees. Meanwhile, the brochure has the full 8-week curriculum.`,

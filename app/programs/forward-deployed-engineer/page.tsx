@@ -137,7 +137,7 @@ export default async function ForwardDeployedEngineerLandingPage() {
 
       <section className="fde-brochure-section fde-tint-section">
         <div className="fde-brochure-container">
-          <div className="fde-section-title"><p className="fde-orange-eyebrow">Career direction</p><h2>Roles you become ready for</h2><p>Role readiness, not a placement guarantee. Hiring outcomes depend on your effort and the market.</p></div>
+          <div className="fde-section-title"><p className="fde-orange-eyebrow">Career direction</p><h2>Roles you become ready for</h2><p>Role readiness, with placement support. Hiring outcomes depend on your effort and the market.</p></div>
           <div className="fde-role-grid">{roles.map((role) => <div className="fde-role-chip" key={role}><span><Code2 size={19} /></span><strong>{role}</strong></div>)}</div>
           <div className="fde-industries-title"><h2>Industries that need Forward Deployed Engineers</h2><p>FDEs work wherever AI has to run inside real, regulated, messy environments.</p></div>
           <div className="fde-industry-grid">{industries.map((industry) => <div className="fde-industry-chip" key={industry.name}><span><industry.icon size={22} /></span><strong>{industry.name}</strong></div>)}</div>

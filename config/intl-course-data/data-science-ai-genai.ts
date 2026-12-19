@@ -39,7 +39,7 @@ export const dataScienceCourse: IntlCourse = {
   notFor: [
     "People who mainly want spreadsheets, SQL and BI dashboards. That shorter path is Data Analytics with AI (16 weeks)",
     "Engineers who already want to ship production RAG systems, multi-agent apps or LLMOps. See GenAI & Agentic AI Engineer or LLMOps & AI Evaluation",
-    "People seeking placement or salary guarantees — we do not offer those"
+    "People who want placement support: ask our counsellor what is included"
   ],
   outcomes: [
     "Write Python to clean, explore and visualise a dataset, and keep a reproducible notebook",
@@ -144,7 +144,7 @@ export const dataScienceCourse: IntlCourse = {
   projects: [
     { title: "Cleaned dataset and exploratory brief", body: "A documented, cleaned table, charts and a question the data can actually support. This is the foundation for later modelling." },
     { title: "Evaluated machine-learning model", body: "A supervised model with a proper split, a baseline, metrics, error analysis and a written statement of limits." },
-    { title: "Capstone: analysis, model and optional GenAI", body: "A reproducible notebook, a short written narrative, and — if it earns its place — a simple RAG or agent prototype with an evaluation note. This is coursework, not a job guarantee." }
+    { title: "Capstone: analysis, model and optional GenAI", body: "A reproducible notebook, a short written narrative, and — if it earns its place — a simple RAG or agent prototype with an evaluation note. This is coursework, backed by placement support." }
   ],
   toolGroups: [
     { category: "Analysis", tools: ["Python", "pandas", "Jupyter", "SQL"] },
@@ -177,7 +177,7 @@ export const dataScienceCourse: IntlCourse = {
     "Twenty-four weeks, 8–10 hours a week, live and mentor-led",
     "Python, statistics, machine learning, intro deep learning and practical GenAI",
     "No prior programming required",
-    "Honest outcomes: no placement or salary guarantees, and not a production LLM-engineering program"
+    "Placement support with CareerOS; not a production LLM-engineering program"
   ],
   trust: ["24 weeks", "Live & mentor-led", "No prior coding required"],
   successBody: `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG} and fees. Meanwhile, the brochure has the full 24-week curriculum.`,

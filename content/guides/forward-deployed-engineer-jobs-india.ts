@@ -218,7 +218,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "Datamarcos’s [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) is a 22-week live program with four client-style engagements and a weekly career track, including mock FDE interview loops. The [FDE courses compared](/guides/forward-deployed-engineer-courses-india-compared-2026) guide helps you compare options. We do not guarantee placement, interviews or salary. If you want to talk through whether the role fits your background, [talk to a counsellor](/contact)."
+      "text": "Datamarcos’s [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) is a 22-week live program with four client-style engagements and a weekly career track, including mock FDE interview loops. The [FDE courses compared](/guides/forward-deployed-engineer-courses-india-compared-2026) guide helps you compare options. Placement support, including interview preparation, is part of the program. If you want to talk through whether the role fits your background, [talk to a counsellor](/contact)."
     },
     {
       "type": "p",

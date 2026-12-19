@@ -456,7 +456,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "The [Advance Data Engineering with Applied GenAI & Agentic AI](/programs/advance-data-engineering-genai) program follows a similar order: Python and SQL with Azure Data Lake fundamentals in month 1, PySpark and Azure Data Factory pipelines in month 2, AWS data services, Databricks lakehouse architecture and Spark Structured Streaming in month 3, and a foundation capstone in month 4, followed by an advanced GenAI and agentic AI track. Sessions are live and mentor-led, on weekends or evenings. Placement support, not a job guarantee. To compare options first, see [data engineering courses with GenAI in India compared](/guides/data-engineering-courses-with-genai-india-compared-2026)."
+      "text": "The [Advance Data Engineering with Applied GenAI & Agentic AI](/programs/advance-data-engineering-genai) program follows a similar order: Python and SQL with Azure Data Lake fundamentals in month 1, PySpark and Azure Data Factory pipelines in month 2, AWS data services, Databricks lakehouse architecture and Spark Structured Streaming in month 3, and a foundation capstone in month 4, followed by an advanced GenAI and agentic AI track. Sessions are live and mentor-led, on weekends or evenings. Placement support is included. To compare options first, see [data engineering courses with GenAI in India compared](/guides/data-engineering-courses-with-genai-india-compared-2026)."
     },
     {
       "type": "p",

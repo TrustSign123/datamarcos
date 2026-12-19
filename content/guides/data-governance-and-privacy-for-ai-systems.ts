@@ -318,7 +318,7 @@ export const guide: Guide = {
     },
     {
       "type": "p",
-      "text": "At Datamarcos, the [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) includes a full week on AI security (prompt injection, the OWASP LLM Top 10, PII masking and guardrails) and a full week on governance and compliance essentials (DPDP, GDPR, HIPAA and the EU AI Act), and learners produce a governance pack and risk register in their client-style engagements. The [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer) covers the same essentials in its production and security month, and the [Advance Data Engineering with Applied GenAI & Agentic AI](/programs/advance-data-engineering-genai) program builds the data foundation underneath. Placement support, not a job guarantee."
+      "text": "At Datamarcos, the [Forward Deployed AI Engineer program](/programs/forward-deployed-ai-engineer) includes a full week on AI security (prompt injection, the OWASP LLM Top 10, PII masking and guardrails) and a full week on governance and compliance essentials (DPDP, GDPR, HIPAA and the EU AI Act), and learners produce a governance pack and risk register in their client-style engagements. The [Generative AI & Agentic AI Engineer program](/programs/genai-agentic-ai-engineer) covers the same essentials in its production and security month, and the [Advance Data Engineering with Applied GenAI & Agentic AI](/programs/advance-data-engineering-genai) program builds the data foundation underneath. Placement support is included."
     },
     {
       "type": "p",
