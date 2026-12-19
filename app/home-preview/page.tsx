@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, Briefcase, Building2, CalendarClock, Check, ChevronDown, Clock3, GraduationCap,
-  Hammer, Linkedin, MessageCircle, Play, RotateCcw, ShieldCheck, UsersRound
+  Hammer, MessageCircle, Play, RotateCcw, ShieldCheck, UsersRound
 } from "lucide-react";
 import { CareerOSJourney } from "@/components/ds/CareerOSJourney";
 import { PLACEMENT_URL } from "@/config/placement";
+import { TrainerCards } from "@/components/home-preview/TrainerCards";
 import { VslPlayer } from "@/components/home-preview/VslPlayer";
 import { MobileBar } from "@/components/home-preview/MobileBar";
 import { LearnerVideoStrip } from "@/components/home/LearnerVideoStrip";
@@ -14,13 +15,13 @@ import { ProgramCatalog } from "@/components/ds/ProgramCatalog";
 import { LogoMarquee } from "@/components/ds/LogoMarquee";
 import { StoryCard } from "@/components/ds/StoryCard";
 import { catalogItems } from "@/config/catalog";
-import { DEEPESH_LINKEDIN, homeFaqs, learnerStories, learnerVideos, learnerFeedback } from "@/config/home";
+import { homeFaqs, learnerStories, learnerVideos, learnerFeedback } from "@/config/home";
 import { PLACEMENTS_PATH } from "@/config/placements";
 import { corporateProgrammes, programmeLabel } from "@/config/corporate";
 import { faqsWithProgramFees } from "@/config/fees";
 import { faqsForMarket, isIndiaMarket } from "@/lib/geo";
 import { getMarket } from "@/lib/geo-server";
-import { env, site } from "@/config/site";
+import { env } from "@/config/site";
 import { NEXT_COHORT_LONG } from "@/config/cohort";
 import "./home-preview.css";
 
@@ -217,29 +218,7 @@ export default async function HomePreviewPage() {
       <section className="hp-sec hp-soft" aria-labelledby="hp-mentor-title">
         <div className="hp-wrap">
           <Head id="hp-mentor-title" eyebrow="Instructors & mentors" title={<>Learn from <em>practitioners.</em></>} />
-          <div className="hp-mentors">
-            <article className="hp-mentor hp-mentor-lead">
-              <div className="hp-mentor-photo"><Image src={site.founder.image} alt={site.founder.imageAlt} width={620} height={691} sizes="(max-width: 900px) 80vw, 360px" /></div>
-              <div className="hp-mentor-copy">
-                <span className="hp-tag">Founder &amp; lead mentor</span>
-                <h3>Deepesh Mishra</h3>
-                <p className="hp-mentor-role">BITS Pilani alumnus · Solution architect · Corporate trainer</p>
-                <p>18+ years in technology. Has trained 25,000+ professionals across 200+ organizations.</p>
-                <p className="hp-mentor-ex"><small>Worked with</small> {site.founder.workedWith.slice(0, 6).join(" · ")}</p>
-                <div className="hp-row">
-                  <a className="ds-btn ds-btn-ghost" href={DEEPESH_LINKEDIN} target="_blank" rel="noreferrer"><Linkedin size={16} aria-hidden="true" /> LinkedIn</a>
-                  <Link className="ds-btn ds-btn-ghost" href="/about">About Deepesh <ArrowUpRight size={16} aria-hidden="true" /></Link>
-                </div>
-              </div>
-            </article>
-            <article className="hp-mentor">
-              <Image className="hp-mentor-avatar" src="/images/trainers/eshank-agarwal.jpeg" alt="Eshank Agarwal" width={96} height={96} sizes="96px" />
-              <span className="hp-tag">Industry expert · GenAI</span>
-              <h3>Eshank Agarwal</h3>
-              <p>Founder &amp; CEO, GenAI consultant and Data Science corporate trainer.</p>
-              <a className="hp-link" href="https://www.linkedin.com/in/eshankagarwal/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
-            </article>
-          </div>
+          <TrainerCards />
         </div>
       </section>
 
