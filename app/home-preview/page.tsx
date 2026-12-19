@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, Briefcase, Building2, CalendarClock, Check, ChevronDown, Clock3, GraduationCap,
+  ArrowRight, ArrowUpRight, BadgeCheck, Briefcase, Building2, CalendarClock, ChevronDown, Clock3, GraduationCap,
   Hammer, MessageCircle, Play, RotateCcw, ShieldCheck, UsersRound
 } from "lucide-react";
 import { CareerOSJourney } from "@/components/ds/CareerOSJourney";
 import { PLACEMENT_URL } from "@/config/placement";
 import { TrainerCards } from "@/components/home-preview/TrainerCards";
 import { VslPlayer } from "@/components/home-preview/VslPlayer";
+import { HeroLeadForm } from "@/components/home-preview/HeroLeadForm";
 import { MobileBar } from "@/components/home-preview/MobileBar";
 import { LearnerVideoStrip } from "@/components/home/LearnerVideoStrip";
 import { ProgramCatalog } from "@/components/ds/ProgramCatalog";
@@ -19,10 +20,10 @@ import { homeFaqs, learnerStories, learnerVideos, learnerFeedback } from "@/conf
 import { PLACEMENTS_PATH } from "@/config/placements";
 import { corporateProgrammes, programmeLabel } from "@/config/corporate";
 import { faqsWithProgramFees } from "@/config/fees";
-import { faqsForMarket, isIndiaMarket } from "@/lib/geo";
+import { faqsForMarket } from "@/lib/geo";
 import { getMarket } from "@/lib/geo-server";
 import { env } from "@/config/site";
-import { NEXT_COHORT_LONG } from "@/config/cohort";
+import { NEXT_COHORT_LONG, NEXT_COHORT_SHORT } from "@/config/cohort";
 import "./home-preview.css";
 
 export const metadata: Metadata = {
@@ -34,12 +35,10 @@ export const metadata: Metadata = {
 
 const CTA = "Book a free counselling call";
 
-const stats = [
-  { value: "25,000+", label: "Professionals trained" },
-  { value: "200+", label: "Organizations trained" },
+const heroStats = [
+  { value: "25,000+", label: "Learners trained" },
   { value: "18+", label: "Years of experience" },
-  { value: "10+", label: "Countries reached" },
-  { value: "1,000+", label: "Training sessions delivered" }
+  { value: "200+", label: "Organizations trained" }
 ];
 
 const pathFinder = [
@@ -157,7 +156,6 @@ function Head({ id, eyebrow, title, sub, align = "center", light = false }: { id
 
 export default async function HomePreviewPage() {
   const market = await getMarket();
-  const india = isIndiaMarket(market);
   const faqs = faqsForMarket(market, faqsWithProgramFees(market, homeFaqs)).map((item) =>
     /guarantee/i.test(item.q) || /guarantee/i.test(item.a)
       ? {
@@ -174,37 +172,49 @@ export default async function HomePreviewPage() {
     <div className="hp">
       <p className="hp-preview-tag" role="note">Concept preview · not the live homepage</p>
 
-      {/* 1. HERO: headline left, VSL right */}
-      <section className="hp-hero" aria-labelledby="hp-hero-title">
-        <div className="hp-wrap hp-hero-grid">
-          <div className="hp-hero-copy">
-            <p className="hp-kicker"><span aria-hidden="true" /> Admissions open · All batches start {NEXT_COHORT_LONG}</p>
-            <h1 id="hp-hero-title">AI is changing tech jobs. <em>Be the one who builds it.</em></h1>
-            <p className="hp-lead">Turn your Java, backend, data, DevOps or Python experience into an AI role. Live, mentor-led programs in <b>Forward Deployed AI</b>, <b>GenAI &amp; Agentic AI</b> and <b>Data Engineering</b>.</p>
-            <div className="hp-actions">
-              <button type="button" className="ds-btn ds-btn-primary ds-btn-lg hp-cta" data-dm-lead data-cta={`Home preview hero - ${CTA}`}>{CTA} <ArrowRight size={18} aria-hidden="true" /></button>
-              <a className="ds-btn ds-btn-ghost ds-btn-lg" href="#programs">Explore programs</a>
-            </div>
-            <ul className="hp-assure">
-              <li><Check size={15} aria-hidden="true" /> Free 15-min call</li>
-              <li><Check size={15} aria-hidden="true" /> {india ? "EMI options" : "Flexible instalments"}</li>
-              <li><Check size={15} aria-hidden="true" /> <Link href="/refund-policy">7-day refund policy</Link></li>
-              <li><Briefcase size={15} aria-hidden="true" /> <a href="#careeros">CareerOS placement support</a></li>
-            </ul>
-          </div>
-          <div className="hp-hero-media">
-            <VslPlayer />
-            <p className="hp-vsl-caption"><Play size={14} aria-hidden="true" /> Watch: Deepesh Mishra on why AI skills matter now · 2 min</p>
-          </div>
+      {/* SLIM WHITE HEADER (logo left, single prominent CTA right) */}
+      <header className="hp-slim-header">
+        <div className="hp-wrap hp-slim-bar">
+          <Link className="hp-slim-brand" href="/">
+            <span className="hp-slim-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="32" height="32" fill="none">
+                <path fill="#1557E5" d="M12 41c0-8.8 5.6-14.6 13.5-14.6h7.1v8.1h-6.9c-3.5 0-5.7 2.4-5.7 6.2s2.2 6.2 5.7 6.2h5.8V14.5c0-6.2 4.1-10.5 10.3-10.5 6.1 0 10.1 3.8 11 9.2l-7.6 2.2c-.4-2.2-1.8-3.4-3.5-3.4-1.9 0-3.1 1.4-3.1 3.8v29.4c0 6.2-4.1 10-10.3 10h-3.2C17.4 55.2 12 49.6 12 41Z" />
+                <path fill="#D92D20" d="M34 31.8c0-8.6 6.8-15.2 16-15.2 1.9 0 3.8.3 5.5.9v8.2c-1.6-.8-3.4-1.2-5.4-1.2-4.7 0-8.2 3.2-8.2 7.5 0 4.2 3.4 7.4 8.2 7.4 2 0 3.8-.4 5.4-1.2v8.2c-1.8.6-3.6.9-5.5.9-9.2 0-16-6.7-16-15.5Z" />
+                <path fill="#D92D20" d="M52 9h7v46h-7V9Zm7 15h5v4h-5v-4Zm0 11h5v4h-5v-4Zm0 11h5v4h-5v-4Z" />
+              </svg>
+            </span>
+            <span className="hp-slim-copy"><strong>DATAMARCOS</strong><small>Technology Learning</small></span>
+          </Link>
+          <button type="button" className="ds-btn ds-btn-primary hp-slim-cta" data-dm-lead data-cta="Home preview slim header - Book Free Counselling">
+            Book Free Counselling <ArrowRight size={16} aria-hidden="true" />
+          </button>
         </div>
-      </section>
+      </header>
 
-      {/* 2. STATS */}
-      <section className="hp-stats" aria-label="Datamarcos in numbers">
+      {/* 1. HERO: centered headline & subhead across top; 55% video+3 stats left, 40% lead form card right */}
+      <section className="hp-hero hp-hero-ik" aria-labelledby="hp-hero-title">
         <div className="hp-wrap">
-          <dl>
-            {stats.map((s) => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
-          </dl>
+          <div className="hp-hero-top">
+            <h1 id="hp-hero-title">AI is changing tech jobs. <em>Be the one who builds it.</em></h1>
+            <p className="hp-hero-sub">Live, mentor-led programs in Forward Deployed AI, GenAI &amp; Agentic AI, and Data Engineering.</p>
+          </div>
+          <div className="hp-hero-cols">
+            <div className="hp-hero-left">
+              <VslPlayer />
+              <p className="hp-vsl-caption"><Play size={14} aria-hidden="true" /> Watch: Deepesh Mishra on why AI skills matter now · 2 min</p>
+              <dl className="hp-hero-stats" aria-label="Datamarcos in numbers">
+                {heroStats.map((s) => (
+                  <div key={s.label}>
+                    <dd>{s.value}</dd>
+                    <dt>{s.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="hp-hero-right">
+              <HeroLeadForm cohortShort={NEXT_COHORT_SHORT} />
+            </div>
+          </div>
         </div>
       </section>
 

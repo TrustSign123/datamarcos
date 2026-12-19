@@ -79,6 +79,7 @@ function YouTubePlayer({ id, poster, posterFallback }: { id: string; poster: str
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hp-vsl-poster-img" src={posterFallback || poster} alt={VSL_TITLE} width={1280} height={720} />
           </picture>
+          <span className="hp-vsl-top-pill"><Volume2 size={16} aria-hidden="true" /> Unmute &amp; Play</span>
         </button>
       )}
     </div>
