@@ -1,18 +1,19 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Building2, ChevronDown, Clock3, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { resourceMenu } from "@/config/navigation";
 import { PLACEMENT_URL } from "@/config/placement";
-import { EMI_NOTE, homePrograms } from "@/config/home";
-import { NEXT_COHORT_CARD, NEXT_COHORT_STARTS } from "@/config/cohort";
-import { intlProgramCards } from "@/config/intl-courses";
+
+import { NEXT_COHORT_LONG, NEXT_COHORT_STARTS } from "@/config/cohort";
 import { env, site } from "@/config/site";
 import { isIndiaMarket } from "@/lib/geo";
 import { useMarket } from "@/components/MarketProvider";
+import { courseMenu } from "@/config/course-menu";
+import { CoursesMegaMenu, CoursesMobileMenu } from "@/components/nav/CoursesMegaMenu";
+import "./courses-menu.css";
 
 /** Learner-first navigation. Anchors point at homepage sections so they work from any page. */
 const sectionLinks = [
@@ -42,13 +43,12 @@ export function Logo() {
 export function Header() {
   const pathname = usePathname();
   // Prices are not shown in the announcement or course cards; they live on each program page.
-  const india = isIndiaMarket(useMarket());
+  const market = useMarket();
+  const india = isIndiaMarket(market);
   const announceExtra = india
     ? " · EMI options available"
     : " · Live online, learn from anywhere";
-  const programsBlurb = india
-    ? `Live online · mentor-led by Deepesh Mishra · ${EMI_NOTE}`
-    : "Live online, learn from anywhere · mentor-led by Deepesh Mishra";
+  const menuData = courseMenu(market);
   const [drawer, setDrawer] = useState(false);
   const [menu, setMenu] = useState<"programs" | "resources" | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -65,13 +65,31 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Pin the Courses mega-menu just below the sticky header (announcement bar scrolls away).
+  useEffect(() => {
+    if (menu !== "programs") return;
+    const place = () => {
+      const header = document.querySelector<HTMLElement>(".dmx-header");
+      const top = header ? Math.max(0, header.getBoundingClientRect().bottom) + 10 : 80;
+      document.documentElement.style.setProperty("--cmm-top", `${Math.round(top)}px`);
+    };
+    place();
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
+    return () => { window.removeEventListener("scroll", place); window.removeEventListener("resize", place); };
+  }, [menu]);
+
   // Close menus on navigation.
   useEffect(() => { closeAll(); }, [pathname, closeAll]);
 
   // Outside click / Escape closes desktop dropdowns and the drawer.
   useEffect(() => {
     const onPointer = (event: PointerEvent) => { if (menu && !navRef.current?.contains(event.target as Node)) setMenu(null); };
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") closeAll(); };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (menu) navRef.current?.querySelector<HTMLButtonElement>(`[aria-controls="dmx-${menu}"]`)?.focus();
+      closeAll();
+    };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
     return () => { document.removeEventListener("pointerdown", onPointer); document.removeEventListener("keydown", onKey); };
@@ -83,8 +101,12 @@ export function Header() {
     return () => document.documentElement.classList.remove("dmx-lock");
   }, [drawer]);
 
-  const hoverOpen = (name: "programs" | "resources") => { window.clearTimeout(closeTimer.current); setMenu(name); };
-  const hoverClose = () => { window.clearTimeout(closeTimer.current); closeTimer.current = window.setTimeout(() => setMenu(null), 160); };
+  const hoverOpen = (name: "programs" | "resources") => {
+    window.clearTimeout(closeTimer.current);
+    if (menu) { setMenu(name); return; }
+    closeTimer.current = window.setTimeout(() => setMenu(name), 80);
+  };
+  const hoverClose = () => { window.clearTimeout(closeTimer.current); closeTimer.current = window.setTimeout(() => setMenu(null), 220); };
 
   return (
     <>
@@ -100,46 +122,12 @@ export function Header() {
           <Logo />
           <nav className="dmx-nav" aria-label="Primary navigation" ref={navRef}>
             <div className="dmx-item" onMouseEnter={() => hoverOpen("programs")} onMouseLeave={hoverClose}>
-              <button type="button" className="dmx-link dmx-trigger" aria-expanded={menu === "programs"} aria-controls="dmx-programs" onClick={() => setMenu(menu === "programs" ? null : "programs")}>
+              <button type="button" className="dmx-link dmx-trigger" aria-expanded={menu === "programs"} aria-controls="dmx-programs" onClick={() => setMenu(menu === "programs" ? null : "programs")} onKeyDown={(event) => { if (event.key === "ArrowDown") { event.preventDefault(); setMenu("programs"); window.setTimeout(() => document.querySelector<HTMLElement>("#dmx-programs [role=tab][aria-selected=true]")?.focus(), 30); } }}>
                 Courses <ChevronDown size={16} aria-hidden="true" />
               </button>
               {menu === "programs" && (
-                <div className="dmx-mega" id="dmx-programs">
-                  <div className="dmx-mega-scroll">
-                  <p className="dmx-mega-label">Our 4 flagship courses · live online, for students &amp; working professionals</p>
-                  <div className="dmx-mega-grid">
-                    {homePrograms.map((program) => (
-                      <Link key={program.slug} className="dmx-course" href={`/programs/${program.slug}`} onClick={closeAll}>
-                        <span className="dmx-course-img"><Image src={program.image} alt={program.imageAlt} width={72} height={72} sizes="72px" /></span>
-                        <span className="dmx-course-copy">
-                          <small>{program.tag}</small>
-                          <strong>{program.title}</strong>
-                          <span className="dmx-course-meta"><Clock3 size={13} aria-hidden="true" /> {program.facts[0]} · {NEXT_COHORT_CARD}</span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                  <p className="dmx-mega-label">More live courses</p>
-                  <div className="dmx-mega-grid">
-                    {intlProgramCards.map((program) => (
-                      <Link key={program.slug} className="dmx-course" href={`/programs/${program.slug}`} onClick={closeAll}>
-                        <span className="dmx-course-img"><Image src={program.image} alt={program.imageAlt} width={72} height={72} sizes="72px" /></span>
-                        <span className="dmx-course-copy">
-                          <small>{program.tag}</small>
-                          <strong>{program.title}</strong>
-                          <span className="dmx-course-meta"><Clock3 size={13} aria-hidden="true" /> {program.facts[0]} · {NEXT_COHORT_CARD}</span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                  </div>
-                  <div className="dmx-mega-foot">
-                    <span>{programsBlurb}</span>
-                    <div>
-                      <Link href="/programs" onClick={closeAll}>All courses <ArrowRight size={14} /></Link>
-                      <button type="button" data-dm-lead data-cta="Header programs menu - Free career call" onClick={closeAll}>Not sure? Free career call <ArrowRight size={14} /></button>
-                    </div>
-                  </div>
+                <div className="dmx-mega cmm-host" id="dmx-programs">
+                  <CoursesMegaMenu {...menuData} cohortLong={NEXT_COHORT_LONG} onNavigate={closeAll} />
                 </div>
               )}
             </div>
@@ -181,23 +169,7 @@ export function Header() {
           <button type="button" className="dmx-burger" aria-label="Close menu" onClick={closeAll}><X size={24} /></button>
         </div>
         <div className="dmx-drawer-body">
-          <p className="dmx-drawer-label">Our 4 flagship courses · live online</p>
-          {homePrograms.map((program) => (
-            <Link key={program.slug} className="dmx-drawer-course" href={`/programs/${program.slug}`} onClick={closeAll}>
-              <Image src={program.image} alt={program.imageAlt} width={52} height={52} sizes="52px" />
-              <span><strong>{program.title}</strong><small>{program.facts[0]} · {NEXT_COHORT_CARD}</small></span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          ))}
-          <p className="dmx-drawer-label">More live courses</p>
-          {intlProgramCards.map((program) => (
-            <Link key={program.slug} className="dmx-drawer-course" href={`/programs/${program.slug}`} onClick={closeAll}>
-              <Image src={program.image} alt={program.imageAlt} width={52} height={52} sizes="52px" />
-              <span><strong>{program.title}</strong><small>{program.facts[0]} · {NEXT_COHORT_CARD}</small></span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          ))}
-          <Link className="dmx-drawer-all" href="/programs" onClick={closeAll}>All courses <ArrowRight size={14} /></Link>
+          <CoursesMobileMenu categories={menuData.categories} cohortLong={NEXT_COHORT_LONG} onNavigate={closeAll} />
           <div className="dmx-drawer-links">
             {sectionLinks.map((link) => <Link key={link.href} href={link.href} onClick={closeAll}>{link.label}</Link>)}
             <details>
