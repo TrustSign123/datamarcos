@@ -1,0 +1,311 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight, ArrowUpRight, BadgeCheck, Briefcase, Building2, CalendarClock, Check, ChevronDown, Clock3, GraduationCap,
+  Hammer, Linkedin, MessageCircle, Play, RotateCcw, ShieldCheck, UsersRound
+} from "lucide-react";
+import { VslPlayer } from "@/components/home-preview/VslPlayer";
+import { MobileBar } from "@/components/home-preview/MobileBar";
+import { LearnerVideoStrip } from "@/components/home/LearnerVideoStrip";
+import { ProgramCatalog } from "@/components/ds/ProgramCatalog";
+import { LogoMarquee } from "@/components/ds/LogoMarquee";
+import { StoryCard } from "@/components/ds/StoryCard";
+import { catalogItems } from "@/config/catalog";
+import { DEEPESH_LINKEDIN, homeFaqs, learnerStories, learnerVideos, learnerFeedback } from "@/config/home";
+import { PLACEMENTS_PATH } from "@/config/placements";
+import { corporateProgrammes, programmeLabel } from "@/config/corporate";
+import { faqsWithProgramFees } from "@/config/fees";
+import { faqsForMarket, isIndiaMarket } from "@/lib/geo";
+import { getMarket } from "@/lib/geo-server";
+import { env, site } from "@/config/site";
+import { NEXT_COHORT_LONG } from "@/config/cohort";
+import "./home-preview.css";
+
+export const metadata: Metadata = {
+  title: "Homepage concept preview | Datamarcos",
+  description: "Internal design preview of a new Datamarcos homepage concept. Not indexed.",
+  robots: { index: false, follow: false, nocache: true },
+  alternates: { canonical: "/home-preview" }
+};
+
+const CTA = "Book a free counselling call";
+
+const stats = [
+  { value: "25,000+", label: "Professionals trained" },
+  { value: "200+", label: "Organizations trained" },
+  { value: "18+", label: "Years of experience" },
+  { value: "10+", label: "Countries reached" },
+  { value: "1,000+", label: "Training sessions delivered" }
+];
+
+const pathFinder = [
+  { who: "Java, backend or full-stack engineer (2+ years)", goal: "Ship AI inside real companies", slug: "forward-deployed-ai-engineer", title: "Forward Deployed AI Engineer" },
+  { who: "Python developer, QA or DevOps engineer", goal: "Build LLM apps, RAG and agents", slug: "genai-agentic-ai-engineer", title: "Generative AI & Agentic AI Engineer" },
+  { who: "Data, SQL or analytics professional", goal: "Become a modern data engineer", slug: "advance-data-engineering-genai", title: "Advance Data Engineering with Applied GenAI & Agentic AI" },
+  { who: "Working professional, any role", goal: "Build practical AI workflows and agents", slug: "applied-agentic-ai-certification", title: "Applied Agentic AI Certification" }
+];
+
+/** Mirrors the homepage "How you learn" band (app/page.tsx). */
+const howItWorks = [
+  { icon: UsersRound, title: "Live, mentor-led classes", body: "Weekend and evening live batches. Ask questions as you learn." },
+  { icon: Hammer, title: "Real projects and capstones", body: "Build systems you can show in an interview." },
+  { icon: GraduationCap, title: "Career track", body: "Resume, LinkedIn, portfolio and mock interviews." },
+  { icon: BadgeCheck, title: "Placement support", body: "Verified capstone, then CareerOS for live openings." }
+];
+
+/** Real learner photos already shown on the homepage (app/page.tsx learnerProfiles; roles as their LinkedIn shows). */
+const learnerFaces = [
+  { name: "Pravince Kumar", role: "Product Manager", org: "Google", image: "/images/student-placements/pravince-kumar.webp" },
+  { name: "Uphar Tandon", role: "Technology professional", org: "Microsoft", image: "/images/student-placements/uphar-tandon.webp" },
+  { name: "Lakshan J", role: "Software Engineer", org: "Hexaware Technologies", image: "/images/student-placements/lakshan-j.webp" },
+  { name: "Joydip Dutta", role: "Project Associate, AOCTestbed", org: "IIT Madras", image: "/images/student-placements/joydip-dutta.webp" },
+  { name: "Richard Leclézio", role: "Professional learner", org: "", image: "/images/student-placements/richard-leclezio.jpeg" },
+  { name: "Sharoz Farhan Afridi", role: "Technology professional", org: "", image: "/images/student-placements/sharoz-farhan-afridi.jpeg" }
+];
+
+const corporatePhotos = [
+  { src: "/images/claude-course/training-1.webp", alt: "Deepesh with learners at a live training session" },
+  { src: "/images/claude-course/training-2.webp", alt: "A Datamarcos data engineering and GenAI session" },
+  { src: "/images/claude-course/training-3.webp", alt: "Learners at a hands-on Datamarcos workshop" },
+  { src: "/images/applied-agentic-ai/classroom-novartis.webp", alt: "Datamarcos corporate training session" },
+  { src: "/images/claude-course/cohort-group.webp", alt: "A Datamarcos cohort group photo" }
+];
+
+const videoOrder = ["krishna-kumar", "hema-natarajan", "mike-hamata", "ayushi-soni", "raghul-k"];
+
+function Head({ id, eyebrow, title, sub, align = "center", light = false }: { id: string; eyebrow: string; title: React.ReactNode; sub?: React.ReactNode; align?: "center" | "left"; light?: boolean }) {
+  return (
+    <header className={`hp-head hp-head-${align}${light ? " hp-head-light" : ""}`}>
+      <p className="hp-eyebrow">{eyebrow}</p>
+      <h2 id={id}>{title}</h2>
+      {sub && <p className="hp-sub">{sub}</p>}
+    </header>
+  );
+}
+
+export default async function HomePreviewPage() {
+  const market = await getMarket();
+  const india = isIndiaMarket(market);
+  const faqs = faqsForMarket(market, faqsWithProgramFees(market, homeFaqs));
+  const stories = learnerStories.filter((s) => s.kind !== "peer");
+  const videos = videoOrder.map((id) => learnerVideos.find((v) => v.id === id)).filter((v): v is (typeof learnerVideos)[number] => Boolean(v));
+
+  return (
+    <div className="hp">
+      <p className="hp-preview-tag" role="note">Concept preview · not the live homepage</p>
+
+      {/* 1. HERO: headline left, VSL right */}
+      <section className="hp-hero" aria-labelledby="hp-hero-title">
+        <div className="hp-wrap hp-hero-grid">
+          <div className="hp-hero-copy">
+            <p className="hp-kicker"><span aria-hidden="true" /> Admissions open · All batches start {NEXT_COHORT_LONG}</p>
+            <h1 id="hp-hero-title">AI is changing tech jobs. <em>Be the one who builds it.</em></h1>
+            <p className="hp-lead">Turn your Java, backend, data, DevOps or Python experience into an AI role. Live, mentor-led programs in <b>Forward Deployed AI</b>, <b>GenAI &amp; Agentic AI</b> and <b>Data Engineering</b>.</p>
+            <div className="hp-actions">
+              <button type="button" className="ds-btn ds-btn-primary ds-btn-lg hp-cta" data-dm-lead data-cta={`Home preview hero - ${CTA}`}>{CTA} <ArrowRight size={18} aria-hidden="true" /></button>
+              <a className="ds-btn ds-btn-ghost ds-btn-lg" href="#programs">Explore programs</a>
+            </div>
+            <ul className="hp-assure">
+              <li><Check size={15} aria-hidden="true" /> Free 15-min call</li>
+              <li><Check size={15} aria-hidden="true" /> {india ? "EMI options" : "Flexible instalments"}</li>
+              <li><Check size={15} aria-hidden="true" /> <Link href="/refund-policy">7-day refund policy</Link></li>
+            </ul>
+          </div>
+          <div className="hp-hero-media">
+            <VslPlayer />
+            <p className="hp-vsl-caption"><Play size={14} aria-hidden="true" /> Watch: Deepesh Mishra on why AI skills matter now · 2 min</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. STATS */}
+      <section className="hp-stats" aria-label="Datamarcos in numbers">
+        <div className="hp-wrap">
+          <dl>
+            {stats.map((s) => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
+          </dl>
+        </div>
+      </section>
+
+      {/* 3. LOGO STRIP (existing LogoMarquee, real organisations only) */}
+      <section className="hp-logos" aria-label="Where our learners work and teams we've trained">
+        <div className="hp-wrap"><LogoMarquee /></div>
+      </section>
+
+      {/* 4. STUDENTS: photos + roles */}
+      <section className="hp-sec hp-students" id="learners" aria-labelledby="hp-students-title">
+        <div className="hp-wrap">
+          <Head id="hp-students-title" eyebrow="Our learners" title={<>Meet the <em>learners</em> behind Datamarcos.</>} sub="Real Datamarcos learners, with roles as their own LinkedIn profiles show." />
+          <ul className="hp-faces">
+            {learnerFaces.map((c) => (
+              <li key={c.name}>
+                <div className="hp-face-photo"><Image src={c.image} alt={`${c.name}, Datamarcos learner`} width={320} height={320} sizes="(max-width: 700px) 44vw, 180px" /></div>
+                <b>{c.name}</b>
+                <span>{c.role}</span>
+                {c.org && <strong>{c.org}</strong>}
+              </li>
+            ))}
+          </ul>
+          <p className="hp-fine hp-center">Current roles as shown on each learner’s public LinkedIn profile. Not a placement claim. Placement support, not a job guarantee.</p>
+          <p className="hp-center"><Link className="hp-link" href={PLACEMENTS_PATH}>See learner outcomes <ArrowRight size={14} aria-hidden="true" /></Link></p>
+        </div>
+      </section>
+
+      {/* 5. PROGRAMS */}
+      <section className="hp-sec hp-soft" id="programs" aria-labelledby="hp-programs-title">
+        <div className="hp-wrap">
+          <Head id="hp-programs-title" eyebrow="Programs" title={<>Choose a learning path <em>that matches your goal.</em></>} sub="Start from your background. We’ll point you to the right AI program." />
+          <ul className="hp-finder">
+            {pathFinder.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/programs/${p.slug}`}>
+                  <small>I am a</small>
+                  <b>{p.who}</b>
+                  <span>{p.goal}</span>
+                  <em>{p.title} <ArrowRight size={14} aria-hidden="true" /></em>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ProgramCatalog items={catalogItems(market)} ctaPrefix="Home preview program card" />
+          <p className="hp-fine hp-center">Placement support, not a job guarantee.</p>
+        </div>
+      </section>
+
+      {/* 6. HOW IT WORKS */}
+      <section className="hp-sec" aria-labelledby="hp-how-title">
+        <div className="hp-wrap">
+          <Head id="hp-how-title" eyebrow="How it works" title={<>From first class to <em>career-ready.</em></>} />
+          <ol className="hp-steps">
+            {howItWorks.map((s, i) => (
+              <li key={s.title}>
+                <span className="hp-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <s.icon size={22} aria-hidden="true" />
+                <b>{s.title}</b>
+                <span>{s.body}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 7. MID CTA */}
+      <section className="hp-mid" aria-labelledby="hp-mid-title">
+        <div className="hp-wrap hp-mid-card">
+          <div>
+            <h2 id="hp-mid-title">Not sure which program fits?</h2>
+            <p>Book a free 15-minute counselling call. We’ll look at your background and goals and suggest the right track.</p>
+          </div>
+          <button type="button" className="ds-btn ds-btn-white ds-btn-lg" data-dm-lead data-cta={`Home preview mid - ${CTA}`}>{CTA} <ArrowRight size={18} aria-hidden="true" /></button>
+        </div>
+      </section>
+
+      {/* 8. INSTRUCTORS */}
+      <section className="hp-sec hp-soft" aria-labelledby="hp-mentor-title">
+        <div className="hp-wrap">
+          <Head id="hp-mentor-title" eyebrow="Instructors & mentors" title={<>Learn from <em>practitioners.</em></>} />
+          <div className="hp-mentors">
+            <article className="hp-mentor hp-mentor-lead">
+              <div className="hp-mentor-photo"><Image src={site.founder.image} alt={site.founder.imageAlt} width={620} height={691} sizes="(max-width: 900px) 80vw, 360px" /></div>
+              <div className="hp-mentor-copy">
+                <span className="hp-tag">Founder &amp; lead mentor</span>
+                <h3>Deepesh Mishra</h3>
+                <p className="hp-mentor-role">BITS Pilani alumnus · Solution architect · Corporate trainer</p>
+                <p>18+ years in technology. Has trained 25,000+ professionals across 200+ organizations.</p>
+                <p className="hp-mentor-ex"><small>Worked with</small> {site.founder.workedWith.slice(0, 6).join(" · ")}</p>
+                <div className="hp-row">
+                  <a className="ds-btn ds-btn-ghost" href={DEEPESH_LINKEDIN} target="_blank" rel="noreferrer"><Linkedin size={16} aria-hidden="true" /> LinkedIn</a>
+                  <Link className="ds-btn ds-btn-ghost" href="/about">About Deepesh <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                </div>
+              </div>
+            </article>
+            <article className="hp-mentor">
+              <Image className="hp-mentor-avatar" src="/images/trainers/eshank-agarwal.jpeg" alt="Eshank Agarwal" width={96} height={96} sizes="96px" />
+              <span className="hp-tag">Industry expert · GenAI</span>
+              <h3>Eshank Agarwal</h3>
+              <p>Founder &amp; CEO, GenAI consultant and Data Science corporate trainer.</p>
+              <a className="hp-link" href="https://www.linkedin.com/in/eshankagarwal/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. LEARNER VIDEO TESTIMONIALS + WRITTEN STORIES */}
+      <section className="hp-sec" id="learner-videos" aria-labelledby="hp-videos-title">
+        <div className="hp-wrap">
+          <Head id="hp-videos-title" eyebrow="Learner stories" title={<>Hear it from <em>our learners.</em></>} sub="Real Datamarcos learners on the live classes and what they built. Tap a video to play." />
+          <LearnerVideoStrip videos={videos} />
+          <div className="hp-stories">
+            {stories.slice(0, 3).map((s) => <StoryCard key={s.id} story={s} />)}
+          </div>
+          <ul className="hp-quotes">
+            {learnerFeedback.map((f) => (
+              <li key={f.id}><blockquote>“{f.quote}”</blockquote><b>{f.name}</b><span>{f.role} · {f.source}</span></li>
+            ))}
+          </ul>
+          <p className="hp-fine hp-center">Shared by the learners themselves. Placement support, not a job guarantee; outcomes depend on each learner.</p>
+        </div>
+      </section>
+
+      {/* 10. CORPORATE TRAINING PROOF */}
+      <section className="hp-sec hp-soft" aria-labelledby="hp-corp-title">
+        <div className="hp-wrap">
+          <Head id="hp-corp-title" eyebrow="Trusted by teams" title={<>Teams we’ve <em>trained.</em></>} sub="Our founder-led team has trained teams across 200+ organizations, including:" />
+          <div className="hp-corp-photos">
+            {corporatePhotos.map((p, i) => (
+              <div key={p.src} className={i === 0 ? "hp-corp-big" : undefined}><Image src={p.src} alt={p.alt} fill sizes="(max-width: 760px) 50vw, 380px" /></div>
+            ))}
+          </div>
+          <ul className="hp-chips">{corporateProgrammes.filter((p) => p.strip).map((p) => <li key={p.org}><Building2 size={14} aria-hidden="true" /> {programmeLabel(p)}</li>)}</ul>
+          <p className="hp-center"><Link className="hp-link" href="/corporate-training">Corporate training for your team <ArrowRight size={14} aria-hidden="true" /></Link></p>
+        </div>
+      </section>
+
+      {/* 11. FAQ */}
+      <section className="hp-sec" id="faq" aria-labelledby="hp-faq-title">
+        <div className="hp-wrap hp-faq-grid">
+          <div>
+            <Head id="hp-faq-title" eyebrow="Before you join" title={<>Questions, <em>answered.</em></>} align="left" />
+            <ul className="hp-trust">
+              <li><ShieldCheck size={18} aria-hidden="true" /> Placement support, not a job guarantee.</li>
+              <li><RotateCcw size={18} aria-hidden="true" /> <Link href="/refund-policy">7-day refund policy</Link></li>
+              <li><CalendarClock size={18} aria-hidden="true" /> All batches start {NEXT_COHORT_LONG}</li>
+              <li><Clock3 size={18} aria-hidden="true" /> Live online, weekend &amp; evening batches</li>
+            </ul>
+            <a className="ds-btn ds-btn-ghost" href={env.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true" /> Ask on WhatsApp</a>
+          </div>
+          <div className="hp-faq">
+            {faqs.map((item) => (
+              <details key={item.q}>
+                <summary><span>{item.q}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+                <p>{item.a}</p>
+                {item.link && <p><Link href={item.link.href}>{item.link.label} <ArrowRight size={14} aria-hidden="true" /></Link></p>}
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. FINAL CTA */}
+      <section className="hp-final" aria-labelledby="hp-final-title">
+        <div className="hp-wrap hp-final-card">
+          <p className="hp-eyebrow hp-eyebrow-light">Next step</p>
+          <h2 id="hp-final-title">Ready to build with AI?</h2>
+          <p>Talk to a counsellor about your background and goals, and find the right program.</p>
+          <div className="hp-actions hp-center-actions">
+            <button type="button" className="ds-btn ds-btn-white ds-btn-lg" data-dm-lead data-cta={`Home preview final - ${CTA}`}>{CTA} <ArrowRight size={18} aria-hidden="true" /></button>
+            <a className="ds-btn ds-btn-outline-light ds-btn-lg" href={env.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> Chat on WhatsApp</a>
+          </div>
+          <ul className="hp-final-assure">
+            <li><Briefcase size={15} aria-hidden="true" /> Placement support, not a job guarantee.</li>
+            <li><RotateCcw size={15} aria-hidden="true" /> 7-day refund policy</li>
+            <li><CalendarClock size={15} aria-hidden="true" /> Starts {NEXT_COHORT_LONG}</li>
+          </ul>
+        </div>
+      </section>
+
+      <MobileBar whatsappUrl={env.whatsappUrl} cta={CTA} />
+    </div>
+  );
+}
