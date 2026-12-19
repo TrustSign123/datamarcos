@@ -27,3 +27,8 @@
   .gcta-sticky-text { flex: 1; min-width: 0; font-size: .76rem; white-space: normal; line-height: 1.25; }
   .gcta-btn-sm { padding: 0 12px; }
 }
+/* Keep the floating WhatsApp button clear of the guide sticky CTA. */
+@media (max-width: 640px) {
+  body:has(.gcta-sticky.is-visible) .button.primary.whatsapp,
+  body:has(.gcta-sticky.is-visible) .whatsapp { bottom: calc(112px + env(safe-area-inset-bottom)) !important; }
+}
