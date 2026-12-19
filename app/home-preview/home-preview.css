@@ -192,3 +192,9 @@
   .hp-mobilebar { transform: translateY(110%); transition: transform .25s ease; }
   .hp-mobilebar.is-visible { transform: none; }
 }
+.hp-vsl-yt .hp-vsl-frame, .hp-vsl-yt .hp-vsl-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hp-vsl-poster-img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.hp-cos { position: relative; }
+.hp-cos-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; padding: 0 0 clamp(40px, 5vw, 64px); margin-top: -8px; }
+.hp-cos-cta span { color: var(--hp-muted); font-size: .88rem; }
+.hp-assure a { color: inherit; }

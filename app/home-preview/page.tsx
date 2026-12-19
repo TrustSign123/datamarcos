@@ -5,6 +5,8 @@ import {
   ArrowRight, ArrowUpRight, BadgeCheck, Briefcase, Building2, CalendarClock, Check, ChevronDown, Clock3, GraduationCap,
   Hammer, Linkedin, MessageCircle, Play, RotateCcw, ShieldCheck, UsersRound
 } from "lucide-react";
+import { CareerOSJourney } from "@/components/ds/CareerOSJourney";
+import { PLACEMENT_URL } from "@/config/placement";
 import { VslPlayer } from "@/components/home-preview/VslPlayer";
 import { MobileBar } from "@/components/home-preview/MobileBar";
 import { LearnerVideoStrip } from "@/components/home/LearnerVideoStrip";
@@ -110,6 +112,7 @@ export default async function HomePreviewPage() {
               <li><Check size={15} aria-hidden="true" /> Free 15-min call</li>
               <li><Check size={15} aria-hidden="true" /> {india ? "EMI options" : "Flexible instalments"}</li>
               <li><Check size={15} aria-hidden="true" /> <Link href="/refund-policy">7-day refund policy</Link></li>
+              <li><Briefcase size={15} aria-hidden="true" /> <a href="#careeros">CareerOS placement support</a></li>
             </ul>
           </div>
           <div className="hp-hero-media">
@@ -151,6 +154,15 @@ export default async function HomePreviewPage() {
           <p className="hp-center"><Link className="hp-link" href={PLACEMENTS_PATH}>See learner outcomes <ArrowRight size={14} aria-hidden="true" /></Link></p>
         </div>
       </section>
+
+      {/* 4b. CAREEROS: dedicated placement-support section (existing CareerOSJourney with real career.datamarcos.com screenshots) */}
+      <div className="hp-cos">
+        <CareerOSJourney id="careeros" ctaPrefix="Home preview CareerOS" />
+        <div className="hp-wrap hp-cos-cta">
+          <a className="ds-btn ds-btn-primary ds-btn-lg" href={PLACEMENT_URL} target="_blank" rel="noopener noreferrer">Explore CareerOS at career.datamarcos.com <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <span>Placement support, not a job guarantee.</span>
+        </div>
+      </div>
 
       {/* 5. PROGRAMS */}
       <section className="hp-sec hp-soft" id="programs" aria-labelledby="hp-programs-title">
