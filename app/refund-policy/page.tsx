@@ -149,7 +149,7 @@ export default function RefundPolicyPage() {
           <h2>Shipping and delivery</h2>
           <p>Datamarcos provides digital learning programs, training services and related online access. No physical shipping applies unless it&rsquo;s explicitly stated for a specific offering.</p>
 
-          <p className="rp-foot"><Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/programs">Explore programs <ArrowRight size={14} aria-hidden="true" /></Link></p>
+          <p className="rp-foot"><Link href="/terms">Terms</Link> · <Link href="/privacy-policy">Privacy</Link> · <Link href="/programs">Explore programs <ArrowRight size={14} aria-hidden="true" /></Link></p>
         </div>
       </div>
     </section>

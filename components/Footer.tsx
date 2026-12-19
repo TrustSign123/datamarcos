@@ -69,7 +69,7 @@ export function Footer() {
             <li><MapPin size={16} aria-hidden="true" /><span>Noida, Uttar Pradesh, India</span></li>
           </ul>
           <ul className="dmf-legal">
-            <li><Link href="/privacy">Privacy Policy</Link></li>
+            <li><Link href="/privacy-policy">Privacy Policy</Link></li>
             <li><Link href="/terms">Terms of Use</Link></li>
             <li><Link href="/refund-policy">Refund Policy</Link></li>
           </ul>
