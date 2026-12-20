@@ -13,7 +13,8 @@ import {
   FDE_BROCHURE, FDE_COURSE, fdeCareerTimeline, fdeEngagements, fdeFaqs, fdeHiringPaths,
   fdeMarketFacts, fdePhases, fdeReadyRoles
 } from "@/config/fde";
-import { NEXT_COHORT_STARTS } from "@/config/cohort";
+import { cohortFor } from "@/config/new-year-batch";
+import { NewYearBanner } from "@/components/newyear/NewYearBatch";
 import { brochureHrefForMarket } from "@/config/lead";
 import { faqsWithProgramFees } from "@/config/fees";
 import { faqsForMarket, faqsPointingToFees } from "@/lib/geo";
@@ -41,6 +42,7 @@ export async function FdeAdPage() {
     <div className="fde-ad">
       <FdeAdNav />
       <FdeAdStickyBar brochure={brochure} />
+      {cohortFor("forward-deployed-ai-engineer").newYear && <div className="fde-ad-wrap ny-wrap"><NewYearBanner slug="forward-deployed-ai-engineer" ctaCourse={FDE_COURSE} source="FDE ad LP" /></div>}
 
       <section id="hero_sec" className="fde-ad-hero">
         <div className="fde-ad-wrap fde-ad-hero-grid">
@@ -55,7 +57,7 @@ export async function FdeAdPage() {
               Ship AI into real enterprises. A 22-week, live, mentor-led program with 170+ live hours
               and four client-style engagements — from the first discovery conversation to production handover.
             </p>
-            <p className="fde-ad-cohort">{NEXT_COHORT_STARTS}</p>
+            <p className="fde-ad-cohort">{cohortFor("forward-deployed-ai-engineer").starts}</p>
             <div className="fde-ad-hero-ctas">
               <button
                 type="button"
@@ -317,7 +319,7 @@ export async function FdeAdPage() {
           <SectionBadge num="09" label="Fees & enrolment" />
           <h2>Fees and enrolment</h2>
           <p className="fde-ad-sub">
-            Program fee is shown only in this section. {NEXT_COHORT_STARTS}. {REFUND_LABEL} — read the{" "}
+            Program fee is shown only in this section. {cohortFor("forward-deployed-ai-engineer").starts}. {REFUND_LABEL} — read the{" "}
             <Link href={REFUND_POLICY_PATH}>refund policy</Link>. {PLACEMENT_DISCLAIMER}
           </p>
           <div className="fde-ad-fees">
@@ -340,7 +342,7 @@ export async function FdeAdPage() {
           <div>
             <h2>Ready to become an FDE?</h2>
             <p>Build AI, solve real problems, and practise the customer-facing half of the job — with live mentors and a portfolio of four engagements.</p>
-            <p className="fde-ad-cohort">{NEXT_COHORT_STARTS}</p>
+            <p className="fde-ad-cohort">{cohortFor("forward-deployed-ai-engineer").starts}</p>
             <p className="fde-ad-fine">{REFUND_LABEL}. {PLACEMENT_DISCLAIMER}</p>
           </div>
           <InlineLeadForm
@@ -353,7 +355,7 @@ export async function FdeAdPage() {
             idPrefix="fdead"
             title="Request a callback"
             intro="Share your details and a counsellor will call you about the Forward Deployed AI Engineer program."
-            benefits={[NEXT_COHORT_STARTS, REFUND_LABEL, "Brochure sent after you submit"]}
+            benefits={[cohortFor("forward-deployed-ai-engineer").starts, REFUND_LABEL, "Brochure sent after you submit"]}
           />
         </div>
       </section>

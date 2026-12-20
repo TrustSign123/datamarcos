@@ -3,7 +3,8 @@ import { CourseLanding } from "@/components/program/landing/CourseLanding";
 import { YouTubeFacade } from "@/components/YouTubeFacade";
 import { journeyFromPhases } from "@/lib/journey";
 import { site } from "@/config/site";
-import { NEXT_COHORT_ISO, NEXT_COHORT_LONG, NEXT_COHORT_STARTS } from "@/config/cohort";
+import { cohortFor } from "@/config/new-year-batch";
+import { NewYearBanner } from "@/components/newyear/NewYearBatch";
 import { faqsWithProgramFees } from "@/config/fees";
 import { faqsForJsonLd, faqsForMarket, isIndiaMarket } from "@/lib/geo";
 import { brochureHrefForMarket } from "@/config/lead";
@@ -18,6 +19,7 @@ const PATH = "/programs/genai-agentic-ai-engineer";
 const URL = `${site.url}${PATH}`;
 const videoId = "4eGgJmad5lY";
 
+
 export const metadata: Metadata = {
   title: "GenAI & Agentic AI Engineer Course, Live 18 Weeks | Datamarcos",
   description: "An 18-week, mentor-led live program to build, evaluate, secure and deploy GenAI and Agentic AI systems: 130+ hours, three client-style projects and a capstone.",
@@ -31,8 +33,8 @@ export const metadata: Metadata = {
 
 
 
-const successBodyIn = `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG}, EMI options and scholarships. Meanwhile, the brochure has the full 18-week roadmap.`;
-const successBodyIntl = `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG}, fees and scholarships. Meanwhile, the brochure has the full 18-week roadmap.`;
+const successBodyIn = `A Datamarcos counsellor will call you about program fit, the cohort starting ${cohortFor("genai-agentic-ai-engineer").long}, EMI options and scholarships. Meanwhile, the brochure has the full 18-week roadmap.`;
+const successBodyIntl = `A Datamarcos counsellor will call you about program fit, the cohort starting ${cohortFor("genai-agentic-ai-engineer").long}, fees and scholarships. Meanwhile, the brochure has the full 18-week roadmap.`;
 
 const ORG_ID = `${site.url}/#organization`;
 const MENTOR_ID = `${site.url}/#deepesh-mishra`;
@@ -58,7 +60,7 @@ function jsonLdFor(faqs: typeof genaiFaqs) {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",
-      startDate: NEXT_COHORT_ISO,
+      startDate: cohortFor("genai-agentic-ai-engineer").iso,
       courseWorkload: "PT130H",
       courseSchedule: { "@type": "Schedule", repeatFrequency: "P1W", repeatCount: 18 },
       instructor: { "@id": MENTOR_ID }
@@ -85,12 +87,13 @@ export default async function GenAIAgenticEngineerPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(faqsForJsonLd(faqsWithProgramFees("in", genaiFaqs, "genai-agentic-ai-engineer")))) }} />
+      {cohortFor("genai-agentic-ai-engineer").newYear && <div className="ds-wrap ny-wrap"><NewYearBanner slug="genai-agentic-ai-engineer" ctaCourse={GENAI_COURSE} source="GenAI hero" /></div>}
       <CourseLanding
         course={GENAI_COURSE}
         feeSlug="genai-agentic-ai-engineer"
         name="GenAI"
         fullTitle="Generative AI & Agentic AI Engineer"
-        kicker={`18-week live program · ${NEXT_COHORT_STARTS}`}
+        kicker={`18-week live program · ${cohortFor("genai-agentic-ai-engineer").starts}`}
         title={<>Generative AI &amp; Agentic AI Engineer: <span>build it, ship it, own the outcome.</span></>}
         leadLong="Build LLM applications, RAG systems and multi-agent workflows, then secure, evaluate and deploy them on real enterprise stacks, with Deepesh Mishra."
         leadShort="Build, secure and deploy LLM apps, RAG and agents, live with Deepesh Mishra."
@@ -98,7 +101,7 @@ export default async function GenAIAgenticEngineerPage() {
         brochureSrc={GENAI_BROCHURE}
         brochureCover="/images/program-thumbnails/genai-agentic-ai-engineer.webp"
         media={<div className="ds-course-video"><YouTubeFacade id={videoId} title="Generative AI and Agentic AI Engineer program overview" poster="/images/genai-agentic-ai-engineer/hero-video-poster.webp" posterAlt="Video preview for the Generative AI and Agentic AI Engineer program" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) 46vw, 570px" priority /></div>}
-        facts={[{ dt: "Duration", dd: "18 weeks" }, { dt: "Live hours, labs & studio", dd: "130+" }, { dt: "Projects incl. capstone", dd: "4" }, { dt: "Mentorship", dd: "1:1" }, { dt: "Next cohort", dd: NEXT_COHORT_LONG }]}
+        facts={[{ dt: "Duration", dd: "18 weeks" }, { dt: "Live hours, labs & studio", dd: "130+" }, { dt: "Projects incl. capstone", dd: "4" }, { dt: "Mentorship", dd: "1:1" }, { dt: "Next cohort", dd: cohortFor("genai-agentic-ai-engineer").long }]}
         roles={genaiRoles.map((r) => ({ title: r.role, body: r.body }))}
         rolesTitle={<>Six roles. <em>One skill stack.</em></>}
         audienceTitle={<>Is this for you? <em>Start from your role.</em></>}
@@ -125,7 +128,7 @@ export default async function GenAIAgenticEngineerPage() {
           { q: "“Is it worth it?”", a: `Three client-style projects and a capstone, live mentoring and career prep. ${india ? "EMI options" : "Flexible instalments"} and a 7-day refund policy.` }
         ]}
         india={india}
-        apply={{ eyebrow: "Application-based · small cohorts", title: <>Build it. Ship it. <em>Own the outcome.</em></>, body: `Share a few details. A counsellor will talk through your fit, the ${NEXT_COHORT_LONG} cohort, ${india ? "EMI options" : "fees"} and scholarships.`, bullets: ["3 client-style projects + a capstone at Demo Day", "130+ hours of live sessions, labs and studio"], formTitle: "Request a seat.", submitLabel: "Request my seat", trust: ["Application-based", "Small cohorts", "Weekend-friendly"], successBody: india ? successBodyIn : successBodyIntl }}
+        apply={{ eyebrow: "Application-based · small cohorts", title: <>Build it. Ship it. <em>Own the outcome.</em></>, body: `Share a few details. A counsellor will talk through your fit, the ${cohortFor("genai-agentic-ai-engineer").long} cohort, ${india ? "EMI options" : "fees"} and scholarships.`, bullets: ["3 client-style projects + a capstone at Demo Day", "130+ hours of live sessions, labs and studio"], formTitle: "Request a seat.", submitLabel: "Request my seat", trust: ["Application-based", "Small cohorts", "Weekend-friendly"], successBody: india ? successBodyIn : successBodyIntl }}
         relatedGuides={["generative-ai-courses-india-compared-2026", "agentic-ai-courses-india-compared-2026", "rag-vs-fine-tuning", "how-to-build-a-rag-pipeline", "what-is-agentic-ai", "prompt-engineering-vs-context-engineering", "human-in-the-loop-ai-agents", "agentic-ai-engineer-jobs-skills", "data-governance-and-privacy-for-ai-systems", "how-to-evaluate-llm-apps-and-ai-agents", "vector-databases-for-rag", "generative-ai-engineer-roadmap", "multi-agent-system-architecture", "generative-ai-interview-questions"]}
       />
     </>

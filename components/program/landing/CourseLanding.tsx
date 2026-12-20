@@ -19,7 +19,7 @@ import type { JourneyStep } from "@/lib/journey";
 import { DEEPESH_LINKEDIN } from "@/config/home";
 import { APPLY_FEE_INTRO, type FeeSlug } from "@/config/fees";
 import { PLACEMENT_LABEL, PLACEMENT_URL } from "@/config/placement";
-import { NEXT_COHORT_LONG } from "@/config/cohort";
+import { cohortFor } from "@/config/new-year-batch";
 import { faqsPointingToFees } from "@/lib/geo";
 
 export type LandingFaq = { q: string; a: string; link?: { href: string; label: string } };
@@ -336,7 +336,7 @@ export function CourseLanding(p: CourseLandingProps) {
               <li><UsersRound size={17} aria-hidden="true" /> Live, mentor-led sessions with Deepesh Mishra</li>
               <li><ShieldCheck size={17} aria-hidden="true" /> Placement support with CareerOS</li>
               <li><RotateCcw size={17} aria-hidden="true" /> <span><Link href="/refund-policy">7-day refund policy</Link>: ask within 7 days for a refund.</span></li>
-              <li><PhoneCall size={17} aria-hidden="true" /> Next cohort starts {NEXT_COHORT_LONG}</li>
+              <li><PhoneCall size={17} aria-hidden="true" /> Next cohort starts {cohortFor(p.feeSlug).long}</li>
             </ul>
             {syllabus("apply (syllabus)", "outline-light", "Prefer to read first? Get the syllabus")}
           </div>

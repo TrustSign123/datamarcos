@@ -1,5 +1,5 @@
 import { catalogItems } from "@/config/catalog";
-import { NEXT_COHORT_ISO } from "@/config/cohort";
+import { cohortFor } from "@/config/new-year-batch";
 import { site } from "@/config/site";
 
 /**
@@ -39,7 +39,7 @@ export function programsItemListJsonLd() {
           hasCourseInstance: {
             "@type": "CourseInstance",
             courseMode: "online",
-            ...(NO_SHARED_START.has(item.slug) ? {} : { startDate: NEXT_COHORT_ISO })
+            ...(NO_SHARED_START.has(item.slug) ? {} : { startDate: cohortFor(item.slug).iso })
           }
         }
       };
