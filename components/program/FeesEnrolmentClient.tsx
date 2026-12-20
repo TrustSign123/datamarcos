@@ -1,10 +1,10 @@
 "use client";
+import { NEXT_COHORT_LONG } from "@/config/cohort";
 
 import Link from "next/link";
 import { FormEvent, useMemo, useState } from "react";
 import { ArrowRight, CalendarClock, RotateCcw, Wallet, Bookmark } from "lucide-react";
 import { FEES_SECTION_ID, paymentIntentLabel, type FeeQuote, type PaymentType } from "@/config/fees";
-import { NEXT_COHORT_LONG } from "@/config/cohort";
 import { PhoneField } from "@/components/phone/PhoneField";
 import { PHONE_ERROR, isValidInternationalPhone } from "@/lib/phone";
 
@@ -53,7 +53,7 @@ function openLeadFallback(course: string, type: PaymentType) {
   button.remove();
 }
 
-export function FeesEnrolmentClient({ quote, paymentsEnabled }: { quote: FeeQuote; paymentsEnabled: boolean }) {
+export function FeesEnrolmentClient({ quote, paymentsEnabled, cohortLong }: { quote: FeeQuote; paymentsEnabled: boolean; cohortLong?: string }) {
   const [paying, setPaying] = useState<PaymentType | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -176,7 +176,7 @@ export function FeesEnrolmentClient({ quote, paymentsEnabled }: { quote: FeeQuot
           <p className="dm-fees-eyebrow">Fees &amp; enrolment</p>
           <h2 id="dm-fees-title">{quote.seatAvailable ? "Reserve your seat, pay the fee, or choose EMI." : "Pay the fee or choose EMI."}</h2>
           <p>Prices below are for this program.{quote.seatAvailable ? ` The ${quote.seatFormatted} seat reservation is adjusted against the full fee.` : ""} No discounts are shown here — the figure is the current program fee.</p>
-          <p className="dm-fees-start"><CalendarClock size={15} aria-hidden="true" /> Next batch starts {NEXT_COHORT_LONG}.</p>
+          <p className="dm-fees-start"><CalendarClock size={15} aria-hidden="true" /> Next batch starts {cohortLong ?? NEXT_COHORT_LONG}.</p>
         </header>
         {done && <p className="dm-fees-done" role="status">{done}</p>}
         <div className={quote.seatAvailable ? "dm-fees-grid" : "dm-fees-grid dm-fees-grid-2"}>

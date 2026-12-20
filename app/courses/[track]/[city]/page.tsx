@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, Clock3, Laptop, MapPin } from "lucide-react";
 import { CITIES, CITY_LOCAL, CITY_LOCAL_EXTRA, CITY_LOCAL_THIRD, TRACK_PORTFOLIO, TRACKS, cityPath, type City, type Track } from "@/config/city-pages";
-import { NEXT_COHORT_ISO, NEXT_COHORT_LONG } from "@/config/cohort";
+import { cohortFor, NEW_YEAR_BATCH } from "@/config/new-year-batch";
+import { NewYearBanner } from "@/components/newyear/NewYearBatch";
 import { PROGRAM_PRICE, type FeeSlug } from "@/config/fees";
 import { PLACEMENT_URL } from "@/config/placement";
 import { site } from "@/config/site";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ track: st
     `${f.t.name} Training, Live Online from ${f.c.name} | Datamarcos`
   ];
   const title = titles[(f.ti + f.ci) % titles.length];
-  const description = `${f.t.name}: ${f.t.duration}, live online for learners in ${f.c.name}. Next cohort starts ${NEXT_COHORT_LONG}. Mentor-led classes, projects and placement support.`;
+  const description = `${f.t.name}: ${f.t.duration}, live online for learners in ${f.c.name}. Next cohort starts ${cohortFor(f.t.slug).long}${cohortFor(f.t.slug).newYear ? ` (${NEW_YEAR_BATCH.label})` : ""}. Mentor-led classes, projects and placement support.`;
   return {
     title,
     description,
@@ -56,10 +57,10 @@ function copy(t: Track, c: City, ti: number, ci: number) {
     `Live online ${t.name} program for ${c.name}`
   ][v];
   const intro = [
-    `If you live or work in ${c.name} and want to build job-ready skills in ${t.name}, you can join Datamarcos live online. Every class is taught live by mentors, so you ask questions in real time from home, the office or anywhere in ${c.short}. The next cohort starts on ${NEXT_COHORT_LONG}.`,
-    `Learners in ${c.name} join the same live online ${t.name} cohort as students across India. There is no commute and no classroom to travel to: you attend live sessions online, work on projects between classes and get mentor feedback. The program runs for ${t.duration}, and the next cohort starts on ${NEXT_COHORT_LONG}.`,
+    `If you live or work in ${c.name} and want to build job-ready skills in ${t.name}, you can join Datamarcos live online. Every class is taught live by mentors, so you ask questions in real time from home, the office or anywhere in ${c.short}. The next cohort starts on ${cohortFor(t.slug).long}.`,
+    `Learners in ${c.name} join the same live online ${t.name} cohort as students across India. There is no commute and no classroom to travel to: you attend live sessions online, work on projects between classes and get mentor feedback. The program runs for ${t.duration}, and the next cohort starts on ${cohortFor(t.slug).long}.`,
     `Datamarcos runs ${t.name} as a live online program, which means professionals in ${c.name} can study without relocating or travelling across the city. Sessions are mentor-led and interactive. ${c.angles[t.slug]}`,
-    `Looking for ${t.name} training while based in ${c.name}? Datamarcos teaches it live online, with mentors, labs and projects. It is built for ${t.audience}. The next cohort starts on ${NEXT_COHORT_LONG}.`,
+    `Looking for ${t.name} training while based in ${c.name}? Datamarcos teaches it live online, with mentors, labs and projects. It is built for ${t.audience}. The next cohort starts on ${cohortFor(t.slug).long}.`,
     `From ${c.name}, you can train for ${t.name} in live online classes with Datamarcos mentors. The format suits working professionals: ${t.timing.charAt(0).toLowerCase()}${t.timing.slice(1)} ${c.angles[t.slug]}`
   ][v];
   const why = [
@@ -71,7 +72,7 @@ function copy(t: Track, c: City, ti: number, ci: number) {
   ][(v + ci) % 5];
   const schedule = [
     `Batch timing for ${c.name} learners: ${t.timing} Because classes are online, learners across Indian time zones attend the same IST schedule.`,
-    `How the week looks: ${t.timing} Your counsellor confirms the exact session days and times for the ${NEXT_COHORT_LONG} cohort before you enrol.`,
+    `How the week looks: ${t.timing} Your counsellor confirms the exact session days and times for the ${cohortFor(t.slug).long} cohort before you enrol.`,
     `Timings are planned in IST for working professionals. ${t.timing}`
   ][(ti + ci) % 3];
   return { h1, intro, why, schedule };
@@ -82,7 +83,7 @@ function faqs(t: Track, c: City, ti: number, ci: number) {
     { q: [`Can I join ${t.name} from ${c.name}?`, `Is ${t.name} available to learners living in ${c.name}?`, `How do ${c.name} learners attend ${t.name}?`, `Can I take ${t.name} while working in ${c.name}?`, `Do ${c.name} students get live access to ${t.name}?`][ci], a: `Yes. ${t.name} is live online, so learners in ${c.name} attend the same live sessions as learners elsewhere in India. You need a laptop and a stable internet connection.` },
     { q: [`What are the class timings for learners in ${c.name}?`, `When are live sessions held for the ${c.name} batch?`, `Are ${t.name} classes scheduled after work hours in ${c.name}?`, `What does a typical week look like for a learner in ${c.name}?`, `How are session times set for ${c.name} learners?`][(ci + ti) % 5], a: `${t.timing} All times are in IST, which is the local time in ${c.short}.` },
     { q: `Is there a Datamarcos classroom or centre in ${c.name}?`, a: `No. The program is delivered live online for learners in ${c.name}. Datamarcos is based in Noida, and classes, labs and mentor sessions all run online.` },
-    { q: `When does the next ${t.name} cohort start?`, a: `The next cohort starts on ${NEXT_COHORT_LONG}.` },
+    { q: `When does the next ${t.name} cohort start?`, a: `The next cohort starts on ${cohortFor(t.slug).long}.` },
     { q: `What placement support do ${c.name} learners get?`, a: `Placement support includes portfolio projects, resume and LinkedIn reviews, mock interviews and CareerOS, which lists live AI and data openings and tracks your applications.` }
   ];
   const extra = [
@@ -91,7 +92,10 @@ function faqs(t: Track, c: City, ti: number, ci: number) {
     { q: `How long is the program?`, a: `${t.name} runs for ${t.duration}, live online.` }
   ];
   const rot = (ti + ci) % extra.length;
-  return [...base, extra[rot], extra[(rot + 1) % extra.length], ...CITY_LOCAL[c.slug].faqs];
+  const all = [...base, extra[rot], extra[(rot + 1) % extra.length], ...CITY_LOCAL[c.slug].faqs];
+  const co = cohortFor(t.slug);
+  // Hand-written city FAQs name the shared cohort date; swap it for the New Year batch on the two courses.
+  return co.newYear ? all.map((f) => ({ q: f.q, a: f.a.replaceAll("23 January 2027", co.long) })) : all;
 }
 
 export default async function CityCoursePage({ params }: { params: Promise<{ track: string; city: string }> }) {
@@ -121,7 +125,7 @@ export default async function CityCoursePage({ params }: { params: Promise<{ tra
       url,
       provider: { "@type": "Organization", name: "Datamarcos", url: "https://www.datamarcos.com" },
       inLanguage: "en-IN",
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", startDate: NEXT_COHORT_ISO }
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", startDate: cohortFor(t.slug).iso }
     },
     {
       "@context": "https://schema.org",
@@ -181,7 +185,7 @@ export default async function CityCoursePage({ params }: { params: Promise<{ tra
           <ul className="cp-facts">
             <li><Clock3 size={16} aria-hidden="true" /> {t.duration}</li>
             <li><Laptop size={16} aria-hidden="true" /> Live online</li>
-            <li><CalendarDays size={16} aria-hidden="true" /> Next cohort: {NEXT_COHORT_LONG}</li>
+            <li><CalendarDays size={16} aria-hidden="true" /> Next cohort: {cohortFor(t.slug).long}</li>
           </ul>
           <div className="cp-cta-row">
             <button type="button" className="cp-btn" data-dm-lead data-course={t.leadCourse} data-cta={source}>Book a free counselling call <ArrowRight size={16} aria-hidden="true" /></button>
@@ -190,12 +194,14 @@ export default async function CityCoursePage({ params }: { params: Promise<{ tra
         </div>
       </section>
 
+      {cohortFor(t.slug).newYear && <div className="container ny-wrap"><NewYearBanner slug={t.slug} ctaCourse={t.leadCourse} source={`${source}-banner`} /></div>}
+
       <div className="container cp-body">
         <div className="cp-main">
           <section className="cp-section" aria-labelledby="cp-schedule">
             <h2 id="cp-schedule">Live batch timing and start date</h2>
             <p>{text.schedule}</p>
-            <p>Next cohort starts: <strong>{NEXT_COHORT_LONG}</strong>.</p>
+            <p>Next cohort starts: <strong>{cohortFor(t.slug).long}</strong>.</p>
           </section>
 
           <section className="cp-section" aria-labelledby="cp-why">
@@ -240,7 +246,7 @@ export default async function CityCoursePage({ params }: { params: Promise<{ tra
 
           <section className="cp-section cp-final" aria-labelledby="cp-final">
             <h2 id="cp-final">Talk to an advisor about {t.name}</h2>
-            <p>Book a free counselling call to check fit, timings and placement support for the {NEXT_COHORT_LONG} cohort.</p>
+            <p>Book a free counselling call to check fit, timings and placement support for the {cohortFor(t.slug).long} cohort.</p>
             <button type="button" className="cp-btn" data-dm-lead data-course={t.leadCourse} data-cta={`${source}-end`}>Book a free counselling call <ArrowRight size={16} aria-hidden="true" /></button>
           </section>
         </div>

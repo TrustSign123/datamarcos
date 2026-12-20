@@ -1,4 +1,5 @@
 "use client";
+import { NewYearBadge } from "@/components/newyear/NewYearBatch";
 
 import Link from "next/link";
 import { ArrowRight, Bot, CalendarDays, Briefcase, ChevronRight, Database, PhoneCall, ShieldCheck, Sparkles, Star } from "lucide-react";
@@ -116,6 +117,7 @@ export function CoursesMegaMenu({ categories, featured, total, cohortLong, onNav
                   <span className="cmm-card-tag">{course.tag}</span>
                   <strong className="cmm-card-title">{course.title}</strong>
                   <span className="cmm-card-sum">{course.summary}</span>
+                  <NewYearBadge compact slug={course.slug} className="ny-card-badge" />
                   <Chips course={course} />
                   <ArrowRight size={16} className="cmm-card-arrow" aria-hidden="true" />
                 </Link>
@@ -126,6 +128,7 @@ export function CoursesMegaMenu({ categories, featured, total, cohortLong, onNav
               <strong>{featured.title}</strong>
               <span className="cmm-feature-sum">{featured.summary}</span>
               <span className="cmm-feature-meta">{featured.duration} · {featured.level}</span>
+              <NewYearBadge compact slug={featured.slug} className="ny-card-badge" />
               <span className="cmm-feature-cta">Explore program <ArrowRight size={15} aria-hidden="true" /></span>
             </Link>
           </div>
@@ -166,6 +169,7 @@ export function CoursesMobileMenu({ categories, cohortLong, onNavigate }: Omit<P
           <Link key={course.slug} href={course.href} className="cmm-m-card" onClick={onNavigate}>
             <span className="cmm-card-tag">{course.tag}</span>
             <strong>{course.title}</strong>
+            <NewYearBadge compact slug={course.slug} className="ny-card-badge" />
             <Chips course={course} />
           </Link>
         ))}

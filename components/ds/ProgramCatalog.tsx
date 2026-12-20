@@ -1,4 +1,5 @@
 "use client";
+import { NewYearBadge } from "@/components/newyear/NewYearBatch";
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -105,6 +106,7 @@ function FlagshipCard({ p, ctaPrefix, index }: { p: CatalogItem; ctaPrefix: stri
           <span className="ds-fcard-badge"><Star size={11} aria-hidden="true" /> Flagship</span>
         </div>
         <span className="ds-fcard-kicker">{p.tag}</span>
+        <NewYearBadge slug={p.slug} className="ny-card-badge" />
         <h4><Link href={href}>{p.title}</Link></h4>
         <span className="ds-fcard-meta"><span><Clock3 size={13} aria-hidden="true" /> {p.duration}</span><em><BadgeCheck size={13} aria-hidden="true" /> Job-ready</em></span>
       </div>

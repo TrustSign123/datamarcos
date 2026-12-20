@@ -1,3 +1,4 @@
+import { cohortFor, NEW_YEAR_BATCH } from "@/config/new-year-batch";
 import { ArrowRight, Award, BadgeCheck, BookOpen, CalendarClock, FolderKanban, GraduationCap, Users } from "lucide-react";
 import {
   PLACEMENT_READY_BADGES,
@@ -63,7 +64,7 @@ export function PlacementReadySection({ slug, course, ctaPrefix }: SectionProps)
             </ul>
             <div className="ds-pr-actions">
               <EnrollCta course={lead} ctaPrefix={ctaPrefix} />
-              <span className="ds-pr-cohort"><CalendarClock size={15} aria-hidden="true" /> {PLACEMENT_READY_COHORT}</span>
+              <span className="ds-pr-cohort"><CalendarClock size={15} aria-hidden="true" /> {cohortFor(slug).newYear ? `${NEW_YEAR_BATCH.label} · Starts ${cohortFor(slug).short}` : PLACEMENT_READY_COHORT}</span>
             </div>
             <p className="ds-pr-note">{PLACEMENT_READY_NOTE}</p>
           </div>

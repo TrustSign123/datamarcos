@@ -39,7 +39,8 @@ import {
 } from "simple-icons";
 import type { LucideIcon } from "lucide-react";
 import { site } from "@/config/site";
-import { NEXT_COHORT_ISO, NEXT_COHORT_LONG, NEXT_COHORT_STARTS } from "@/config/cohort";
+import { cohortFor } from "@/config/new-year-batch";
+import { NewYearBanner } from "@/components/newyear/NewYearBatch";
 import { APPLY_FEE_INTRO, faqsWithProgramFees } from "@/config/fees";
 import { faqsForJsonLd, faqsForMarket, faqsPointingToFees, isIndiaMarket } from "@/lib/geo";
 import { brochureHrefForMarket } from "@/config/lead";
@@ -54,6 +55,7 @@ const OG_TITLE = "Forward Deployed Engineer (FDE) Course, Live Online | Datamarc
 const OG_DESCRIPTION = "Ship AI into real enterprises. 22 weeks, 170+ live hours, 4 client-style engagements, mentor-led.";
 
 const FDE_DESCRIPTION = "Live 22-week Forward Deployed Engineer (FDE) course for working engineers. Ship 4 client-style AI deployments: RAG, agents, MCP, security and LLMOps. Live online, learn from anywhere.";
+
 
 export const metadata: Metadata = {
   title: "Forward Deployed Engineer (FDE) Course Online | Datamarcos",
@@ -80,8 +82,8 @@ const nav: FdeNavItem[] = [
 
 
 const successTitle = "Thanks{first}! Request received.";
-const successBodyIn = `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG}, EMI options and scholarships. Meanwhile, the brochure has the full 22-week roadmap.`;
-const successBodyIntl = `A Datamarcos counsellor will call you about program fit, the cohort starting ${NEXT_COHORT_LONG}, fees and scholarships. Meanwhile, the brochure has the full 22-week roadmap.`;
+const successBodyIn = `A Datamarcos counsellor will call you about program fit, the cohort starting ${cohortFor("forward-deployed-ai-engineer").long}, EMI options and scholarships. Meanwhile, the brochure has the full 22-week roadmap.`;
+const successBodyIntl = `A Datamarcos counsellor will call you about program fit, the cohort starting ${cohortFor("forward-deployed-ai-engineer").long}, fees and scholarships. Meanwhile, the brochure has the full 22-week roadmap.`;
 
 const lifecycle: { icon: LucideIcon; step: string; body: string }[] = [
   { icon: Compass, step: "Discover", body: "Sit with stakeholders, map the real problem and define success." },
@@ -196,7 +198,7 @@ function jsonLdFor(faqs: typeof fdeFaqs) {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",
-      startDate: NEXT_COHORT_ISO,
+      startDate: cohortFor("forward-deployed-ai-engineer").iso,
       location: { "@type": "VirtualLocation", url: URL },
       courseWorkload: "PT170H",
       courseSchedule: { "@type": "Schedule", repeatFrequency: "P1W", repeatCount: 22 },
@@ -285,7 +287,7 @@ export default async function ForwardDeployedAIEngineerPage() {
                 <li aria-current="page">Forward Deployed AI Engineer</li>
               </ol>
             </nav>
-            <p className="ds-kicker"><span className="ds-dot" aria-hidden="true" /> FDE course · Live online · {NEXT_COHORT_STARTS}</p>
+            <p className="ds-kicker"><span className="ds-dot" aria-hidden="true" /> FDE course · Live online · {cohortFor("forward-deployed-ai-engineer").starts}</p>
             <h1 id="fx-title">Forward Deployed Engineer Course: <span>become the AI engineer companies send in.</span></h1>
             <p className="ds-lead"><span className="ds-lead-long">Don’t fear AI. Learn to deploy it. Turn your Java, backend, data, DevOps or Python experience into one of AI’s fastest-growing roles: scope a real customer problem, ship a secure AI system and own the result.</span><span className="ds-lead-short">Don’t fear AI. Learn to deploy it, from your Java, backend, data, DevOps or Python base.</span></p>
             <div className="ds-actions">
@@ -315,10 +317,12 @@ export default async function ForwardDeployedAIEngineerPage() {
             <div><dt>Live learning</dt><dd>170+ hours</dd></div>
             <div><dt>Client-style engagements</dt><dd>4</dd></div>
             <div><dt>Weekly time</dt><dd>10–14 hrs</dd></div>
-            <div><dt>Next cohort</dt><dd>{NEXT_COHORT_LONG}</dd></div>
+            <div><dt>Next cohort</dt><dd>{cohortFor("forward-deployed-ai-engineer").long}</dd></div>
           </dl>
         </div>
       </section>
+
+      {cohortFor("forward-deployed-ai-engineer").newYear && <div className="ds-wrap ny-wrap"><NewYearBanner slug="forward-deployed-ai-engineer" ctaCourse={FDE_COURSE} source="FDE hero" /></div>}
 
       <FdeSectionNav items={nav} course={FDE_COURSE} />
 
@@ -619,7 +623,7 @@ export default async function ForwardDeployedAIEngineerPage() {
           <div>
             <p className="ds-eyebrow ds-eyebrow-light">Application-based · small cohorts</p>
             <h2 id="fx-apply-title">Be the engineer <em>they send in.</em></h2>
-            <p>Share a few details. A counsellor will talk through your fit, the {NEXT_COHORT_LONG} cohort, {india ? "EMI options" : "fees"} and scholarships. No pressure, no spam.</p>
+            <p>Share a few details. A counsellor will talk through your fit, the {cohortFor("forward-deployed-ai-engineer").long} cohort, {india ? "EMI options" : "fees"} and scholarships. No pressure, no spam.</p>
             <ul className="ds-apply-list">
               <li><Rocket size={17} aria-hidden="true" /> 4 client-style engagements, deployed and portfolio-ready</li>
               <li><UsersRound size={17} aria-hidden="true" /> 170+ live hours with mentor Deepesh Mishra</li>
