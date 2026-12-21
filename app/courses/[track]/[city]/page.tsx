@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, Clock3, Laptop, MapPin } from "lucide-react";
 import { CITIES, CITY_LOCAL, CITY_LOCAL_EXTRA, CITY_LOCAL_THIRD, TRACK_PORTFOLIO, TRACKS, cityPath, type City, type Track } from "@/config/city-pages";
+import { NEXT_COHORT_LONG } from "@/config/cohort";
 import { cohortFor, NEW_YEAR_BATCH } from "@/config/new-year-batch";
 import { NewYearBanner } from "@/components/newyear/NewYearBatch";
 import { PROGRAM_PRICE, type FeeSlug } from "@/config/fees";
@@ -95,7 +96,7 @@ function faqs(t: Track, c: City, ti: number, ci: number) {
   const all = [...base, extra[rot], extra[(rot + 1) % extra.length], ...CITY_LOCAL[c.slug].faqs];
   const co = cohortFor(t.slug);
   // Hand-written city FAQs name the shared cohort date; swap it for the New Year batch on the two courses.
-  return co.newYear ? all.map((f) => ({ q: f.q, a: f.a.replaceAll("23 January 2027", co.long) })) : all;
+  return co.newYear ? all.map((f) => ({ q: f.q, a: f.a.replaceAll(NEXT_COHORT_LONG, co.long) })) : all;
 }
 
 export default async function CityCoursePage({ params }: { params: Promise<{ track: string; city: string }> }) {

@@ -2,22 +2,22 @@ import { NEXT_COHORT_ISO, NEXT_COHORT_LONG, NEXT_COHORT_SHORT } from "@/config/c
 
 /**
  * TEMPORARY: "New Year Career Transformation Batch" for Forward Deployed AI Engineer and
- * Generative AI & Agentic AI Engineer only (Deepesh, 21 Dec 2026). Starts 2 January 2027.
+ * Generative AI & Agentic AI Engineer only (Deepesh, 21 Dec 2026). Moved to 6 January 2027 (Deepesh, 21 Dec 2026, 11:22 IST).
  *
  * To turn it off: set `enabled: false` below and deploy. It also switches itself off at
- * NEW_YEAR_BATCH.endsAtIso (start of 3 Jan 2027 IST), after which every page falls back to the
+ * NEW_YEAR_BATCH.endsAtIso (start of 7 Jan 2027 IST), after which every page falls back to the
  * Pages are rendered per request (root layout is force-dynamic), so the switch-over is immediate.
  */
 export const NEW_YEAR_BATCH = {
   enabled: true,
-  iso: "2027-01-02",
-  short: "2 Jan 2027",
-  long: "2 January 2027",
+  iso: "2027-01-06",
+  short: "6 Jan 2027",
+  long: "6 January 2027",
   label: "New Year Career Transformation Batch",
-  /** Batch start, 00:00 IST on 2 Jan 2027 (used by the countdown). */
-  startsAtIso: "2027-01-02T00:00:00+05:30",
-  /** Offer ends at the start of 3 Jan 2027 IST. */
-  endsAtIso: "2027-01-03T00:00:00+05:30",
+  /** Batch start, 00:00 IST on 6 Jan 2027 (used by the countdown). */
+  startsAtIso: "2027-01-06T00:00:00+05:30",
+  /** Offer ends at the start of 7 Jan 2027 IST. */
+  endsAtIso: "2027-01-07T00:00:00+05:30",
   slugs: ["forward-deployed-ai-engineer", "genai-agentic-ai-engineer"] as readonly string[]
 };
 
@@ -31,7 +31,7 @@ export function isNewYearCourse(slug: string | undefined | null): boolean {
 
 export type CohortInfo = { newYear: boolean; iso: string; short: string; long: string; starts: string; card: string };
 
-/** Cohort date for a course slug: the New Year batch for the two courses while active, else 23 Jan 2027. */
+/** Cohort date for a course slug: the New Year batch for the two courses while active, else the shared date in config/cohort.ts (6 Jan 2027). */
 export function cohortFor(slug: string | undefined | null, now: number = Date.now()): CohortInfo {
   if (isNewYearCourse(slug) && isNewYearBatchActive(now)) {
     return {
