@@ -12,6 +12,7 @@ import { VslPlayer } from "@/components/home-preview/VslPlayer";
 import { HeroLeadForm } from "@/components/home-preview/HeroLeadForm";
 import { MobileBar } from "@/components/home-preview/MobileBar";
 import { LearnerVideoStrip } from "@/components/home/LearnerVideoStrip";
+import { PressCoverage, PressLine } from "@/components/ds/PressCoverage";
 import { ProgramCatalog } from "@/components/ds/ProgramCatalog";
 import { LogoMarquee } from "@/components/ds/LogoMarquee";
 import { StoryCard } from "@/components/ds/StoryCard";
@@ -255,6 +256,9 @@ export default async function Home() {
         <div className="hp-wrap"><LogoMarquee /></div>
       </section>
 
+      {/* 3b. MEDIA COVERAGE (Deepesh, 22 Dec 2026): ANI, The Tribune, Lokmat Times */}
+      <PressCoverage />
+
       {/* 4. STUDENTS: career transformation portrait cards */}
       <section className="hp-sec hp-students" id="learners" aria-labelledby="hp-students-title">
         <div className="hp-wrap">
@@ -352,6 +356,7 @@ export default async function Home() {
       <section className="hp-sec hp-soft" aria-labelledby="hp-mentor-title">
         <div className="hp-wrap">
           <Head id="hp-mentor-title" eyebrow="Instructors & mentors" title={<>Learn from <em>practitioners.</em></>} />
+          <PressLine />
           <TrainerCards />
         </div>
       </section>
