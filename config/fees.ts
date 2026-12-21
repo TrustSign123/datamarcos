@@ -21,25 +21,25 @@ export const PROGRAM_PRICE = {
   "forward-deployed-ai-engineer": {
     title: "Forward Deployed AI Engineer",
     leadCourse: "Forward Deployed AI Engineer",
-    inr: 70_000,
+    inr: 85_000,
     usd: 1_900
   },
   "genai-agentic-ai-engineer": {
     title: "Generative AI & Agentic AI Engineer",
     leadCourse: "Generative AI & Agentic AI Engineer",
-    inr: 60_000,
+    inr: 80_000,
     usd: 1_500
   },
   "advance-data-engineering-genai": {
     title: "Advance Data Engineering with Applied GenAI & Agentic AI",
     leadCourse: "Advance Data Engineering with Applied GenAI & Agentic AI",
-    inr: 60_000,
+    inr: 85_000,
     usd: 1_400
   },
   "applied-agentic-ai-certification": {
     title: "Applied Agentic AI",
     leadCourse: "Applied Agentic AI",
-    inr: 40_000,
+    inr: 65_000,
     usd: 900
   },
   "data-science-ai-genai": {
