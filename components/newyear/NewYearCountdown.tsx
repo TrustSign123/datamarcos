@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** Live countdown to the batch start (2 Jan 2027, 00:00 IST). Renders nothing once the start has passed. */
+/** Live countdown to the batch start (6 Jan 2027, 00:00 IST). Renders nothing once the start has passed. */
 export function NewYearCountdown({ targetIso }: { targetIso: string }) {
   const target = Date.parse(targetIso);
   const [left, setLeft] = useState<number | null>(null);

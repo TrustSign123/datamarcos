@@ -349,7 +349,7 @@ export const CITY_LOCAL: Record<CitySlug, { study: Record<TrackSlug, string>; fa
       "cybersecurity-with-ai": "Practise every lab yourself rather than watching. Tools such as Wireshark, Burp Suite and Wazuh appear in hands-on work, and being able to explain what you found matters in interviews."
     },
     faqs: [
-      { q: "Are weekend batches available for Pune learners?", a: "Batch options depend on the program. Cybersecurity with AI offers evening and weekend batch options, and Advance Data Engineering runs on weekends or evenings. The counsellor confirms the options for the 23 January 2027 cohort." },
+      { q: "Are weekend batches available for Pune learners?", a: "Batch options depend on the program. Cybersecurity with AI offers evening and weekend batch options, and Advance Data Engineering runs on weekends or evenings. The counsellor confirms the options for the 6 January 2027 cohort." },
       { q: "Is the course only for people working in Pune IT parks?", a: "No. It is open to learners in Pune and anywhere else, including students and career switchers who meet the program's prerequisites." }
     ]
   },

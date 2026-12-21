@@ -6,8 +6,8 @@ import "./new-year-batch.css";
 export const NEW_YEAR_COPY = {
   badge: NEW_YEAR_BATCH.label,
   headline: "Start 2027 as an AI engineer.",
-  subline: `${NEW_YEAR_BATCH.label} for Forward Deployed AI Engineer and Generative AI & Agentic AI Engineer starts 2 Jan 2027. Begin the new year building real AI systems with live mentors.`,
-  short: `${NEW_YEAR_BATCH.label} · Starts 2 Jan 2027`
+  subline: `${NEW_YEAR_BATCH.label} for Forward Deployed AI Engineer and Generative AI & Agentic AI Engineer starts ${NEW_YEAR_BATCH.short}. Begin the new year building real AI systems with live mentors.`,
+  short: `${NEW_YEAR_BATCH.label} · Starts ${NEW_YEAR_BATCH.short}`
 };
 
 /** Small ribbon for cards of the two courses. Renders nothing when the offer is off. */
