@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Vector Databases for RAG: How They Work and How to Choose One (2026)",
   "description": "How vector databases work in RAG, how pgvector, Chroma, Qdrant and platform search differ, and how to choose one using filtering, hybrid search and scale.",
   "datePublished": "2026-12-18",
-  "dateModified": "2026-12-18",
-  "lastReviewed": "2026-12-18",
+  "dateModified": "2026-12-22",
+  "lastReviewed": "2026-12-22",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -326,6 +326,10 @@ export const guide: Guide = {
     {
       "q": "Are vector databases a security risk?",
       "a": "They can be if they are not governed. OWASP lists vector and embedding weaknesses among its Top 10 LLM risks for 2026. Control who can add or change documents, enforce permission filters during retrieval, and delete vectors when source content is removed. Treat retrieved text as untrusted input to the model."
+    },
+    {
+      "q": "Do I need a separate vector database for RAG if I already have a lakehouse?",
+      "a": "Not necessarily. If your documents and permissions already live in lakehouse tables, a built-in index can be enough. Databricks AI Search, for example, builds an index from a Delta Lake table and can sync when it changes, with vector, keyword and hybrid search. A separate vector database suits specialised retrieval needs, very high query traffic, or data outside the lakehouse."
     }
   ],
   "sources": [

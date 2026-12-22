@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions",
   "description": "How to make AI agents wait for human approval before sensitive actions: which platforms support it (LangGraph, n8n, CrewAI, OpenAI Agents SDK, ADK) and tested code.",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-18",
-  "lastReviewed": "2026-12-18",
+  "dateModified": "2026-12-22",
+  "lastReviewed": "2026-12-22",
   "ogImage": "/images/guides/hitl-approval-flow-og.webp",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
@@ -424,6 +424,18 @@ export const guide: Guide = {
     {
       "q": "How do you assign human owners to AI agents?",
       "a": "Assign every production AI agent a named business owner (accountable for workflow policy and approval thresholds) and a technical owner (accountable for reliability, evaluations, and incident response). Map each high-risk tool action to an RBAC approver group with SLA escalation and audit logging so no sensitive write executes without clear human accountability."
+    },
+    {
+      "q": "How do I add human-in-the-loop approval steps to an AI agent workflow?",
+      "a": "Mark which tool actions are sensitive, then pause the workflow before each one and send the proposed action and its details to a reviewer. Save the workflow state while it waits, resume only after an explicit approval, stop or reroute on rejection, and log the decision. LangGraph supports this pattern with interrupts that persist state until execution resumes."
+    },
+    {
+      "q": "Which AI agent frameworks support human-in-the-loop approvals?",
+      "a": "LangGraph is one documented example: its interrupts pause graph execution at chosen points, save state through its persistence layer, and wait for external input before continuing, which supports approval steps. When comparing frameworks, check for durable pauses, the ability to edit or reject a pending action, resuming from saved state, and audit logs of each decision."
+    },
+    {
+      "q": "Does Auth0 support human-in-the-loop approvals, and how do I implement them?",
+      "a": "Yes. Auth0 asynchronous authorization gives AI agents a human-in-the-loop approval step using Client-Initiated Backchannel Authentication (CIBA). Your agent's backend sends a request to the `/bc-authorize` endpoint, optionally with Rich Authorization Requests details describing the action, receives an `auth_req_id`, and polls `/token`. The user approves or denies on a trusted device, and tokens are issued only after approval."
     }
   ],
   "sources": [

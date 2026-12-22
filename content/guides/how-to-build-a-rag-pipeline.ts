@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "How to Build a RAG Pipeline: A Step-by-Step Guide with Python Code",
   "description": "Build a RAG pipeline step by step: load, chunk, index, retrieve, prompt, generate and evaluate. Runnable Python code, architecture choices and common mistakes.",
   "datePublished": "2026-11-17",
-  "dateModified": "2026-12-01",
-  "lastReviewed": "2026-12-01",
+  "dateModified": "2026-12-22",
+  "lastReviewed": "2026-12-22",
   "ogImage": "/images/guides/rag-pipeline-steps-og.webp",
   "howTo": {
     "steps": [
@@ -410,6 +410,10 @@ export const guide: Guide = {
     {
       "q": "How do I evaluate a RAG pipeline?",
       "a": "Build a test set of real questions with the source passage that should answer each one. Measure retrieval (is the right chunk in the top results?) separately from generation (is the answer supported and relevant?). Tools such as Ragas offer metrics like context precision, context recall and faithfulness."
+    },
+    {
+      "q": "What is an agentic knowledge base and how does it differ from a standard one?",
+      "a": "A standard knowledge base stores documents that people search or that a RAG pipeline retrieves once per question. An agentic knowledge base is used by an AI agent that decides when to search, rewrites queries, searches again across sources, and checks whether the results answer the question. The content can be the same; the difference is the active, multi-step retrieval."
     }
   ],
   "sources": [
