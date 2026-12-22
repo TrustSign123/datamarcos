@@ -51,7 +51,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     ? {
         "@type": "Person", "@id": `${site.url}/#deepesh-mishra`, name: guide.authorPerson.name,
         // Batches 12-13: spell out the author Person (jobTitle, worksFor) on the guides added in those batches.
-        ...(["how-to-become-a-forward-deployed-engineer", "agentic-ai-in-data-engineering", "vector-databases-for-rag", "data-engineer-interview-questions", "ai-agent-security", "generative-ai-engineer-roadmap", "how-to-build-an-ai-agent", "multi-agent-system-architecture", "langchain-vs-langgraph", "what-is-llmops", "generative-ai-interview-questions", "corporate-ai-training-for-employees"].includes(guide.slug)
+        ...(["how-to-become-a-forward-deployed-engineer", "agentic-ai-in-data-engineering", "vector-databases-for-rag", "data-engineer-interview-questions", "ai-agent-security", "generative-ai-engineer-roadmap", "how-to-build-an-ai-agent", "multi-agent-system-architecture", "langchain-vs-langgraph", "what-is-llmops", "generative-ai-interview-questions", "corporate-ai-training-for-employees", "pyspark-for-data-engineers", "mcp-vs-api-vs-rag"].includes(guide.slug)
           ? { jobTitle: guide.authorPerson.jobTitle, worksFor: { "@type": "Organization", "@id": ORG_ID, name: site.name } }
           : {})
       }
