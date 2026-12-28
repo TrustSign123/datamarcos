@@ -11,6 +11,7 @@ const LAST_UPDATED = new Date("2026-10-26");
 
 const pages: { path: string; priority: number; lastModified?: string }[] = [
   { path: "", priority: 1 },
+  { path: "/ai-career-webinar", priority: 0.7, lastModified: "2026-12-28" },
   { path: "/programs/genai-agentic-ai-engineer", priority: 0.9 },
   { path: "/programs/advance-data-engineering-genai", priority: 0.9 },
   { path: "/programs/applied-agentic-ai-certification", priority: 0.9 },

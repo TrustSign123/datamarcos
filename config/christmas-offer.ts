@@ -17,7 +17,7 @@ export const CHRISTMAS_OFFER = {
   /** sessionStorage key: the popup shows once per browser tab session. */
   sessionKey: "dm_christmas_offer_seen",
   /** Routes where the popup is not shown (the authenticated learner hub, as with the earlier offer popup). */
-  hiddenPathPrefixes: ["/lms"]
+  hiddenPathPrefixes: ["/lms", "/ai-career-webinar"]
 } as const;
 
 export const CHRISTMAS_WHATSAPP_URL =
