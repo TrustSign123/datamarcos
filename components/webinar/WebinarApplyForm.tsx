@@ -121,6 +121,7 @@ export function WebinarApplyForm({ initialClosed }: { initialClosed: boolean }) 
         <CheckCircle2 size={36} aria-hidden="true" />
         <h2>Application received</h2>
         <p>Application received. Our team will review your profile and shortlisted candidates will receive an exclusive invitation by email/WhatsApp.</p>
+        <p className="wb-success-perks">If shortlisted, you also get a free 1:1 career counselling call worth ₹3,000, the AI / FDE career blueprint and a step-by-step learning roadmap.</p>
       </div>
     );
   }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, CalendarDays, Check, Lock, Radio, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Gift, Lock, Map, PhoneCall, Radio, Users } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
 import { WEBINAR, webinarClosed } from "@/config/webinar";
@@ -80,6 +80,16 @@ export default function AiCareerWebinarPage() {
               {closed ? "Applications closed." : <><span className="wb-dot" aria-hidden="true" /> Applications open, only {WEBINAR.seats} professionals will be shortlisted.</>}
             </p>
             <a className="wb-btn wb-hero-cta" href="#apply">Apply for consideration <ArrowRight size={18} aria-hidden="true" /></a>
+            <aside className="wb-perks" aria-labelledby="wb-perks-title">
+              <p className="wb-perks-kicker"><Gift size={15} aria-hidden="true" /> For shortlisted professionals</p>
+              <h2 id="wb-perks-title">Shortlisted? Here&apos;s what you get, free.</h2>
+              <ul>
+                <li><span className="wb-perk-ic"><PhoneCall size={18} aria-hidden="true" /></span><span><b>Free 1:1 career counselling call</b> <em className="wb-perk-worth">worth ₹3,000</em>, for eligible professionals.</span></li>
+                <li><span className="wb-perk-ic"><Map size={18} aria-hidden="true" /></span><span><b>Free AI / Forward Deployed Engineer career blueprint</b>, shared after the session.</span></li>
+                <li><span className="wb-perk-ic"><Check size={18} aria-hidden="true" /></span><span><b>A step-by-step learning roadmap</b> from where you are to an FDE role, shared after the session.</span></li>
+              </ul>
+              <p className="wb-perks-note">Only for the {WEBINAR.seats} shortlisted professionals. Applying does not mean you are selected.</p>
+            </aside>
           </div>
           <div className="wb-hero-form" id="apply">
             <WebinarApplyForm initialClosed={closed} />
@@ -161,6 +171,7 @@ export default function AiCareerWebinarPage() {
         <div className="wb-wrap wb-narrow">
           <h2 id="wb-close-title">Don&apos;t just watch the AI revolution unfold. <em>Position yourself to be part of it.</em></h2>
           <p>{WEBINAR.seats} professionals. One exclusive mentorship experience. Your next career move starts here.</p>
+          <p className="wb-close-perks">Shortlisted professionals get a free counselling call worth ₹3,000, the career blueprint and a step-by-step learning roadmap.</p>
           <a className="wb-btn wb-btn-light" href="#apply">{closed ? "Applications closed" : "Apply for consideration"} <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </section>
