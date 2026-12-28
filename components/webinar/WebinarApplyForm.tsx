@@ -198,7 +198,7 @@ export function WebinarApplyForm({ initialClosed }: { initialClosed: boolean }) 
         {err("cv")}
       </div>
       <div className="wb-field" data-field="aspiration">
-        <label htmlFor="wb-aspiration">What is your AI career aspiration? Why do you want to become a Forward Deployed Engineer?</label>
+        <label htmlFor="wb-aspiration">What are your career aspirations, and how do you see AI contributing to your professional growth?</label>
         <textarea id="wb-aspiration" name="aspiration" rows={5} onChange={(e) => { setAspirationLen(e.currentTarget.value.trim().length); clear("aspiration"); }} aria-invalid={!!errors.aspiration} />
         <p className={`wb-hint${aspirationLen >= WEBINAR.aspirationMinChars ? " ok" : ""}`} aria-live="polite">
           {aspirationLen >= WEBINAR.aspirationMinChars ? `✓ ${aspirationLen} characters` : `${aspirationLen} / ${WEBINAR.aspirationMinChars} characters minimum`}
