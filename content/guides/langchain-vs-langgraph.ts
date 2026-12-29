@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "LangChain vs LangGraph: Differences, Examples and When to Use Each (2026)",
   "description": "LangChain vs LangGraph explained simply: what each does, how they differ in control flow, state and loops, when to use each, and how they work together.",
   "datePublished": "2026-12-18",
-  "dateModified": "2026-12-18",
-  "lastReviewed": "2026-12-18",
+  "dateModified": "2026-12-22",
+  "lastReviewed": "2026-12-22",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -335,6 +335,10 @@ export const guide: Guide = {
     {
       "q": "Where does LangSmith fit compared with LangChain and LangGraph?",
       "a": "LangSmith is a platform for tracing, evaluation, prompts and deployment across frameworks. LangChain and LangGraph are frameworks for building agents and workflows, so LangSmith complements them rather than replacing either."
+    },
+    {
+      "q": "What is LangChain and LangGraph?",
+      "a": "LangChain is an agent framework that provides a configurable agent harness, combining a model, tools, a prompt and middleware into a standard agent loop. LangGraph is a lower-level orchestration framework and runtime for long-running, stateful agents, where you define workflows as graphs of state, nodes and edges, with durable execution, streaming and human-in-the-loop support."
     }
   ],
   "sources": [

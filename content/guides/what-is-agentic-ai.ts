@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "What Is Agentic AI? A Practical Explanation for Engineers",
   "description": "A clear, engineer-friendly explanation of agentic AI: how agents plan, use tools and act, how this differs from generative AI, and how real agentic systems are built.",
   "datePublished": "2026-11-06",
-  "dateModified": "2026-12-18",
-  "lastReviewed": "2026-12-18",
+  "dateModified": "2026-12-22",
+  "lastReviewed": "2026-12-22",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -311,6 +311,14 @@ export const guide: Guide = {
     {
       "q": "How is agentic AI different from earlier forms of AI?",
       "a": "Traditional machine learning predicts or classifies from fixed inputs, and standard generative AI produces a single response to a prompt. Agentic AI adds a goal-directed loop: it breaks a task into steps, calls external tools or APIs, checks intermediate results against memory or rules, and adapts until the objective is complete or escalated."
+    },
+    {
+      "q": "What does \"agentic\" mean in AI?",
+      "a": "\"Agentic\" describes AI that pursues a goal through several steps rather than only answering one prompt. An agentic system plans actions, calls tools or APIs, checks the results, and decides what to do next until the task is finished or handed to a person. Its autonomy depends on the permissions and approval rules around it."
+    },
+    {
+      "q": "Are agentic AI systems the same as LLMs?",
+      "a": "No. A large language model (LLM) generates text or chooses tool calls from its input. An agentic AI system usually uses an LLM as its reasoning component, but adds a loop, tools, memory, orchestration and guardrails so it can act across steps. The LLM is one part of an agentic system, not the whole system."
     }
   ],
   "sources": [
