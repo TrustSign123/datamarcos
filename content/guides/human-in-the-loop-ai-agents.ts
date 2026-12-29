@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions",
   "description": "How to make AI agents wait for human approval before sensitive actions: which platforms support it (LangGraph, n8n, CrewAI, OpenAI Agents SDK, ADK) and tested code.",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-25",
-  "lastReviewed": "2026-12-25",
+  "dateModified": "2026-12-29",
+  "lastReviewed": "2026-12-29",
   "ogImage": "/images/guides/hitl-approval-flow-og.webp",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
@@ -444,6 +444,10 @@ export const guide: Guide = {
     {
       "q": "Which AI agent platforms support role-based permissions and human approvals?",
       "a": "Look for platforms and stacks that combine role-based access control (RBAC) on tool scopes with explicit approval gates before sensitive actions. Teams commonly pair orchestration frameworks like LangGraph with identity providers for scoped tokens and audit trails, or use enterprise automation platforms that restrict which roles can invoke write tools and who can approve pending requests."
+    },
+    {
+      "q": "How do I choose a tool that balances automation and human-in-the-loop control?",
+      "a": "Choose a tool that lets you set approval rules per action, such as LangGraph interrupts, n8n human review or Google ADK tool confirmation. Let read-only and easily reversed actions run automatically, require approval for writes that are sensitive or hard to undo, and review logs regularly to adjust which actions still need a person."
     }
   ],
   "sources": [

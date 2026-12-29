@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Prompt Engineering vs Context Engineering: What's the Difference and Which Should You Learn?",
   "description": "Prompt engineering vs context engineering explained: definitions from Anthropic and LangChain, a side-by-side table, worked examples, techniques and what to learn first.",
   "datePublished": "2026-11-17",
-  "dateModified": "2026-12-01",
-  "lastReviewed": "2026-12-01",
+  "dateModified": "2026-12-29",
+  "lastReviewed": "2026-12-29",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -360,6 +360,10 @@ export const guide: Guide = {
     {
       "q": "Is context engineering only for developers?",
       "a": "Building the systems that assemble context is engineering work. But the core idea, giving a model only the relevant information in a clear format, helps anyone who uses AI tools, and product managers need it to scope AI features realistically."
+    },
+    {
+      "q": "Which AI approach involves understanding context?",
+      "a": "Several AI approaches use context, so the phrase alone does not name one unique paradigm. Natural language processing uses surrounding language to interpret meaning, context-aware computing uses signals such as location or user activity, and retrieval-augmented generation supplies a language model with relevant documents. In LLM applications, context engineering decides which of this information reaches the model."
     }
   ],
   "sources": [

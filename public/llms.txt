@@ -35,6 +35,7 @@ Datamarcos runs live, mentor-led online programs led by founder Deepesh Mishra, 
 - [How to Build an AI Agent: A Step-by-Step Guide for Beginners (2026)](https://www.datamarcos.com/guides/how-to-build-an-ai-agent)
 - [Multi-Agent System Architecture: Design Patterns, Trade-offs and Examples (2026)](https://www.datamarcos.com/guides/multi-agent-system-architecture)
 - [LangChain vs LangGraph: Differences, Examples and When to Use Each (2026)](https://www.datamarcos.com/guides/langchain-vs-langgraph)
+- [LangGraph vs Google ADK: Differences, Python Examples and Which to Choose (2026)](https://www.datamarcos.com/guides/langgraph-vs-google-adk)
 - [How to Build an MCP Server: A Step-by-Step Beginner's Guide](https://www.datamarcos.com/guides/how-to-build-an-mcp-server)
 - [RAG vs Fine-Tuning: When to Use Each](https://www.datamarcos.com/guides/rag-vs-fine-tuning)
 - [How to Build a RAG Pipeline: A Step-by-Step Guide with Python Code](https://www.datamarcos.com/guides/how-to-build-a-rag-pipeline)

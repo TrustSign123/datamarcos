@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Agentic AI in Data Engineering: Production Use Cases, Architecture and Skills (2026)",
   "description": "What agentic AI in data engineering means in 2026: real pipeline use cases, dbt and Spark workflows, human-in-the-loop guardrails, runnable Python code, and skills.",
   "datePublished": "2026-12-18",
-  "dateModified": "2026-12-25",
-  "lastReviewed": "2026-12-25",
+  "dateModified": "2026-12-29",
+  "lastReviewed": "2026-12-29",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -225,6 +225,10 @@ export const guide: Guide = {
     {
       "q": "What is autonomous data engineering, and is it ready for production?",
       "a": "Autonomous data engineering uses AI agents to monitor pipelines, triage schema or freshness failures, draft SQL or PySpark fixes, and propose pull requests. It is ready for bounded production use when paired with read-only diagnostics, staging tests, and human approval before deploying changes. Fully unattended writes to production tables remain risky without strict governance."
+    },
+    {
+      "q": "Which platforms support a human review step before incoming data is committed?",
+      "a": "You can build this with LangGraph interrupts, which pause a workflow, or n8n, which supports human review before a tool runs. Land incoming records in a staging table, run automated quality checks, and show failed or sensitive records to a reviewer. Only approved records should move into the production table, with each decision logged."
     }
   ],
   "sources": [
@@ -243,6 +247,14 @@ export const guide: Guide = {
     {
       "label": "LangGraph Documentation",
       "url": "https://langchain-ai.github.io/langgraph/"
+    },
+    {
+      "label": "LangGraph interrupts",
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts"
+    },
+    {
+      "label": "n8n human review for tools",
+      "url": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools"
     }
   ]
 };

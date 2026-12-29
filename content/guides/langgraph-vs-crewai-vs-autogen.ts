@@ -198,6 +198,10 @@ export const guide: Guide = {
       ]
     },
     {
+      "type": "p",
+      "text": "For Google ADK specifically, see [LangGraph vs Google ADK](/guides/langgraph-vs-google-adk)."
+    },
+    {
       "type": "h2",
       "id": "learn-to-build-with-these-frameworks",
       "text": "Learn to build with these frameworks"
