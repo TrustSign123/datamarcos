@@ -9,7 +9,7 @@ export const CHRISTMAS_OFFER = {
   /** First moment the popup may show (14 Dec 2026, 00:00 IST). */
   startsAt: "2026-12-14T00:00:00+05:30",
   /** Last moment the popup may show (31 Dec 2026, 23:59 IST). It hides itself after this. */
-  endsAt: "2026-12-31T23:59:59+05:30",
+  endsAt: "2026-12-28T00:00:00+05:30", // Turned off completely (Deepesh, 28 Dec 2026 23:30 IST).
   validTillLabel: "31 Dec 2026",
   /** WhatsApp number in international format, digits only. */
   whatsappNumber: "919625988950",
@@ -17,7 +17,7 @@ export const CHRISTMAS_OFFER = {
   /** sessionStorage key: the popup shows once per browser tab session. */
   sessionKey: "dm_christmas_offer_seen",
   /** Routes where the popup is not shown (the authenticated learner hub, as with the earlier offer popup). */
-  hiddenPathPrefixes: ["/lms"]
+  hiddenPathPrefixes: ["/lms", "/ai-career-webinar"]
 } as const;
 
 export const CHRISTMAS_WHATSAPP_URL =
