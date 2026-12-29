@@ -7,6 +7,8 @@ export const WEBINAR = {
   /** Saturday 3 January 2027, 12:30 PM IST. Applications close when the webinar starts. */
   startsAt: "2027-01-03T12:30:00+05:30",
   closesAt: "2027-01-03T12:30:00+05:30",
+  /** No end time has been specified; the session ends on the same day. */
+  endDate: "2027-01-03",
   dateLabel: "Saturday, 3 January 2027",
   timeLabel: "12:30 PM IST",
   seats: 15,

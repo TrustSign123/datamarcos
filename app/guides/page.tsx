@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { approvedGuides, formatGuideDate, GUIDE_CLUSTERS } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
+import { WEBINAR, webinarClosed } from "@/config/webinar";
 
 export const metadata: Metadata = pageMetadata({
   path: "/guides",
@@ -44,6 +45,9 @@ export default function GuidesIndex() {
         {groups.map(({ cluster, guides }) => (
           <section key={cluster} aria-labelledby={`cluster-${cluster}`}>
             <h2 id={`cluster-${cluster}`}>{cluster}</h2>
+            {cluster === PINNED && !webinarClosed() && (
+              <p className="guide-cluster-note">Thinking about an AI or Forward Deployed Engineer career? Apply for <Link href={WEBINAR.path} style={{ color: "#1557E5", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Deepesh Mishra&apos;s AI Career Webinar and exclusive mentorship session</Link> on {WEBINAR.dateLabel} at {WEBINAR.timeLabel}.</p>
+            )}
             {cluster === "Agentic AI" && (
               <p className="guide-cluster-note">Want a structured, live cohort? Compare live and self-paced options in <Link href="/guides/agentic-ai-courses-india-compared-2026">agentic AI courses in India compared</Link>.</p>
             )}

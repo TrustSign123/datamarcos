@@ -10,8 +10,8 @@ import { WebinarCountdown } from "@/components/webinar/WebinarCountdown";
 import { WebinarVideo } from "@/components/webinar/WebinarVideo";
 import "./webinar.css";
 
-const TITLE = "AI Career Webinar + Exclusive Mentorship with Deepesh Mishra | Apply";
-const DESCRIPTION = `Application-only AI Career Webinar and exclusive mentorship session with Deepesh Mishra on ${WEBINAR.dateLabel}, ${WEBINAR.timeLabel}. Live online. Only ${WEBINAR.seats} professionals will be shortlisted.`;
+const TITLE = "AI Career Webinar + Exclusive Mentorship with Deepesh Mishra";
+const DESCRIPTION = `Apply for a live online AI Career Webinar and exclusive mentorship session with Deepesh Mishra on ${WEBINAR.dateLabel.replace("Saturday, ", "")}, ${WEBINAR.timeLabel}.`;
 
 export const metadata: Metadata = pageMetadata({ path: WEBINAR.path, title: TITLE, description: DESCRIPTION });
 
@@ -49,6 +49,8 @@ const eventJsonLd = {
   name: "AI Career Webinar + Exclusive Mentorship Session with Deepesh Mishra",
   description: DESCRIPTION,
   startDate: WEBINAR.startsAt,
+  endDate: WEBINAR.endDate,
+  image: [`${site.url}/images/advance-data-engineering-genai/classroom-workshop.jpg`],
   eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
   location: { "@type": "VirtualLocation", url: `${site.url}${WEBINAR.path}` },

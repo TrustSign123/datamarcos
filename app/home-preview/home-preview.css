@@ -383,3 +383,6 @@
   .dmx-header .brand-copy strong { font-size: .7rem; }
   .dmx-mobile-actions .dmx-apply-long { font-size: .66rem; padding: 0 6px; }
 }
+
+.hp-webinar-note { margin: 22px 0 0; padding: 16px 20px; border: 1px solid var(--hp-line); border-radius: 16px; background: #fff; line-height: 1.6; color: #2a3650; text-align: center; }
+.hp-webinar-note a { color: var(--ds-blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
