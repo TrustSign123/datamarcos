@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Agentic AI in Data Engineering: Production Use Cases, Architecture and Skills (2026)",
   "description": "What agentic AI in data engineering means in 2026: real pipeline use cases, dbt and Spark workflows, human-in-the-loop guardrails, runnable Python code, and skills.",
   "datePublished": "2026-12-18",
-  "dateModified": "2026-12-18",
-  "lastReviewed": "2026-12-18",
+  "dateModified": "2026-12-25",
+  "lastReviewed": "2026-12-25",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -221,6 +221,10 @@ export const guide: Guide = {
     {
       "q": "How can a data analyst or junior data engineer get started?",
       "a": "Start with one small project: connect a Python script to a local DuckDB or Postgres database with a read-only role, expose a schema-inspection tool and a query-validation tool, and evaluate the agent on 25 real analytical questions with automated assertions."
+    },
+    {
+      "q": "What is autonomous data engineering, and is it ready for production?",
+      "a": "Autonomous data engineering uses AI agents to monitor pipelines, triage schema or freshness failures, draft SQL or PySpark fixes, and propose pull requests. It is ready for bounded production use when paired with read-only diagnostics, staging tests, and human approval before deploying changes. Fully unattended writes to production tables remain risky without strict governance."
     }
   ],
   "sources": [

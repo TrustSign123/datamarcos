@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Human-in-the-Loop AI Agents: How to Add Approval Steps Before Sensitive Actions",
   "description": "How to make AI agents wait for human approval before sensitive actions: which platforms support it (LangGraph, n8n, CrewAI, OpenAI Agents SDK, ADK) and tested code.",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-22",
-  "lastReviewed": "2026-12-22",
+  "dateModified": "2026-12-25",
+  "lastReviewed": "2026-12-25",
   "ogImage": "/images/guides/hitl-approval-flow-og.webp",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
@@ -436,6 +436,14 @@ export const guide: Guide = {
     {
       "q": "Does Auth0 support human-in-the-loop approvals, and how do I implement them?",
       "a": "Yes. Auth0 asynchronous authorization gives AI agents a human-in-the-loop approval step using Client-Initiated Backchannel Authentication (CIBA). Your agent's backend sends a request to the `/bc-authorize` endpoint, optionally with Rich Authorization Requests details describing the action, receives an `auth_req_id`, and polls `/token`. The user approves or denies on a trusted device, and tokens are issued only after approval."
+    },
+    {
+      "q": "What tools add human review checkpoints to AI agents that write to production databases or ERP systems?",
+      "a": "Use orchestration frameworks with durable pause-and-resume checkpoints, such as LangGraph interrupts, or workflow engines like Temporal and n8n approval nodes before any write tool executes. Combine those checkpoints with confidence thresholds and policy rules so uncertain or high-impact database and ERP mutations pause automatically, show the exact payload to a reviewer, and log every decision."
+    },
+    {
+      "q": "Which AI agent platforms support role-based permissions and human approvals?",
+      "a": "Look for platforms and stacks that combine role-based access control (RBAC) on tool scopes with explicit approval gates before sensitive actions. Teams commonly pair orchestration frameworks like LangGraph with identity providers for scoped tokens and audit trails, or use enterprise automation platforms that restrict which roles can invoke write tools and who can approve pending requests."
     }
   ],
   "sources": [

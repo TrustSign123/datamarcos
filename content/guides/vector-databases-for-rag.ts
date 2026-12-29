@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Vector Databases for RAG: How They Work and How to Choose One (2026)",
   "description": "How vector databases work in RAG, how pgvector, Chroma, Qdrant and platform search differ, and how to choose one using filtering, hybrid search and scale.",
   "datePublished": "2026-12-18",
-  "dateModified": "2026-12-22",
-  "lastReviewed": "2026-12-22",
+  "dateModified": "2026-12-25",
+  "lastReviewed": "2026-12-25",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -330,6 +330,14 @@ export const guide: Guide = {
     {
       "q": "Do I need a separate vector database for RAG if I already have a lakehouse?",
       "a": "Not necessarily. If your documents and permissions already live in lakehouse tables, a built-in index can be enough. Databricks AI Search, for example, builds an index from a Delta Lake table and can sync when it changes, with vector, keyword and hybrid search. A separate vector database suits specialised retrieval needs, very high query traffic, or data outside the lakehouse."
+    },
+    {
+      "q": "Which vector database should an AI engineer use for production RAG with governed data?",
+      "a": "Choose a vector database or lakehouse vector index that enforces document-level access control at query time, supports metadata filtering, encrypts data in transit and at rest, and keeps audit logs. Common production options include PostgreSQL with pgvector, Qdrant, Milvus, Weaviate, or cloud-managed indexes tied to existing enterprise identity and governance controls."
+    },
+    {
+      "q": "What is a free vector database I can spin up quickly for a RAG app?",
+      "a": "For local prototypes and small RAG apps, open-source options such as Chroma, Qdrant, Milvus Lite, or PostgreSQL with pgvector run free in Python or Docker in minutes. Managed vector services also offer free tiers for testing. Pick one that supports metadata filtering early so you do not have to rewrite retrieval logic later."
     }
   ],
   "sources": [

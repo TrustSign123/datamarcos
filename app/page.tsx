@@ -26,6 +26,7 @@ import { getMarket } from "@/lib/geo-server";
 import { env, site } from "@/config/site";
 import { founderPersonJsonLd } from "@/lib/seo";
 import { NEXT_COHORT_LONG, NEXT_COHORT_SHORT } from "@/config/cohort";
+import { WEBINAR, webinarClosed } from "@/config/webinar";
 import "./home-preview/home-preview.css";
 
 const ogTitle = "4 Live Online AI & Data Engineering Courses with Deepesh Mishra | Datamarcos";
@@ -358,6 +359,11 @@ export default async function Home() {
           <Head id="hp-mentor-title" eyebrow="Instructors & mentors" title={<>Learn from <em>practitioners.</em></>} />
           <PressLine />
           <TrainerCards />
+          {!webinarClosed() && (
+            <p className="hp-webinar-note">
+              Planning a move into AI? Apply for Deepesh Mishra&apos;s <Link href={WEBINAR.path}>AI Career Webinar and exclusive mentorship session</Link> on {WEBINAR.dateLabel} at {WEBINAR.timeLabel}. Live online, for {WEBINAR.seats} shortlisted professionals.
+            </p>
+          )}
         </div>
       </section>
 
