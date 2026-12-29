@@ -260,6 +260,10 @@ export const guide: Guide = {
       "text": "The [Agentic AI Roadmap](/guides/agentic-ai-roadmap) places frameworks in the wider learning path. For low-code options, see [n8n vs LangGraph](/guides/n8n-vs-langgraph)."
     },
     {
+      "type": "p",
+      "text": "Also considering Google's framework? Read [LangGraph vs Google ADK](/guides/langgraph-vs-google-adk)."
+    },
+    {
       "type": "h2",
       "id": "common-mistakes",
       "text": "Common Mistakes"

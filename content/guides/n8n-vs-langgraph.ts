@@ -208,6 +208,10 @@ export const guide: Guide = {
       "text": "Whatever you start with, prove it with a project: see [10 agentic AI projects for beginners](/guides/agentic-ai-projects-for-beginners). Projects 1 and 2 suit n8n; 8 to 10 suit LangGraph."
     },
     {
+      "type": "p",
+      "text": "If you are choosing between two code-first frameworks, compare [LangGraph vs Google ADK](/guides/langgraph-vs-google-adk)."
+    },
+    {
       "type": "h2",
       "id": "common-mistakes",
       "text": "Common mistakes"
