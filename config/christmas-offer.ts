@@ -1,3 +1,5 @@
+import { WHATSAPP_NUMBER, WHATSAPP_URL } from "./whatsapp";
+
 /**
  * Christmas offer popup (site-wide overlay poster, 14 Dec 2026).
  * Edit this file to change the dates, discount, WhatsApp number or pre-filled message.
@@ -12,16 +14,15 @@ export const CHRISTMAS_OFFER = {
   endsAt: "2026-12-28T00:00:00+05:30", // Turned off completely (Deepesh, 28 Dec 2026 23:30 IST).
   validTillLabel: "31 Dec 2026",
   /** WhatsApp number in international format, digits only. */
-  whatsappNumber: "919625988950",
-  whatsappMessage: "I want to know about Christmas offer",
+  whatsappNumber: WHATSAPP_NUMBER,
+  whatsappMessage: "Hi",
   /** sessionStorage key: the popup shows once per browser tab session. */
   sessionKey: "dm_christmas_offer_seen",
   /** Routes where the popup is not shown (the authenticated learner hub, as with the earlier offer popup). */
   hiddenPathPrefixes: ["/lms", "/ai-career-webinar"]
 } as const;
 
-export const CHRISTMAS_WHATSAPP_URL =
-  "https://wa.me/" + CHRISTMAS_OFFER.whatsappNumber + "?text=" + encodeURIComponent(CHRISTMAS_OFFER.whatsappMessage);
+export const CHRISTMAS_WHATSAPP_URL = WHATSAPP_URL;
 
 export function isChristmasOfferActive(now: number = Date.now()): boolean {
   return now >= Date.parse(CHRISTMAS_OFFER.startsAt) && now <= Date.parse(CHRISTMAS_OFFER.endsAt);

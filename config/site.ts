@@ -1,3 +1,5 @@
+import { WHATSAPP_URL } from "./whatsapp";
+
 export const site = {
   name: "Datamarcos",
   tagline: "Technology Learning. Workforce Transformation.",
@@ -48,14 +50,14 @@ export const site = {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL,
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL,
     x: process.env.NEXT_PUBLIC_X_URL,
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/918851930644?text=Hi%2C%20I%20want%20to%20know%20about%20the%20Datamarcos%20course%20batch%20and%20fees."
+    whatsapp: WHATSAPP_URL
   }
 };
 
 export const env = {
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL,
   razorpayCheckoutUrl: process.env.NEXT_PUBLIC_RAZORPAY_CHECKOUT_URL,
-  whatsappUrl: process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/918851930644?text=Hi%2C%20I%20want%20to%20know%20about%20the%20Datamarcos%20course%20batch%20and%20fees.",
+  whatsappUrl: WHATSAPP_URL,
   corporateFormEndpoint: process.env.NEXT_PUBLIC_CORPORATE_FORM_ENDPOINT,
   leadEndpoint: process.env.NEXT_PUBLIC_LEAD_ENDPOINT
 };
