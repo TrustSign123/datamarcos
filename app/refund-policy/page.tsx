@@ -1,3 +1,4 @@
+import { WHATSAPP_DISPLAY } from "@/config/whatsapp";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, Check, CreditCard, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
@@ -95,7 +96,7 @@ export default function RefundPolicyPage() {
           <p>Send us one message by email or WhatsApp. Either one is fine.</p>
           <div className="rp-contact">
             <a href={`mailto:${site.email}?subject=${encodeURIComponent("Refund request")}`}><Mail size={18} aria-hidden="true" /> <span><b>Email</b>{site.email}</span></a>
-            <a href={env.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> <span><b>WhatsApp</b>{site.phone}</span></a>
+            <a href={env.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> <span><b>WhatsApp</b>{WHATSAPP_DISPLAY}</span></a>
             <a href={phoneHref}><Phone size={18} aria-hidden="true" /> <span><b>Call</b>{site.phone}</span></a>
           </div>
           <p>Please include:</p>
