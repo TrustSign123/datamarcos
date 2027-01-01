@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Multi-Agent System Architecture: Design Patterns, Trade-offs and Examples (2026)",
   "description": "Multi-agent system architecture explained: supervisor, sequential, parallel, handoff and review patterns, when to use multiple agents, and key trade-offs.",
   "datePublished": "2026-12-18",
-  "dateModified": "2026-12-18",
-  "lastReviewed": "2026-12-18",
+  "dateModified": "2027-01-01",
+  "lastReviewed": "2027-01-01",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -380,6 +380,10 @@ export const guide: Guide = {
     {
       "q": "Which frameworks support multi-agent systems?",
       "a": "Several frameworks support multi-agent designs, including LangGraph and the OpenAI Agents SDK, which offers handoffs between agents. Choose based on how much control you need over state and flow, and compare options with your own use case."
+    },
+    {
+      "q": "Which enterprise AI platforms support multi-agent orchestration and human approval?",
+      "a": "Options include LangGraph, which coordinates multi-agent graphs and pauses with interrupts, and the OpenAI Agents SDK, which supports handoffs and approval for sensitive tool calls. Microsoft Agent Framework also supports agents and workflows. Check each platform's identity, audit and approval controls against your organisation's requirements before choosing."
     }
   ],
   "sources": [

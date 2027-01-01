@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "Agentic AI Roadmap 2026: From Python Basics to Production Agents",
   "description": "A practical agentic AI roadmap for 2026: Python and APIs, LLM basics, tool calling, RAG, LangGraph and MCP, evaluation and security, with a project at every stage.",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-12-11",
-  "lastReviewed": "2026-12-11",
+  "dateModified": "2027-01-01",
+  "lastReviewed": "2027-01-01",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -409,6 +409,10 @@ export const guide: Guide = {
     {
       "q": "Is an agentic AI certification worth it?",
       "a": "A certificate helps only if it comes with real projects you can show and explain. Look for programs where you build, evaluate and deploy agents, not just watch videos, and judge any course by the work you finish in it."
+    },
+    {
+      "q": "How do software developers get started with agentic AI?",
+      "a": "Software developers can skip most programming basics and start by calling an LLM API and validating its structured output. Next, write a small agent loop that calls one existing function as a tool. Add tests for unexpected outputs, then introduce retrieval, a framework and human approval only as your project needs them."
     }
   ],
   "sources": [

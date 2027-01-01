@@ -178,6 +178,10 @@ export const guide: Guide = {
       ]
     },
     {
+      "type": "p",
+      "text": "For a dedicated platform walkthrough, read [How to Learn Databricks](/guides/how-to-learn-databricks)."
+    },
+    {
       "type": "h2",
       "id": "stage-5-orchestration-and-transformation",
       "text": "Stage 5: Orchestration and transformation"
