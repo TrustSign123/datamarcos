@@ -14,7 +14,7 @@ export async function recordIciciPayment(order: IciciOrder, gatewayId: string): 
     try {
       if (!leadEndpoint) return false;
       const intent = paymentIntentLabel(order.type, order.course);
-      const label = order.test ? "TEST – ICICI UAT – no real payment" : "Payment received";
+      const label = order.test ? "TEST ICICI UAT" : "ICICI payment received";
       const response = await fetch(leadEndpoint, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -23,7 +23,8 @@ export async function recordIciciPayment(order: IciciOrder, gatewayId: string): 
           email: order.email,
           phone: order.phone,
           course: order.course,
-          cta: `${label} – ICICI – ${intent} – INR ${Number(order.amount)} – ${gatewayId} – ${order.id}`,
+          // The Leads sheet keeps only the first 120 characters of this field.
+          cta: `${label} – ${gatewayId} – ${order.id} – INR ${Number(order.amount)} – ${intent}`.slice(0, 120),
           intent,
           page: order.page,
           market: "in",
