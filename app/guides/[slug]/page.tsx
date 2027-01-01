@@ -99,7 +99,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     jsonLd.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: guide.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } }))
+      mainEntity: guide.faqs.map((f) => ({ "@type": "Question", name: plain(f.q), acceptedAnswer: { "@type": "Answer", text: plain(f.a) } }))
     });
   }
   if (guide.howTo) {
