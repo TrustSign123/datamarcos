@@ -2,7 +2,7 @@
 import { NEXT_COHORT_LONG } from "@/config/cohort";
 
 import Link from "next/link";
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { ArrowRight, CalendarClock, RotateCcw, Wallet, Bookmark } from "lucide-react";
 import { FEES_SECTION_ID, paymentIntentLabel, type FeeQuote, type PaymentType } from "@/config/fees";
 import { PhoneField } from "@/components/phone/PhoneField";
@@ -53,7 +53,19 @@ function openLeadFallback(course: string, type: PaymentType) {
   button.remove();
 }
 
-export function FeesEnrolmentClient({ quote, paymentsEnabled, cohortLong }: { quote: FeeQuote; paymentsEnabled: boolean; cohortLong?: string }) {
+export function FeesEnrolmentClient({ quote, paymentsEnabled, cohortLong, iciciEnabled = false, iciciTest = false, iciciSmallTest = false }: { quote: FeeQuote; paymentsEnabled: boolean; cohortLong?: string; iciciEnabled?: boolean; iciciTest?: boolean; iciciSmallTest?: boolean }) {
+  const [iciciBusy, setIciciBusy] = useState(false);
+  useEffect(() => {
+    if (!iciciEnabled) return;
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setIciciBusy(false);
+        setBusy(false);
+      }
+    };
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, [iciciEnabled]);
   const [paying, setPaying] = useState<PaymentType | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -162,6 +174,39 @@ export function FeesEnrolmentClient({ quote, paymentsEnabled, cohortLong }: { qu
     }
   }
 
+  async function payWithIcici(form: HTMLFormElement | null, smallTest = false) {
+    if (!paying || !form || !iciciEnabled || quote.currency !== "INR") return;
+    setError("");
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    if (name.length < 2 || !/[a-zA-Z\u0900-\u097F]/.test(name) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setError("Please enter your name and a valid email address.");
+      return;
+    }
+    if (!isValidInternationalPhone(phone)) {
+      setError(PHONE_ERROR);
+      return;
+    }
+    setBusy(true);
+    setIciciBusy(true);
+    try {
+      const response = await fetch("/api/payments/icici/initiate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: quote.slug, type: paying, name, email, phone, currency: "INR", page: window.location.pathname, ...(smallTest ? { uatTest: true } : {}) })
+      });
+      const result = await response.json() as { ok?: boolean; error?: string; redirectUrl?: string };
+      if (!response.ok || !result.ok || !result.redirectUrl) throw new Error(result.error || "Could not start the ICICI payment.");
+      window.location.assign(result.redirectUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start the ICICI payment.");
+      setBusy(false);
+      setIciciBusy(false);
+    }
+  }
+
   const payLabel = paying === "seat" ? `Pay ${quote.seatFormatted} to reserve your seat` : `Pay ${quote.feeFormatted}`;
 
   const counsellorCta = useMemo(() => ({
@@ -188,6 +233,11 @@ export function FeesEnrolmentClient({ quote, paymentsEnabled, cohortLong }: { qu
               <button type="button" className="dm-fees-btn dm-fees-btn-primary" onClick={() => startPayment("seat")} data-course={quote.leadCourse}>
                 Reserve your seat for {quote.seatFormatted} <ArrowRight size={16} aria-hidden="true" />
               </button>
+                {iciciEnabled && quote.currency === "INR" && (
+                  <button type="button" className="dm-fees-btn dm-fees-btn-ghost" style={{ marginTop: 10 }} onClick={() => { setDone(""); setError(""); setPaying("seat"); }}>
+                    Pay with ICICI (UPI / cards / netbanking)
+                  </button>
+                )}
             </article>
           )}
           <article className="dm-fees-card">
@@ -201,6 +251,11 @@ export function FeesEnrolmentClient({ quote, paymentsEnabled, cohortLong }: { qu
             <button type="button" className="dm-fees-btn dm-fees-btn-primary" onClick={() => startPayment("full")}>
               Pay full fee <ArrowRight size={16} aria-hidden="true" />
             </button>
+                {iciciEnabled && quote.currency === "INR" && (
+                  <button type="button" className="dm-fees-btn dm-fees-btn-ghost" style={{ marginTop: 10 }} onClick={() => { setDone(""); setError(""); setPaying("full"); }}>
+                    Pay with ICICI (UPI / cards / netbanking)
+                  </button>
+                )}
           </article>
           <article className="dm-fees-card">
             <p className="dm-fees-kicker"><CalendarClock size={16} aria-hidden="true" /> Easy EMI</p>
@@ -249,6 +304,19 @@ export function FeesEnrolmentClient({ quote, paymentsEnabled, cohortLong }: { qu
               <button type="submit" className="dm-fees-btn dm-fees-btn-primary" disabled={busy}>
                 {busy ? "Starting checkout…" : payLabel}
               </button>
+              {iciciEnabled && quote.currency === "INR" && (
+                <>
+                  <button type="button" className="dm-fees-btn dm-fees-btn-ghost" disabled={busy} onClick={(event) => payWithIcici(event.currentTarget.form)} data-icici-pay="checkout">
+                    {iciciBusy ? "Opening ICICI…" : "Pay with ICICI (UPI / cards / netbanking)"}
+                  </button>
+                  {iciciTest && <p className="dm-fees-modal-copy" style={{ margin: 0, fontSize: ".8rem" }}>ICICI test mode: no real money will be charged.</p>}
+                  {iciciSmallTest && (
+                    <button type="button" className="dm-fees-btn dm-fees-btn-ghost" disabled={busy} onClick={(event) => payWithIcici(event.currentTarget.form, true)} data-icici-pay="uat">
+                      Preview only: ICICI test payment of ₹1
+                    </button>
+                  )}
+                </>
+              )}
               <button type="button" className="dm-fees-btn dm-fees-btn-ghost" disabled={busy} onClick={() => { setPaying(null); openLeadFallback(quote.leadCourse, paying); }}>
                 Prefer to talk to a counsellor?
               </button>
