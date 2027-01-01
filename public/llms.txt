@@ -48,6 +48,7 @@ Datamarcos runs live, mentor-led online programs led by founder Deepesh Mishra, 
 - [Corporate AI Training for Employees: How to Plan, Deliver and Measure It (2026)](https://www.datamarcos.com/guides/corporate-ai-training-for-employees)
 - [Data Engineering Roadmap 2026: From SQL to AI-Ready Data Platforms](https://www.datamarcos.com/guides/data-engineering-roadmap)
 - [Azure Data Engineering Roadmap 2026: Skills, Services, DP-700 and a 30-Day Starter Plan](https://www.datamarcos.com/guides/azure-data-engineering-roadmap)
+- [How to Learn Databricks: A Step-by-Step Roadmap for Beginners (2027)](https://www.datamarcos.com/guides/how-to-learn-databricks)
 - [What Data Warehouses Do Data Engineers Actually Use in 2026? Snowflake, BigQuery, Databricks, Redshift and Fabric Compared](https://www.datamarcos.com/guides/data-warehouses-data-engineers-use)
 - [Agentic AI in Data Engineering: Production Use Cases, Architecture and Skills (2026)](https://www.datamarcos.com/guides/agentic-ai-in-data-engineering)
 - [How to Get a Data Engineer Job as a Fresher in 2026](https://www.datamarcos.com/guides/how-to-get-a-data-engineer-job-as-a-fresher)

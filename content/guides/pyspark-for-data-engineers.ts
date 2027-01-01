@@ -338,6 +338,10 @@ export const guide: Guide = {
       ]
     },
     {
+      "type": "p",
+      "text": "New to the platform? See [How to Learn Databricks](/guides/how-to-learn-databricks) for a six-week learning plan."
+    },
+    {
       "type": "h2",
       "id": "how-pyspark-feeds-rag-and-genai-pipelines",
       "text": "How PySpark Feeds RAG and GenAI Pipelines"

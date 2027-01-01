@@ -344,6 +344,10 @@ export const guide: Guide = {
       "text": "After the 30 days, spend the next two to three months deepening Spark, data modelling and one end-to-end project before applying, as described in [how to get a data engineer job as a fresher](/guides/how-to-get-a-data-engineer-job-as-a-fresher)."
     },
     {
+      "type": "p",
+      "text": "Want to spend more time on Databricks itself? Follow [How to Learn Databricks](/guides/how-to-learn-databricks)."
+    },
+    {
       "type": "h2",
       "id": "practise-the-lake-pattern-offline-first-runnable-code",
       "text": "Practise the lake pattern offline first (runnable code)"

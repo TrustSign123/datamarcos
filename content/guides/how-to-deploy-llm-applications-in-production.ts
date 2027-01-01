@@ -10,8 +10,8 @@ export const guide: Guide = {
   "h1": "How to Deploy LLM Applications Inside a Client Organization: A Production Checklist",
   "description": "How to deploy an LLM app inside a client organisation: scoping, hosting, security review, evals, a gateway with logging and fallback, staged rollout, handover.",
   "datePublished": "2026-12-04",
-  "dateModified": "2026-12-18",
-  "lastReviewed": "2026-12-18",
+  "dateModified": "2027-01-01",
+  "lastReviewed": "2027-01-01",
   "author": "Deepesh Mishra, Founder & CEO, Datamarcos",
   "authorPerson": {
     "name": "Deepesh Mishra",
@@ -414,6 +414,10 @@ export const guide: Guide = {
     {
       "q": "How should teams configure dynamic batching for a high-throughput LLM service?",
       "a": "Use continuous (iteration-level) batching in engines like vLLM or TGI rather than static request batches, so completed sequences free KV-cache slots immediately. Tune `max_num_batched_tokens` and `max_num_seqs` to saturate GPU memory without triggering preemption, cap queue wait times to protect p95 time-to-first-token (TTFT), and load-test with realistic prompt-length distributions."
+    },
+    {
+      "q": "Which tools should an AI deployment strategist evaluate for production model delivery and lifecycle management?",
+      "a": "Evaluate a combination of model delivery and lifecycle tools: Amazon Bedrock for managed model access, vLLM for serving self-hosted models, and MLflow for tracking and tracing. Compare them using the client's data residency, access control, evaluation and rollback requirements, and run the same test workload before choosing."
     }
   ],
   "sources": [
