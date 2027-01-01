@@ -187,9 +187,19 @@ export async function iciciStatus(id: string): Promise<IciciData> {
 
 const successCodes = ["000", "0000"];
 
+function verifyStatusHash(status: IciciData): boolean {
+  if (verifyIciciHash(status)) return true;
+  // ICICI's status API omits oth_charge when signing its response, unlike the
+  // browser callback. The charge itself is never used to determine payment status.
+  if (!Object.prototype.hasOwnProperty.call(status, "oth_charge")) return false;
+  const rest = { ...status };
+  delete rest.oth_charge;
+  return verifyIciciHash(rest);
+}
+
 export function classifyIciciStatus(order: IciciOrder, status: IciciData, callback?: IciciData): Exclude<IciciState, "invalid"> {
   const c = iciciConfig();
-  if (!verifyIciciHash(status)) return "pending";
+  if (!verifyStatusHash(status)) return "pending";
   const callbackCode = callback ? str(callback.responseCode) : "";
   const txnStatus = str(status.txnStatus);
   if (successCodes.includes(str(status.responseCode)) && txnStatus === "SUC" && successCodes.includes(str(status.txnResponseCode))) {
